@@ -1,0 +1,138 @@
+{
+  "data_directory": "data",
+   "api_keys": {
+    "fred": "4691a5b201b62d4f4461311bdc1c8f73",
+    "alpha_vantage": "B2SOM4GK93OHU8Q7",
+    "newsapi": "78f18f734df348668dc44baf6cb5a558",
+    "currents": "D7ImgJZfKCHoJlJXa147yG7QgNwPnNmxwcjgRgNVLtzw9AnZ",
+    "bls": "552086f0b0014f9ab6ca318dd0612cda",
+    "census": "5ff8a7ab2193532298cb88d2b5a75ceaa5101c00",
+    "reddit_client_id": "Io7dVub7GEYMLlule8xZlw",
+    "reddit_client_secret": "JyXTs9W4fuaPrN4EdR_Y2URKI1MX8g",
+    "reddit_user_agent": "ThesisFinancialAnalysis/1.0",
+    "twitter_api_key": "FELmSkf7qhKw9RN1AhuSL43BP",
+    "twitter_api_secret": "GC0QmI3BiJLAjZ9cARzBPLCXts5x21cvrAwPRZSEtXhsaXP3U4",
+    "twitter_bearer_token": "AAAAAAAAAAAAAAAAAAAAAAK04QEAAAAAwzyUU0b0y3LAvMKJmNCan3SPRXk%3DXcbFz9RDjXXwIZfLHjwvaLBTQ9x70bCIjuyWbAupifUcVLCNeM"
+  },
+  "tickers": [
+    "NVDA",
+    "APP",
+    "NOW",
+    "MSFT",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "CRM",
+    "GS",
+    "MS",
+    "AXP",
+    "JPM",
+    "V",
+    "PYPL",
+    "LLY",
+    "UNH",
+    "JNJ",
+    "PFE",
+    "COST",
+    "WMT",
+    "NKE",
+    "SBUX",
+    "MCD",
+    "NFLX",
+    "DIS",
+    "ROKU",
+    "BA",
+    "CAT",
+    "TSLA",
+    "ACN"
+  ],
+  "tickers_old": [
+    "AAPL",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "NVDA",
+    "APP",
+    "MSTR",
+    "UAL",
+    "PAYC",
+    "TSSI"
+  ],
+  "subreddits": [
+    "investing",
+    "stocks",
+    "SecurityAnalysis",
+    "StockMarket",
+    "financialindependence",
+    "wallstreetbets",
+    "ValueInvesting",
+    "dividends",
+    "Bogleheads",
+    "options",
+    "technology",
+    "artificial",
+    "semiconductor",
+    "biotech",
+    "NVDA_Stock",
+    "nvidia",
+    "teslainvestorsclub",
+    "teslamotors",
+    "electricvehicles",
+    "netflix"
+  ],
+  "subreddits_company_specific": [
+    "NVDA_Stock",
+    "nvidia",
+    "AMD_Stock",
+    "microsoft",
+    "amazon",
+    "google",
+    "facebook",
+    "salesforce",
+    "teslainvestorsclub",
+    "teslamotors",
+    "PayPal",
+    "netflix",
+    "DisneyPlus",
+    "Roku",
+    "Costco",
+    "walmart",
+    "starbucks",
+    "Nike"
+  ],
+  "subreddits_sector": [
+    "technology",
+    "artificial",
+    "MachineLearning",
+    "semiconductor",
+    "biotech",
+    "pharma",
+    "energy",
+    "electricvehicles"
+  ],
+  "subreddits_strategy": [
+    "ValueInvesting",
+    "dividends",
+    "Bogleheads",
+    "options",
+    "thetagang",
+    "swingtrading",
+    "Daytrading"
+  ],
+  "rate_limits": {
+    "alpha_vantage": {
+      "calls_per_minute": 5,
+      "calls_per_day": 500
+    },
+    "newsapi": {
+      "calls_per_month": 1000
+    },
+    "currents": {
+      "calls_per_minute": 1,
+      "calls_per_day": 2000
+    },
+    "reddit": {
+      "calls_per_minute": 60
+    }
+  }
+}

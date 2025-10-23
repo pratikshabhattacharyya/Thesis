@@ -1,0 +1,1024 @@
+  Sentiment distribution:
+    Bullish: 311
+    Neutral: 24
+    Bearish: 58
+    Low volume days: 155
+2025-10-15 18:34:57,719 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183457.csv
+
+======================================================================
+Processing: TWITTER
+======================================================================
+2025-10-15 18:34:57,738 - INFO - Loaded 489 records from twitter_processed_20251015_182136.csv
+2025-10-15 18:34:57,738 - INFO - Analyzing sentiment for 489 records
+2025-10-15 18:34:57,738 - INFO - Analyzing sentiment for 489 records
+2025-10-15 18:34:57,738 - INFO - Processing record 0/489
+2025-10-15 18:35:00,119 - INFO - Processing record 100/489
+2025-10-15 18:35:02,256 - INFO - Processing record 200/489
+2025-10-15 18:35:04,541 - INFO - Processing record 300/489
+2025-10-15 18:35:07,090 - INFO - Processing record 400/489
+2025-10-15 18:35:09,247 - INFO - Sentiment analysis complete
+2025-10-15 18:35:09,247 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:35:09,247 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:35:09,355 - INFO - Aggregated sentiment for 359 ticker-date combinations
+2025-10-15 18:35:09,364 - INFO - Saved aggregated sentiment to data/sentiment/twitter_daily_sentiment_20251015_183509.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 359
+  Unique tickers: 359
+  Date range: 2025-10-15 to 2025-10-15
+  Sentiment distribution:
+    Bullish: 265
+    Neutral: 45
+    Bearish: 49
+    Low volume days: 352
+2025-10-15 18:35:09,388 - INFO - Saved sentiment analysis to data/sentiment/twitter_with_sentiment_20251015_183509.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:35:09,403 - INFO - Loaded 15076 records from fred_processed_20251015_182137.csv
+2025-10-15 18:35:09,403 - WARNING - No text column found in fred_processed_20251015_182137.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:35:09,408 - INFO - Loaded 960 records from government_processed_20251015_182137.csv
+2025-10-15 18:35:09,408 - WARNING - No text column found in government_processed_20251015_182137.csv
+
+======================================================================
+SENTIMENT ANALYSIS SUMMARY
+======================================================================
+
+Total records analyzed: 4,108
+
+Overall sentiment distribution:
+  Bullish: 2,711 (66.0%)
+  Neutral: 484 (11.8%)
+  Bearish: 913 (22.2%)
+
+Detailed results by source:
+
+  NEWS:
+    Records: 1,356
+    Avg Sentiment: 0.025
+    Distribution:
+      Bullish: 630 (46.5%)
+      Neutral: 301 (22.2%)
+      Bearish: 425 (31.3%)
+
+  REDDIT:
+    Records: 2,263
+    Avg Sentiment: 0.201
+    Distribution:
+      Bullish: 1719 (76.0%)
+      Neutral: 123 (5.4%)
+      Bearish: 421 (18.6%)
+
+  TWITTER:
+    Records: 489
+    Avg Sentiment: 0.212
+    Distribution:
+      Bullish: 362 (74.0%)
+      Neutral: 60 (12.3%)
+      Bearish: 67 (13.7%)
+
+
+Sentiment analysis results saved to: data/sentiment/
+
+Next steps:
+  Step 4: User Preference System
+  Step 5: Model Integration
+  Step 6: Risk Management Layer
+
+======================================================================
+
+(venv) pb794@lion:~/cpsc4900/Thesis Code$ 
+(venv) pb794@lion:~/cpsc4900/Thesis Code$ python run_sentiment_analysis.py
+
+======================================================================
+SENTIMENT ANALYSIS PIPELINE - STEP 3
+======================================================================
+
+Initializing Sentiment Analyzer...
+This may take a few minutes on first run (downloading FinBERT model)
+
+2025-10-15 18:35:39,387 - INFO - Loading FinBERT model...
+2025-10-15 18:35:40,824 - INFO - FinBERT loaded successfully
+2025-10-15 18:35:40,831 - INFO - VADER loaded successfully
+2025-10-15 18:35:40,831 - INFO - TextBlob loaded successfully
+
+Available models:
+  FinBERT: True
+  VADER: True
+  TextBlob: True
+
+======================================================================
+MODEL TESTING AND COMPARISON
+======================================================================
+
+======================================================================
+SENTIMENT ANALYSIS MODEL COMPARISON
+======================================================================
+
+Test dataset: 20 samples
+  Bullish: 6
+  Neutral: 8
+  Bearish: 6
+2025-10-15 18:35:40,832 - INFO - Evaluating finbert model...
+2025-10-15 18:35:41,153 - INFO - Evaluating vader model...
+2025-10-15 18:35:41,434 - INFO - Evaluating textblob model...
+2025-10-15 18:35:41,728 - INFO - Evaluating ensemble model...
+
+======================================================================
+MODEL PERFORMANCE COMPARISON
+======================================================================
+   Model Accuracy Precision Recall F1-Score Avg Time (s) Total Time (s)
+ FINBERT    0.550     0.717  0.550    0.476       0.0155           0.31
+   VADER    0.450     0.487  0.450    0.458       0.0138           0.28
+TEXTBLOB    0.550     0.687  0.550    0.527       0.0145           0.29
+ENSEMBLE    0.550     0.717  0.550    0.476       0.0139           0.28
+
+🏆 Best Model: FINBERT (Accuracy: 0.550)
+
+Comparison results saved to: data/sentiment/model_comparison_20251015_183542.csv
+
+======================================================================
+PROCESSING PREPROCESSED DATA
+======================================================================
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:35:42,029 - INFO - Loaded 2400 records from alpha_vantage_processed_20251007_143437.csv
+2025-10-15 18:35:42,029 - WARNING - No text column found in alpha_vantage_processed_20251007_143437.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:35:42,038 - INFO - Loaded 900 records from news_processed_20251007_192148.csv
+2025-10-15 18:35:42,038 - INFO - Analyzing sentiment for 900 records
+2025-10-15 18:35:42,038 - INFO - Analyzing sentiment for 900 records
+2025-10-15 18:35:42,038 - INFO - Processing record 0/900
+2025-10-15 18:35:43,609 - INFO - Processing record 100/900
+2025-10-15 18:35:45,142 - INFO - Processing record 200/900
+2025-10-15 18:35:46,682 - INFO - Processing record 300/900
+2025-10-15 18:35:48,192 - INFO - Processing record 400/900
+2025-10-15 18:35:49,717 - INFO - Processing record 500/900
+2025-10-15 18:35:51,268 - INFO - Processing record 600/900
+2025-10-15 18:35:52,807 - INFO - Processing record 700/900
+2025-10-15 18:35:54,342 - INFO - Processing record 800/900
+2025-10-15 18:35:55,870 - INFO - Sentiment analysis complete
+2025-10-15 18:35:55,905 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183555.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:35:55,914 - INFO - Loaded 283 records from reddit_processed_20251007_163927.csv
+2025-10-15 18:35:55,914 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:35:55,914 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:35:55,914 - INFO - Processing record 0/283
+2025-10-15 18:36:02,271 - INFO - Processing record 100/283
+2025-10-15 18:36:08,188 - INFO - Processing record 200/283
+2025-10-15 18:36:13,271 - INFO - Sentiment analysis complete
+2025-10-15 18:36:13,271 - WARNING - No date column found in reddit_processed_20251007_163927.csv, skipping aggregation
+2025-10-15 18:36:13,309 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183613.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:36:13,318 - INFO - Loaded 6918 records from fred_processed_20251007_143437.csv
+2025-10-15 18:36:13,318 - WARNING - No text column found in fred_processed_20251007_143437.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:36:13,325 - INFO - Loaded 283 records from reddit_processed_20251007_195257.csv
+2025-10-15 18:36:13,325 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:36:13,325 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:36:13,325 - INFO - Processing record 0/283
+2025-10-15 18:36:19,536 - INFO - Processing record 100/283
+2025-10-15 18:36:25,155 - INFO - Processing record 200/283
+2025-10-15 18:36:30,030 - INFO - Sentiment analysis complete
+2025-10-15 18:36:30,030 - WARNING - No date column found in reddit_processed_20251007_195257.csv, skipping aggregation
+2025-10-15 18:36:30,148 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183630.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:36:30,154 - INFO - Loaded 52 records from news_processed_20250929_131445.csv
+2025-10-15 18:36:30,155 - INFO - Analyzing sentiment for 52 records
+2025-10-15 18:36:30,155 - INFO - Analyzing sentiment for 52 records
+2025-10-15 18:36:30,155 - INFO - Processing record 0/52
+2025-10-15 18:36:30,836 - INFO - Sentiment analysis complete
+2025-10-15 18:36:30,844 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183630.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:36:30,849 - INFO - Loaded 2700 records from alpha_vantage_processed_20251007_162854.csv
+2025-10-15 18:36:30,849 - WARNING - No text column found in alpha_vantage_processed_20251007_162854.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:36:30,854 - INFO - Loaded 7784 records from fred_processed_20251007_162854.csv
+2025-10-15 18:36:30,854 - WARNING - No text column found in fred_processed_20251007_162854.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:36:30,857 - INFO - Loaded 1200 records from alpha_vantage_processed_20251006_165749.csv
+2025-10-15 18:36:30,857 - WARNING - No text column found in alpha_vantage_processed_20251006_165749.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:36:30,863 - INFO - Loaded 900 records from news_processed_20251007_195257.csv
+2025-10-15 18:36:30,863 - INFO - Analyzing sentiment for 900 records
+2025-10-15 18:36:30,863 - INFO - Analyzing sentiment for 900 records
+2025-10-15 18:36:30,863 - INFO - Processing record 0/900
+2025-10-15 18:36:32,172 - INFO - Processing record 100/900
+2025-10-15 18:36:33,459 - INFO - Processing record 200/900
+2025-10-15 18:36:34,782 - INFO - Processing record 300/900
+2025-10-15 18:36:36,143 - INFO - Processing record 400/900
+2025-10-15 18:36:37,523 - INFO - Processing record 500/900
+2025-10-15 18:36:38,904 - INFO - Processing record 600/900
+2025-10-15 18:36:40,199 - INFO - Processing record 700/900
+2025-10-15 18:36:41,505 - INFO - Processing record 800/900
+2025-10-15 18:36:42,797 - INFO - Sentiment analysis complete
+2025-10-15 18:36:42,835 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183642.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:36:42,843 - INFO - Loaded 276 records from news_processed_20251007_140640.csv
+2025-10-15 18:36:42,843 - INFO - Analyzing sentiment for 276 records
+2025-10-15 18:36:42,843 - INFO - Analyzing sentiment for 276 records
+2025-10-15 18:36:42,843 - INFO - Processing record 0/276
+2025-10-15 18:36:44,185 - INFO - Processing record 100/276
+2025-10-15 18:36:45,480 - INFO - Processing record 200/276
+2025-10-15 18:36:46,501 - INFO - Sentiment analysis complete
+2025-10-15 18:36:46,515 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183646.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:36:46,522 - INFO - Loaded 900 records from news_processed_20251007_163927.csv
+2025-10-15 18:36:46,522 - INFO - Analyzing sentiment for 900 records
+2025-10-15 18:36:46,522 - INFO - Analyzing sentiment for 900 records
+2025-10-15 18:36:46,522 - INFO - Processing record 0/900
+2025-10-15 18:36:47,834 - INFO - Processing record 100/900
+2025-10-15 18:36:49,146 - INFO - Processing record 200/900
+2025-10-15 18:36:50,447 - INFO - Processing record 300/900
+2025-10-15 18:36:51,747 - INFO - Processing record 400/900
+2025-10-15 18:36:53,040 - INFO - Processing record 500/900
+2025-10-15 18:36:54,366 - INFO - Processing record 600/900
+2025-10-15 18:36:55,662 - INFO - Processing record 700/900
+2025-10-15 18:36:56,964 - INFO - Processing record 800/900
+2025-10-15 18:36:58,254 - INFO - Sentiment analysis complete
+2025-10-15 18:36:58,297 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183658.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:36:58,307 - INFO - Loaded 283 records from reddit_processed_20251007_192148.csv
+2025-10-15 18:36:58,307 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:36:58,307 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:36:58,307 - INFO - Processing record 0/283
+2025-10-15 18:37:04,731 - INFO - Processing record 100/283
+2025-10-15 18:37:10,427 - INFO - Processing record 200/283
+2025-10-15 18:37:15,342 - INFO - Sentiment analysis complete
+2025-10-15 18:37:15,342 - WARNING - No date column found in reddit_processed_20251007_192148.csv, skipping aggregation
+2025-10-15 18:37:15,374 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183715.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:37:15,379 - INFO - Loaded 3462 records from fred_processed_20251006_165749.csv
+2025-10-15 18:37:15,379 - WARNING - No text column found in fred_processed_20251006_165749.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:37:15,382 - INFO - Loaded 2100 records from alpha_vantage_processed_20251007_142217.csv
+2025-10-15 18:37:15,382 - WARNING - No text column found in alpha_vantage_processed_20251007_142217.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:37:15,384 - INFO - Loaded 900 records from alpha_vantage_processed_20251003_140938.csv
+2025-10-15 18:37:15,384 - WARNING - No text column found in alpha_vantage_processed_20251003_140938.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:37:15,387 - INFO - Loaded 2599 records from fred_processed_20251003_140938.csv
+2025-10-15 18:37:15,388 - WARNING - No text column found in fred_processed_20251003_140938.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:37:15,393 - INFO - Loaded 6054 records from fred_processed_20251007_142217.csv
+2025-10-15 18:37:15,393 - WARNING - No text column found in fred_processed_20251007_142217.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:37:15,398 - INFO - Loaded 684 records from news_processed_20251007_143437.csv
+2025-10-15 18:37:15,398 - INFO - Analyzing sentiment for 684 records
+2025-10-15 18:37:15,398 - INFO - Analyzing sentiment for 684 records
+2025-10-15 18:37:15,398 - INFO - Processing record 0/684
+2025-10-15 18:37:16,730 - INFO - Processing record 100/684
+2025-10-15 18:37:18,023 - INFO - Processing record 200/684
+2025-10-15 18:37:19,345 - INFO - Processing record 300/684
+2025-10-15 18:37:20,649 - INFO - Processing record 400/684
+2025-10-15 18:37:21,967 - INFO - Processing record 500/684
+2025-10-15 18:37:23,299 - INFO - Processing record 600/684
+2025-10-15 18:37:24,385 - INFO - Sentiment analysis complete
+2025-10-15 18:37:24,422 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183724.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:37:24,428 - INFO - Loaded 3100 records from alpha_vantage_processed_20251007_192148.csv
+2025-10-15 18:37:24,428 - WARNING - No text column found in alpha_vantage_processed_20251007_192148.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:37:24,434 - INFO - Loaded 9517 records from fred_processed_20251007_192148.csv
+2025-10-15 18:37:24,435 - WARNING - No text column found in fred_processed_20251007_192148.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:37:24,439 - INFO - Loaded 871 records from fred_processed_20250929_131445.csv
+2025-10-15 18:37:24,439 - WARNING - No text column found in fred_processed_20250929_131445.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:37:24,441 - INFO - Loaded 300 records from alpha_vantage_processed_20250929_131445.csv
+2025-10-15 18:37:24,441 - WARNING - No text column found in alpha_vantage_processed_20250929_131445.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:37:24,446 - INFO - Loaded 283 records from reddit_processed_20251007_162854.csv
+2025-10-15 18:37:24,446 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:37:24,446 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:37:24,447 - INFO - Processing record 0/283
+2025-10-15 18:37:30,852 - INFO - Processing record 100/283
+2025-10-15 18:37:36,556 - INFO - Processing record 200/283
+2025-10-15 18:37:41,616 - INFO - Sentiment analysis complete
+2025-10-15 18:37:41,616 - WARNING - No date column found in reddit_processed_20251007_162854.csv, skipping aggregation
+2025-10-15 18:37:41,676 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183741.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:37:41,685 - INFO - Loaded 370 records from news_processed_20251007_142217.csv
+2025-10-15 18:37:41,685 - INFO - Analyzing sentiment for 370 records
+2025-10-15 18:37:41,685 - INFO - Analyzing sentiment for 370 records
+2025-10-15 18:37:41,685 - INFO - Processing record 0/370
+2025-10-15 18:37:43,273 - INFO - Processing record 100/370
+2025-10-15 18:37:44,836 - INFO - Processing record 200/370
+2025-10-15 18:37:46,391 - INFO - Processing record 300/370
+2025-10-15 18:37:47,508 - INFO - Sentiment analysis complete
+2025-10-15 18:37:47,528 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183747.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:37:47,535 - INFO - Loaded 170 records from news_processed_20251003_140938.csv
+2025-10-15 18:37:47,535 - INFO - Analyzing sentiment for 170 records
+2025-10-15 18:37:47,535 - INFO - Analyzing sentiment for 170 records
+2025-10-15 18:37:47,535 - INFO - Processing record 0/170
+2025-10-15 18:37:48,872 - INFO - Processing record 100/170
+2025-10-15 18:37:49,819 - INFO - Sentiment analysis complete
+2025-10-15 18:37:49,834 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183749.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:37:49,841 - INFO - Loaded 828 records from news_processed_20251007_162854.csv
+2025-10-15 18:37:49,841 - INFO - Analyzing sentiment for 828 records
+2025-10-15 18:37:49,841 - INFO - Analyzing sentiment for 828 records
+2025-10-15 18:37:49,841 - INFO - Processing record 0/828
+2025-10-15 18:37:51,163 - INFO - Processing record 100/828
+2025-10-15 18:37:52,472 - INFO - Processing record 200/828
+2025-10-15 18:37:53,779 - INFO - Processing record 300/828
+2025-10-15 18:37:55,115 - INFO - Processing record 400/828
+2025-10-15 18:37:56,501 - INFO - Processing record 500/828
+2025-10-15 18:37:57,923 - INFO - Processing record 600/828
+2025-10-15 18:37:59,259 - INFO - Processing record 700/828
+2025-10-15 18:38:00,570 - INFO - Processing record 800/828
+2025-10-15 18:38:00,950 - INFO - Sentiment analysis complete
+2025-10-15 18:38:00,982 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183800.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:38:00,987 - INFO - Loaded 3000 records from alpha_vantage_processed_20251007_163927.csv
+2025-10-15 18:38:00,987 - WARNING - No text column found in alpha_vantage_processed_20251007_163927.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:38:00,989 - INFO - Loaded 1500 records from alpha_vantage_processed_20251007_140640.csv
+2025-10-15 18:38:00,989 - WARNING - No text column found in alpha_vantage_processed_20251007_140640.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:38:00,994 - INFO - Loaded 226 records from news_processed_20251006_165749.csv
+2025-10-15 18:38:00,994 - INFO - Analyzing sentiment for 226 records
+2025-10-15 18:38:00,994 - INFO - Analyzing sentiment for 226 records
+2025-10-15 18:38:00,994 - INFO - Processing record 0/226
+2025-10-15 18:38:02,326 - INFO - Processing record 100/226
+2025-10-15 18:38:03,644 - INFO - Processing record 200/226
+2025-10-15 18:38:03,991 - INFO - Sentiment analysis complete
+2025-10-15 18:38:04,006 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183803.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:38:04,011 - INFO - Loaded 3100 records from alpha_vantage_processed_20251007_195257.csv
+2025-10-15 18:38:04,011 - WARNING - No text column found in alpha_vantage_processed_20251007_195257.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:38:04,021 - INFO - Loaded 8650 records from fred_processed_20251007_163927.csv
+2025-10-15 18:38:04,021 - WARNING - No text column found in fred_processed_20251007_163927.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:38:04,027 - INFO - Loaded 4326 records from fred_processed_20251007_140640.csv
+2025-10-15 18:38:04,027 - WARNING - No text column found in fred_processed_20251007_140640.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:38:04,034 - INFO - Loaded 10384 records from fred_processed_20251007_195257.csv
+2025-10-15 18:38:04,034 - WARNING - No text column found in fred_processed_20251007_195257.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:38:04,041 - INFO - Loaded 3400 records from alpha_vantage_processed_20251013_180634.csv
+2025-10-15 18:38:04,041 - WARNING - No text column found in alpha_vantage_processed_20251013_180634.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:38:04,047 - INFO - Loaded 964 records from news_processed_20251013_180635.csv
+2025-10-15 18:38:04,047 - INFO - Analyzing sentiment for 964 records
+2025-10-15 18:38:04,047 - INFO - Analyzing sentiment for 964 records
+2025-10-15 18:38:04,048 - INFO - Processing record 0/964
+2025-10-15 18:38:05,380 - INFO - Processing record 100/964
+2025-10-15 18:38:06,679 - INFO - Processing record 200/964
+2025-10-15 18:38:07,990 - INFO - Processing record 300/964
+2025-10-15 18:38:09,284 - INFO - Processing record 400/964
+2025-10-15 18:38:10,591 - INFO - Processing record 500/964
+2025-10-15 18:38:11,926 - INFO - Processing record 600/964
+2025-10-15 18:38:13,247 - INFO - Processing record 700/964
+2025-10-15 18:38:14,560 - INFO - Processing record 800/964
+2025-10-15 18:38:15,864 - INFO - Processing record 900/964
+2025-10-15 18:38:16,709 - INFO - Sentiment analysis complete
+2025-10-15 18:38:16,750 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183816.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:38:16,759 - INFO - Loaded 283 records from reddit_processed_20251013_180635.csv
+2025-10-15 18:38:16,759 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:38:16,759 - INFO - Analyzing sentiment for 283 records
+2025-10-15 18:38:16,759 - INFO - Processing record 0/283
+2025-10-15 18:38:23,127 - INFO - Processing record 100/283
+2025-10-15 18:38:28,944 - INFO - Processing record 200/283
+2025-10-15 18:38:34,031 - INFO - Sentiment analysis complete
+2025-10-15 18:38:34,031 - WARNING - No date column found in reddit_processed_20251013_180635.csv, skipping aggregation
+2025-10-15 18:38:34,059 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183834.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:38:34,067 - INFO - Loaded 11245 records from fred_processed_20251013_180636.csv
+2025-10-15 18:38:34,067 - WARNING - No text column found in fred_processed_20251013_180636.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:38:34,069 - INFO - Loaded 192 records from government_processed_20251013_180636.csv
+2025-10-15 18:38:34,069 - WARNING - No text column found in government_processed_20251013_180636.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:38:34,074 - INFO - Loaded 3700 records from alpha_vantage_processed_20251013_192958.csv
+2025-10-15 18:38:34,074 - WARNING - No text column found in alpha_vantage_processed_20251013_192958.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:38:34,080 - INFO - Loaded 1028 records from news_processed_20251013_192959.csv
+2025-10-15 18:38:34,080 - INFO - Analyzing sentiment for 1028 records
+2025-10-15 18:38:34,080 - INFO - Analyzing sentiment for 1028 records
+2025-10-15 18:38:34,080 - INFO - Processing record 0/1028
+2025-10-15 18:38:35,399 - INFO - Processing record 100/1028
+2025-10-15 18:38:36,702 - INFO - Processing record 200/1028
+2025-10-15 18:38:38,025 - INFO - Processing record 300/1028
+2025-10-15 18:38:39,323 - INFO - Processing record 400/1028
+2025-10-15 18:38:40,627 - INFO - Processing record 500/1028
+2025-10-15 18:38:41,955 - INFO - Processing record 600/1028
+2025-10-15 18:38:43,268 - INFO - Processing record 700/1028
+2025-10-15 18:38:44,589 - INFO - Processing record 800/1028
+2025-10-15 18:38:45,894 - INFO - Processing record 900/1028
+2025-10-15 18:38:47,219 - INFO - Processing record 1000/1028
+2025-10-15 18:38:47,596 - INFO - Sentiment analysis complete
+2025-10-15 18:38:47,638 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183847.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:38:47,652 - INFO - Loaded 360 records from reddit_processed_20251013_192959.csv
+2025-10-15 18:38:47,652 - INFO - Analyzing sentiment for 360 records
+2025-10-15 18:38:47,652 - INFO - Analyzing sentiment for 360 records
+2025-10-15 18:38:47,652 - INFO - Processing record 0/360
+2025-10-15 18:38:54,119 - INFO - Processing record 100/360
+2025-10-15 18:38:59,877 - INFO - Processing record 200/360
+2025-10-15 18:39:05,931 - INFO - Processing record 300/360
+2025-10-15 18:39:09,975 - INFO - Sentiment analysis complete
+2025-10-15 18:39:09,975 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:39:09,975 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:39:10,004 - INFO - Aggregated sentiment for 47 ticker-date combinations
+2025-10-15 18:39:10,015 - INFO - Saved aggregated sentiment to data/sentiment/reddit_daily_sentiment_20251015_183910.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 47
+  Unique tickers: 27
+  Date range: 2025-10-06 to 2025-10-13
+  Sentiment distribution:
+    Bullish: 33
+    Neutral: 3
+    Bearish: 11
+    Low volume days: 40
+2025-10-15 18:39:10,052 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183910.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:39:10,061 - INFO - Loaded 12106 records from fred_processed_20251013_193000.csv
+2025-10-15 18:39:10,062 - WARNING - No text column found in fred_processed_20251013_193000.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:39:10,064 - INFO - Loaded 384 records from government_processed_20251013_193000.csv
+2025-10-15 18:39:10,064 - WARNING - No text column found in government_processed_20251013_193000.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:39:10,071 - INFO - Loaded 4000 records from alpha_vantage_processed_20251013_194326.csv
+2025-10-15 18:39:10,071 - WARNING - No text column found in alpha_vantage_processed_20251013_194326.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:39:10,084 - INFO - Loaded 1092 records from news_processed_20251013_194327.csv
+2025-10-15 18:39:10,085 - INFO - Analyzing sentiment for 1092 records
+2025-10-15 18:39:10,085 - INFO - Analyzing sentiment for 1092 records
+2025-10-15 18:39:10,085 - INFO - Processing record 0/1092
+2025-10-15 18:39:11,411 - INFO - Processing record 100/1092
+2025-10-15 18:39:12,730 - INFO - Processing record 200/1092
+2025-10-15 18:39:14,056 - INFO - Processing record 300/1092
+2025-10-15 18:39:15,410 - INFO - Processing record 400/1092
+2025-10-15 18:39:16,799 - INFO - Processing record 500/1092
+2025-10-15 18:39:18,201 - INFO - Processing record 600/1092
+2025-10-15 18:39:19,540 - INFO - Processing record 700/1092
+2025-10-15 18:39:20,870 - INFO - Processing record 800/1092
+2025-10-15 18:39:22,196 - INFO - Processing record 900/1092
+2025-10-15 18:39:23,547 - INFO - Processing record 1000/1092
+2025-10-15 18:39:24,792 - INFO - Sentiment analysis complete
+2025-10-15 18:39:24,835 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_183924.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:39:24,849 - INFO - Loaded 437 records from reddit_processed_20251013_194327.csv
+2025-10-15 18:39:24,849 - INFO - Analyzing sentiment for 437 records
+2025-10-15 18:39:24,849 - INFO - Analyzing sentiment for 437 records
+2025-10-15 18:39:24,849 - INFO - Processing record 0/437
+2025-10-15 18:39:31,129 - INFO - Processing record 100/437
+2025-10-15 18:39:36,838 - INFO - Processing record 200/437
+2025-10-15 18:39:42,955 - INFO - Processing record 300/437
+2025-10-15 18:39:50,033 - INFO - Processing record 400/437
+2025-10-15 18:39:52,424 - INFO - Sentiment analysis complete
+2025-10-15 18:39:52,424 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:39:52,424 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:39:52,465 - INFO - Aggregated sentiment for 47 ticker-date combinations
+2025-10-15 18:39:52,475 - INFO - Saved aggregated sentiment to data/sentiment/reddit_daily_sentiment_20251015_183952.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 47
+  Unique tickers: 27
+  Date range: 2025-10-06 to 2025-10-13
+  Sentiment distribution:
+    Bullish: 33
+    Neutral: 3
+    Bearish: 11
+    Low volume days: 30
+2025-10-15 18:39:52,526 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_183952.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:39:52,541 - INFO - Loaded 12967 records from fred_processed_20251013_194328.csv
+2025-10-15 18:39:52,542 - WARNING - No text column found in fred_processed_20251013_194328.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:39:52,544 - INFO - Loaded 576 records from government_processed_20251013_194328.csv
+2025-10-15 18:39:52,544 - WARNING - No text column found in government_processed_20251013_194328.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:39:52,549 - INFO - Loaded 4600 records from alpha_vantage_processed_20251013_200128.csv
+2025-10-15 18:39:52,549 - WARNING - No text column found in alpha_vantage_processed_20251013_200128.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:39:52,556 - INFO - Loaded 1220 records from news_processed_20251013_200129.csv
+2025-10-15 18:39:52,556 - INFO - Analyzing sentiment for 1220 records
+2025-10-15 18:39:52,556 - INFO - Analyzing sentiment for 1220 records
+2025-10-15 18:39:52,556 - INFO - Processing record 0/1220
+2025-10-15 18:39:53,880 - INFO - Processing record 100/1220
+2025-10-15 18:39:55,190 - INFO - Processing record 200/1220
+2025-10-15 18:39:56,513 - INFO - Processing record 300/1220
+2025-10-15 18:39:57,819 - INFO - Processing record 400/1220
+2025-10-15 18:39:59,139 - INFO - Processing record 500/1220
+2025-10-15 18:40:00,486 - INFO - Processing record 600/1220
+2025-10-15 18:40:01,822 - INFO - Processing record 700/1220
+2025-10-15 18:40:03,161 - INFO - Processing record 800/1220
+2025-10-15 18:40:04,487 - INFO - Processing record 900/1220
+2025-10-15 18:40:05,828 - INFO - Processing record 1000/1220
+2025-10-15 18:40:07,193 - INFO - Processing record 1100/1220
+2025-10-15 18:40:08,593 - INFO - Processing record 1200/1220
+2025-10-15 18:40:08,883 - INFO - Sentiment analysis complete
+2025-10-15 18:40:08,931 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_184008.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:40:08,945 - INFO - Loaded 514 records from reddit_processed_20251013_200129.csv
+2025-10-15 18:40:08,945 - INFO - Analyzing sentiment for 514 records
+2025-10-15 18:40:08,945 - INFO - Analyzing sentiment for 514 records
+2025-10-15 18:40:08,945 - INFO - Processing record 0/514
+2025-10-15 18:40:15,378 - INFO - Processing record 100/514
+2025-10-15 18:40:21,149 - INFO - Processing record 200/514
+2025-10-15 18:40:27,214 - INFO - Processing record 300/514
+2025-10-15 18:40:34,170 - INFO - Processing record 400/514
+2025-10-15 18:40:40,904 - INFO - Processing record 500/514
+2025-10-15 18:40:41,863 - INFO - Sentiment analysis complete
+2025-10-15 18:40:41,863 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:40:41,863 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:40:41,894 - INFO - Aggregated sentiment for 47 ticker-date combinations
+2025-10-15 18:40:41,900 - INFO - Saved aggregated sentiment to data/sentiment/reddit_daily_sentiment_20251015_184041.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 47
+  Unique tickers: 27
+  Date range: 2025-10-06 to 2025-10-13
+  Sentiment distribution:
+    Bullish: 33
+    Neutral: 3
+    Bearish: 11
+    Low volume days: 0
+2025-10-15 18:40:41,966 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_184041.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:40:41,980 - INFO - Loaded 14689 records from fred_processed_20251013_200130.csv
+2025-10-15 18:40:41,980 - WARNING - No text column found in fred_processed_20251013_200130.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:40:41,983 - INFO - Loaded 960 records from government_processed_20251013_200130.csv
+2025-10-15 18:40:41,983 - WARNING - No text column found in government_processed_20251013_200130.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:40:41,987 - INFO - Loaded 4600 records from alpha_vantage_processed_20251013_200902.csv
+2025-10-15 18:40:41,987 - WARNING - No text column found in alpha_vantage_processed_20251013_200902.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:40:41,995 - INFO - Loaded 1220 records from news_processed_20251013_200902.csv
+2025-10-15 18:40:41,995 - INFO - Analyzing sentiment for 1220 records
+2025-10-15 18:40:41,995 - INFO - Analyzing sentiment for 1220 records
+2025-10-15 18:40:41,996 - INFO - Processing record 0/1220
+2025-10-15 18:40:43,324 - INFO - Processing record 100/1220
+2025-10-15 18:40:44,629 - INFO - Processing record 200/1220
+2025-10-15 18:40:45,940 - INFO - Processing record 300/1220
+2025-10-15 18:40:47,249 - INFO - Processing record 400/1220
+2025-10-15 18:40:48,574 - INFO - Processing record 500/1220
+2025-10-15 18:40:49,908 - INFO - Processing record 600/1220
+2025-10-15 18:40:51,222 - INFO - Processing record 700/1220
+2025-10-15 18:40:52,550 - INFO - Processing record 800/1220
+2025-10-15 18:40:53,863 - INFO - Processing record 900/1220
+2025-10-15 18:40:55,185 - INFO - Processing record 1000/1220
+2025-10-15 18:40:56,519 - INFO - Processing record 1100/1220
+2025-10-15 18:40:57,864 - INFO - Processing record 1200/1220
+2025-10-15 18:40:58,134 - INFO - Sentiment analysis complete
+2025-10-15 18:40:58,190 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_184058.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:40:58,206 - INFO - Loaded 514 records from reddit_processed_20251013_200903.csv
+2025-10-15 18:40:58,206 - INFO - Analyzing sentiment for 514 records
+2025-10-15 18:40:58,206 - INFO - Analyzing sentiment for 514 records
+2025-10-15 18:40:58,206 - INFO - Processing record 0/514
+2025-10-15 18:41:04,837 - INFO - Processing record 100/514
+2025-10-15 18:41:10,623 - INFO - Processing record 200/514
+2025-10-15 18:41:16,748 - INFO - Processing record 300/514
+2025-10-15 18:41:23,685 - INFO - Processing record 400/514
+2025-10-15 18:41:30,202 - INFO - Processing record 500/514
+2025-10-15 18:41:31,167 - INFO - Sentiment analysis complete
+2025-10-15 18:41:31,167 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:41:31,167 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:41:31,204 - INFO - Aggregated sentiment for 47 ticker-date combinations
+2025-10-15 18:41:31,209 - INFO - Saved aggregated sentiment to data/sentiment/reddit_daily_sentiment_20251015_184131.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 47
+  Unique tickers: 27
+  Date range: 2025-10-06 to 2025-10-13
+  Sentiment distribution:
+    Bullish: 33
+    Neutral: 3
+    Bearish: 11
+    Low volume days: 0
+2025-10-15 18:41:31,289 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_184131.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:41:31,300 - INFO - Loaded 14689 records from fred_processed_20251013_200903.csv
+2025-10-15 18:41:31,300 - WARNING - No text column found in fred_processed_20251013_200903.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:41:31,303 - INFO - Loaded 960 records from government_processed_20251013_200903.csv
+2025-10-15 18:41:31,303 - WARNING - No text column found in government_processed_20251013_200903.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:41:31,308 - INFO - Loaded 5800 records from alpha_vantage_processed_20251015_181241.csv
+2025-10-15 18:41:31,308 - WARNING - No text column found in alpha_vantage_processed_20251015_181241.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:41:31,319 - INFO - Loaded 1309 records from news_processed_20251015_181242.csv
+2025-10-15 18:41:31,319 - INFO - Analyzing sentiment for 1309 records
+2025-10-15 18:41:31,319 - INFO - Analyzing sentiment for 1309 records
+2025-10-15 18:41:31,319 - INFO - Processing record 0/1309
+2025-10-15 18:41:32,642 - INFO - Processing record 100/1309
+2025-10-15 18:41:33,937 - INFO - Processing record 200/1309
+2025-10-15 18:41:35,260 - INFO - Processing record 300/1309
+2025-10-15 18:41:36,561 - INFO - Processing record 400/1309
+2025-10-15 18:41:37,866 - INFO - Processing record 500/1309
+2025-10-15 18:41:39,199 - INFO - Processing record 600/1309
+2025-10-15 18:41:40,505 - INFO - Processing record 700/1309
+2025-10-15 18:41:41,815 - INFO - Processing record 800/1309
+2025-10-15 18:41:43,146 - INFO - Processing record 900/1309
+2025-10-15 18:41:44,520 - INFO - Processing record 1000/1309
+2025-10-15 18:41:45,914 - INFO - Processing record 1100/1309
+2025-10-15 18:41:47,244 - INFO - Processing record 1200/1309
+2025-10-15 18:41:48,552 - INFO - Processing record 1300/1309
+2025-10-15 18:41:48,663 - INFO - Sentiment analysis complete
+2025-10-15 18:41:48,719 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_184148.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:41:48,743 - INFO - Loaded 1388 records from reddit_processed_20251015_181243.csv
+2025-10-15 18:41:48,743 - INFO - Analyzing sentiment for 1388 records
+2025-10-15 18:41:48,743 - INFO - Analyzing sentiment for 1388 records
+2025-10-15 18:41:48,743 - INFO - Processing record 0/1388
+2025-10-15 18:41:55,135 - INFO - Processing record 100/1388
+2025-10-15 18:42:01,005 - INFO - Processing record 200/1388
+2025-10-15 18:42:07,083 - INFO - Processing record 300/1388
+2025-10-15 18:42:14,018 - INFO - Processing record 400/1388
+2025-10-15 18:42:20,844 - INFO - Processing record 500/1388
+2025-10-15 18:42:28,310 - INFO - Processing record 600/1388
+2025-10-15 18:42:35,479 - INFO - Processing record 700/1388
+2025-10-15 18:42:42,816 - INFO - Processing record 800/1388
+2025-10-15 18:42:50,414 - INFO - Processing record 900/1388
+2025-10-15 18:42:55,915 - INFO - Processing record 1000/1388
+2025-10-15 18:43:02,217 - INFO - Processing record 1100/1388
+2025-10-15 18:43:09,622 - INFO - Processing record 1200/1388
+2025-10-15 18:43:16,844 - INFO - Processing record 1300/1388
+2025-10-15 18:43:23,219 - INFO - Sentiment analysis complete
+2025-10-15 18:43:23,219 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:43:23,219 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:43:23,353 - INFO - Aggregated sentiment for 392 ticker-date combinations
+2025-10-15 18:43:23,366 - INFO - Saved aggregated sentiment to data/sentiment/reddit_daily_sentiment_20251015_184323.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 392
+  Unique tickers: 130
+  Date range: 2025-07-17 to 2025-10-15
+  Sentiment distribution:
+    Bullish: 310
+    Neutral: 24
+    Bearish: 58
+    Low volume days: 273
+2025-10-15 18:43:23,512 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_184323.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:43:23,530 - INFO - Loaded 15007 records from fred_processed_20251015_181244.csv
+2025-10-15 18:43:23,530 - WARNING - No text column found in fred_processed_20251015_181244.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:43:23,532 - INFO - Loaded 960 records from government_processed_20251015_181244.csv
+2025-10-15 18:43:23,532 - WARNING - No text column found in government_processed_20251015_181244.csv
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+2025-10-15 18:43:23,538 - INFO - Loaded 6100 records from alpha_vantage_processed_20251015_182134.csv
+2025-10-15 18:43:23,538 - WARNING - No text column found in alpha_vantage_processed_20251015_182134.csv
+
+======================================================================
+Processing: NEWS
+======================================================================
+2025-10-15 18:43:23,545 - INFO - Loaded 1356 records from news_processed_20251015_182134.csv
+2025-10-15 18:43:23,545 - INFO - Analyzing sentiment for 1356 records
+2025-10-15 18:43:23,545 - INFO - Analyzing sentiment for 1356 records
+2025-10-15 18:43:23,545 - INFO - Processing record 0/1356
+2025-10-15 18:43:24,868 - INFO - Processing record 100/1356
+2025-10-15 18:43:26,187 - INFO - Processing record 200/1356
+2025-10-15 18:43:27,506 - INFO - Processing record 300/1356
+2025-10-15 18:43:28,812 - INFO - Processing record 400/1356
+2025-10-15 18:43:30,124 - INFO - Processing record 500/1356
+2025-10-15 18:43:31,460 - INFO - Processing record 600/1356
+2025-10-15 18:43:32,779 - INFO - Processing record 700/1356
+2025-10-15 18:43:34,095 - INFO - Processing record 800/1356
+2025-10-15 18:43:35,405 - INFO - Processing record 900/1356
+2025-10-15 18:43:36,724 - INFO - Processing record 1000/1356
+2025-10-15 18:43:38,065 - INFO - Processing record 1100/1356
+2025-10-15 18:43:39,417 - INFO - Processing record 1200/1356
+2025-10-15 18:43:40,745 - INFO - Processing record 1300/1356
+2025-10-15 18:43:41,491 - INFO - Sentiment analysis complete
+2025-10-15 18:43:41,555 - INFO - Saved sentiment analysis to data/sentiment/news_with_sentiment_20251015_184341.csv
+
+======================================================================
+Processing: REDDIT
+======================================================================
+2025-10-15 18:43:41,588 - INFO - Loaded 2263 records from reddit_processed_20251015_182136.csv
+2025-10-15 18:43:41,588 - INFO - Analyzing sentiment for 2263 records
+2025-10-15 18:43:41,588 - INFO - Analyzing sentiment for 2263 records
+2025-10-15 18:43:41,588 - INFO - Processing record 0/2263
+2025-10-15 18:43:48,010 - INFO - Processing record 100/2263
+2025-10-15 18:43:53,762 - INFO - Processing record 200/2263
+2025-10-15 18:43:59,823 - INFO - Processing record 300/2263
+2025-10-15 18:44:06,672 - INFO - Processing record 400/2263
+2025-10-15 18:44:13,207 - INFO - Processing record 500/2263
+2025-10-15 18:44:20,607 - INFO - Processing record 600/2263
+2025-10-15 18:44:27,610 - INFO - Processing record 700/2263
+2025-10-15 18:44:34,613 - INFO - Processing record 800/2263
+2025-10-15 18:44:42,459 - INFO - Processing record 900/2263
+2025-10-15 18:44:48,304 - INFO - Processing record 1000/2263
+2025-10-15 18:44:55,111 - INFO - Processing record 1100/2263
+2025-10-15 18:45:03,114 - INFO - Processing record 1200/2263
+2025-10-15 18:45:10,697 - INFO - Processing record 1300/2263
+2025-10-15 18:45:18,418 - INFO - Processing record 1400/2263
+2025-10-15 18:45:25,833 - INFO - Processing record 1500/2263
+2025-10-15 18:45:33,195 - INFO - Processing record 1600/2263
+2025-10-15 18:45:40,463 - INFO - Processing record 1700/2263
+2025-10-15 18:45:47,308 - INFO - Processing record 1800/2263
+2025-10-15 18:45:53,575 - INFO - Processing record 1900/2263
+2025-10-15 18:46:00,426 - INFO - Processing record 2000/2263
+2025-10-15 18:46:08,789 - INFO - Processing record 2100/2263
+2025-10-15 18:46:16,684 - INFO - Processing record 2200/2263
+2025-10-15 18:46:21,082 - INFO - Sentiment analysis complete
+2025-10-15 18:46:21,082 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:46:21,082 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:46:21,277 - INFO - Aggregated sentiment for 393 ticker-date combinations
+2025-10-15 18:46:21,292 - INFO - Saved aggregated sentiment to data/sentiment/reddit_daily_sentiment_20251015_184621.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 393
+  Unique tickers: 130
+  Date range: 2025-07-17 to 2025-10-15
+  Sentiment distribution:
+    Bullish: 311
+    Neutral: 24
+    Bearish: 58
+    Low volume days: 155
+2025-10-15 18:46:21,558 - INFO - Saved sentiment analysis to data/sentiment/reddit_with_sentiment_20251015_184621.csv
+
+======================================================================
+Processing: TWITTER
+======================================================================
+2025-10-15 18:46:21,567 - INFO - Loaded 489 records from twitter_processed_20251015_182136.csv
+2025-10-15 18:46:21,567 - INFO - Analyzing sentiment for 489 records
+2025-10-15 18:46:21,567 - INFO - Analyzing sentiment for 489 records
+2025-10-15 18:46:21,567 - INFO - Processing record 0/489
+2025-10-15 18:46:23,839 - INFO - Processing record 100/489
+2025-10-15 18:46:25,949 - INFO - Processing record 200/489
+2025-10-15 18:46:28,289 - INFO - Processing record 300/489
+2025-10-15 18:46:30,869 - INFO - Processing record 400/489
+2025-10-15 18:46:33,044 - INFO - Sentiment analysis complete
+2025-10-15 18:46:33,045 - INFO - Using date column: 'created_at' for aggregation
+2025-10-15 18:46:33,045 - INFO - Aggregating daily sentiment by ticker
+2025-10-15 18:46:33,159 - INFO - Aggregated sentiment for 359 ticker-date combinations
+2025-10-15 18:46:33,170 - INFO - Saved aggregated sentiment to data/sentiment/twitter_daily_sentiment_20251015_184633.csv
+
+Daily Sentiment Summary:
+  Ticker-Date combinations: 359
+  Unique tickers: 359
+  Date range: 2025-10-15 to 2025-10-15
+  Sentiment distribution:
+    Bullish: 265
+    Neutral: 45
+    Bearish: 49
+    Low volume days: 352
+2025-10-15 18:46:33,194 - INFO - Saved sentiment analysis to data/sentiment/twitter_with_sentiment_20251015_184633.csv
+
+======================================================================
+Processing: FRED
+======================================================================
+2025-10-15 18:46:33,212 - INFO - Loaded 15076 records from fred_processed_20251015_182137.csv
+2025-10-15 18:46:33,212 - WARNING - No text column found in fred_processed_20251015_182137.csv
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+2025-10-15 18:46:33,215 - INFO - Loaded 960 records from government_processed_20251015_182137.csv
+2025-10-15 18:46:33,216 - WARNING - No text column found in government_processed_20251015_182137.csv
+
+======================================================================
+SENTIMENT ANALYSIS SUMMARY
+======================================================================
+
+Total records analyzed: 4,108
+
+Overall sentiment distribution:
+  Bullish: 2,711 (66.0%)
+  Neutral: 484 (11.8%)
+  Bearish: 913 (22.2%)
+
+Detailed results by source:
+
+  NEWS:
+    Records: 1,356
+    Avg Sentiment: 0.025
+    Distribution:
+      Bullish: 630 (46.5%)
+      Neutral: 301 (22.2%)
+      Bearish: 425 (31.3%)
+
+  REDDIT:
+    Records: 2,263
+    Avg Sentiment: 0.201
+    Distribution:
+      Bullish: 1719 (76.0%)
+      Neutral: 123 (5.4%)
+      Bearish: 421 (18.6%)
+
+  TWITTER:
+    Records: 489
+    Avg Sentiment: 0.212
+    Distribution:
+      Bullish: 362 (74.0%)
+      Neutral: 60 (12.3%)
+      Bearish: 67 (13.7%)
+
+
+Sentiment analysis results saved to: data/sentiment/
+
+Next steps:
+  Step 4: User Preference System
+  Step 5: Model Integration
+  Step 6: Risk Management Layer
+
+======================================================================

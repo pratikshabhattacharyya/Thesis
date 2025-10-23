@@ -1,0 +1,53 @@
+{
+  "user_id": "aggressive_default",
+  "risk_level": "aggressive",
+  "created_at": "2025-10-20T20:52:24.699710",
+  "last_updated": "2025-10-20T20:52:24.699712",
+  "risk_management": {
+    "max_position_size": 0.05,
+    "min_stocks": 5,
+    "max_stocks": 12,
+    "stop_loss_percentage": 0.15,
+    "max_daily_loss": 0.05,
+    "cash_reserve_min": 0.1,
+    "cash_reserve_max": 0.2
+  },
+  "time_horizon": {
+    "holding_period": "weekly",
+    "rebalancing_frequency": "weekly",
+    "sentiment_lookback_days": 2,
+    "price_history_days": 60
+  },
+  "sentiment_params": {
+    "news_weight": 0.6,
+    "social_weight": 0.4,
+    "min_confidence_threshold": 0.48,
+    "min_mention_volume": 3,
+    "source_reliability_weights": {
+      "reuters": 1.0,
+      "bloomberg": 1.0,
+      "wsj": 0.95,
+      "newsapi": 0.8,
+      "reddit": 0.5,
+      "twitter": 0.4
+    }
+  },
+  "market_focus": {
+    "allowed_sectors": [
+      "Technology",
+      "Healthcare",
+      "Financial Services",
+      "Consumer Cyclical",
+      "Industrials"
+    ],
+    "excluded_sectors": [],
+    "market_cap_focus": [
+      "large_cap"
+    ],
+    "geographic_focus": [
+      "US"
+    ]
+  },
+  "acknowledged_risks": false,
+  "completed_education": false
+}

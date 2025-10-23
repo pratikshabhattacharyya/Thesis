@@ -1,0 +1,19 @@
+# requirements_sentiment.txt
+# Install with: pip install -r requirements_sentiment.txt
+
+# Core dependencies (already installed)
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Sentiment Analysis Models
+transformers>=4.30.0      # For FinBERT
+torch>=2.0.0              # Required by transformers
+vaderSentiment>=3.3.2     # VADER sentiment
+textblob>=0.17.1          # TextBlob sentiment
+
+# Additional NLP tools
+nltk>=3.8                 # Natural Language Toolkit
+scikit-learn>=1.2.0       # For evaluation metrics
+
+# Optional but recommended
+accelerate>=0.20.0        # Speeds up transformer models

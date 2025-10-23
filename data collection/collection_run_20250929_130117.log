@@ -1,0 +1,47 @@
+2025-09-29 13:01:17,425 - __main__ - ERROR - Config file not found: config.json
+2025-09-29 13:01:17,425 - __main__ - INFO - Creating default config file...
+2025-09-29 13:01:17,425 - __main__ - INFO - Created config.json - please update with your API keys
+2025-09-29 13:01:21,653 - __main__ - INFO - ============================================================
+2025-09-29 13:01:21,654 - __main__ - INFO - Starting FRED (Federal Reserve Economic Data) Collection
+2025-09-29 13:01:21,654 - __main__ - INFO - ============================================================
+2025-09-29 13:01:22,182 - fred_collector - INFO - Starting FRED collection
+2025-09-29 13:01:22,523 - fred_collector - ERROR - Failed to fetch GDP: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=GDP&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:22,779 - fred_collector - ERROR - Failed to fetch GDPC1: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=GDPC1&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:23,019 - fred_collector - ERROR - Failed to fetch UNRATE: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:23,271 - fred_collector - ERROR - Failed to fetch CPIAUCSL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCSL&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:23,505 - fred_collector - ERROR - Failed to fetch FEDFUNDS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=FEDFUNDS&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:23,758 - fred_collector - ERROR - Failed to fetch M2SL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=M2SL&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:23,991 - fred_collector - ERROR - Failed to fetch UMCSENT: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=UMCSENT&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:24,261 - fred_collector - ERROR - Failed to fetch INDPRO: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=INDPRO&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:24,543 - fred_collector - ERROR - Failed to fetch PAYEMS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=PAYEMS&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:24,906 - fred_collector - ERROR - Failed to fetch RSAFS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=RSAFS&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:25,138 - fred_collector - ERROR - Failed to fetch HOUST: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=HOUST&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:25,371 - fred_collector - ERROR - Failed to fetch DGS10: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:25,646 - fred_collector - ERROR - Failed to fetch DGS2: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DGS2&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:26,020 - fred_collector - ERROR - Failed to fetch T10Y2Y: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=T10Y2Y&api_key=YOUR_FRED_API_KEY&file_type=json&observation_start=2024-09-29
+2025-09-29 13:01:26,275 - fred_collector - ERROR - Failed to fetch GDP: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=GDP&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:26,505 - fred_collector - ERROR - Failed to fetch GDPC1: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=GDPC1&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:26,873 - fred_collector - ERROR - Failed to fetch UNRATE: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:27,154 - fred_collector - ERROR - Failed to fetch CPIAUCSL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCSL&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:27,481 - fred_collector - ERROR - Failed to fetch FEDFUNDS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=FEDFUNDS&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:27,712 - fred_collector - ERROR - Failed to fetch M2SL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=M2SL&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:28,043 - fred_collector - ERROR - Failed to fetch UMCSENT: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=UMCSENT&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:28,353 - fred_collector - ERROR - Failed to fetch INDPRO: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=INDPRO&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:28,604 - fred_collector - ERROR - Failed to fetch PAYEMS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=PAYEMS&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:28,919 - fred_collector - ERROR - Failed to fetch RSAFS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=RSAFS&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:29,197 - fred_collector - ERROR - Failed to fetch HOUST: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=HOUST&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:29,719 - fred_collector - ERROR - Failed to fetch DGS10: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:30,023 - fred_collector - ERROR - Failed to fetch DGS2: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DGS2&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:30,448 - fred_collector - ERROR - Failed to fetch T10Y2Y: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=T10Y2Y&api_key=YOUR_FRED_API_KEY&file_type=json&limit=2
+2025-09-29 13:01:30,554 - fred_collector - INFO - FRED collection complete
+2025-09-29 13:01:30,555 - __main__ - INFO - FRED collection complete: 0 datasets
+2025-09-29 13:01:30,555 - __main__ - INFO - ============================================================
+2025-09-29 13:01:30,555 - __main__ - INFO - Starting Alpha Vantage Collection (Stock Prices & News)
+2025-09-29 13:01:30,555 - __main__ - INFO - ============================================================
+2025-09-29 13:01:30,560 - alpha_vantage_collector - INFO - Starting Alpha Vantage collection
+2025-09-29 13:01:30,732 - alpha_vantage_collector - INFO - Collected 100 records for AAPL
+2025-09-29 13:01:42,716 - alpha_vantage_collector - INFO - Collected 100 records for MSFT
+2025-09-29 13:01:54,736 - alpha_vantage_collector - INFO - Collected 100 records for GOOGL
+2025-09-29 13:02:06,712 - alpha_vantage_collector - INFO - Collected 100 records for AMZN
+2025-09-29 13:02:18,708 - alpha_vantage_collector - INFO - Collected 100 records for TSLA
+2025-09-29 13:02:30,732 - alpha_vantage_collector - INFO - Collected 100 records for NVDA
