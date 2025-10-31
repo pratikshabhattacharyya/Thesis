@@ -1,8 +1,34 @@
+# Ignore Python cache and environment folders
 __pycache__/
 *.pyc
 *.pyo
 .venv/
 venv/
-.streamlit/
-.env
+
+# Ignore data and models
+data/
+datasets/
+cache/
+models/
+checkpoints/
+logs/
+outputs/
+results/
+notebooks/
+.ipynb_checkpoints/
+
+# Ignore system files
 .DS_Store
+.env
+*.csv
+*.xlsx
+*.parquet
+*.feather
+*.pickle
+*.zip
+*.tar
+*.gz
+*.h5
+*.pt
+*.pth
+*.npz
