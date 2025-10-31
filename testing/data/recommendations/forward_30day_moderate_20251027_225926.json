@@ -1,0 +1,139 @@
+{
+  "generated_at": "2025-10-27 22:59:26",
+  "profile": "moderate",
+  "analysis_window": "30 days",
+  "recommendations": {
+    "buy": [
+      {
+        "ticker": "META",
+        "signal": 0.17708556424744287,
+        "sentiment": 0.2596253488728404,
+        "sentiment_trend": 0.0,
+        "confidence": 0.9499999999999998,
+        "mentions": 9,
+        "momentum": 0.0176728697228139,
+        "volatility": 0.015836778977807112,
+        "technical_score": 0.0,
+        "volume_ratio": 0.7752628748060474,
+        "current_price": 738.3599853515625,
+        "date": "2025-10-24"
+      },
+      {
+        "ticker": "COST",
+        "signal": 0.13737192561199765,
+        "sentiment": 0.23650392163202075,
+        "sentiment_trend": -4.7849852136128135e-09,
+        "confidence": 0.95,
+        "mentions": 489,
+        "momentum": 0.002273852540956689,
+        "volatility": 0.012561141642527666,
+        "technical_score": 0.0,
+        "volume_ratio": 0.8289018297139514,
+        "current_price": 932.1400146484375,
+        "date": "2025-10-24"
+      },
+      {
+        "ticker": "MSFT",
+        "signal": 0.1192054782465372,
+        "sentiment": 0.11223590661586755,
+        "sentiment_trend": 0.3313814300002486,
+        "confidence": 0.6373420919656392,
+        "mentions": 1979,
+        "momentum": 0.0003063431752587942,
+        "volatility": 0.008585768557666969,
+        "technical_score": 0.0,
+        "volume_ratio": 0.9429520756843439,
+        "current_price": 523.6099853515625,
+        "date": "2025-10-24"
+      }
+    ],
+    "sell": [
+      {
+        "ticker": "PFE",
+        "signal": -0.22966176607526723,
+        "sentiment": -0.46726175283404947,
+        "sentiment_trend": 1.882376199358049e-09,
+        "confidence": 0.95,
+        "mentions": 489,
+        "momentum": -0.01810830985777201,
+        "volatility": 0.025913551916766923,
+        "technical_score": 0.0,
+        "volume_ratio": 0.6607433938984425,
+        "current_price": 24.760000228881836,
+        "date": "2025-10-24"
+      },
+      {
+        "ticker": "UAL",
+        "signal": -0.2259487888238605,
+        "sentiment": -0.44446128251385875,
+        "sentiment_trend": -3.3178366720676422e-09,
+        "confidence": 0.95,
+        "mentions": 16,
+        "momentum": -0.013172195544437937,
+        "volatility": 0.028834315628155117,
+        "technical_score": 0.0,
+        "volume_ratio": 1.2996950355205288,
+        "current_price": 99.30999755859375,
+        "date": "2025-10-24"
+      },
+      {
+        "ticker": "V",
+        "signal": -0.174090145519733,
+        "sentiment": -0.2773281408339062,
+        "sentiment_trend": 0.0249897928621568,
+        "confidence": 0.9499999999999998,
+        "mentions": 516,
+        "momentum": -0.009963653456977584,
+        "volatility": 0.01189567814239371,
+        "technical_score": 0.0,
+        "volume_ratio": 0.971444568868981,
+        "current_price": 347.3800048828125,
+        "date": "2025-10-24"
+      },
+      {
+        "ticker": "WMT",
+        "signal": -0.09304317322919685,
+        "sentiment": -0.2754206367230122,
+        "sentiment_trend": -2.1154700935444026e-08,
+        "confidence": 0.95,
+        "mentions": 489,
+        "momentum": 0.026822889709462894,
+        "volatility": 0.014858660411798523,
+        "technical_score": 0.0,
+        "volume_ratio": 0.809427380907862,
+        "current_price": 106.16999816894531,
+        "date": "2025-10-24"
+      },
+      {
+        "ticker": "NVDA",
+        "signal": -0.06807990525967444,
+        "sentiment": -0.07148663246393745,
+        "sentiment_trend": -0.02841250449246406,
+        "confidence": 0.5938650306748465,
+        "mentions": 489,
+        "momentum": -0.015815920554802854,
+        "volatility": 0.02073138776275987,
+        "technical_score": 0.0,
+        "volume_ratio": 0.8639096004889547,
+        "current_price": 186.25999450683594,
+        "date": "2025-10-24"
+      }
+    ],
+    "hold": [
+      {
+        "ticker": "JPM",
+        "signal": -0.02522842420435128,
+        "sentiment": 0.0444114063866436,
+        "sentiment_trend": 0.0,
+        "confidence": 0.9499999999999998,
+        "mentions": 9,
+        "momentum": -0.023075346617092207,
+        "volatility": 0.013760663183514777,
+        "technical_score": 0.0,
+        "volume_ratio": 0.9198643253924438,
+        "current_price": 300.44000244140625,
+        "date": "2025-10-24"
+      }
+    ]
+  }
+}

@@ -10,9 +10,33 @@ from datetime import datetime
 import logging
 import sys
 
+# Get the directory where this script is located
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+# Get the Thesis Code directory (one level up from pipeline)
+thesis_dir = os.path.dirname(script_dir)
+
 # Add preprocessing directory to path
-sys.path.insert(0, 'preprocessing')
-from data_preprocessor import DataPreprocessor
+preprocessing_dir = os.path.join(thesis_dir, 'preprocessing')
+sys.path.insert(0, preprocessing_dir)
+
+print(f"📁 Script directory: {script_dir}")
+print(f"📁 Thesis directory: {thesis_dir}")
+print(f"📁 Preprocessing directory: {preprocessing_dir}")
+print(f"📁 Preprocessing exists: {os.path.exists(preprocessing_dir)}")
+
+# Check if data_preprocessor.py exists
+preprocessor_file = os.path.join(preprocessing_dir, 'data_preprocessor.py')
+print(f"📁 Looking for: {preprocessor_file}")
+print(f"📁 File exists: {os.path.exists(preprocessor_file)}\n")
+
+try:
+    from data_preprocessor import DataPreprocessor
+    print("✅ Successfully imported DataPreprocessor\n")
+except ImportError as e:
+    print(f"❌ Failed to import DataPreprocessor: {e}")
+    print(f"\nMake sure data_preprocessor.py exists in: {preprocessing_dir}")
+    sys.exit(1)
 
 # Setup logging
 logging.basicConfig(
@@ -23,11 +47,11 @@ logger = logging.getLogger(__name__)
 
 def load_csv_files(data_dir, source_type):
     """Load all CSV files for a given source type"""
-    pattern = f"{data_dir}/{source_type}/*.csv"
+    pattern = os.path.join(data_dir, source_type, "*.csv")
     files = glob.glob(pattern)
     
     if not files:
-        logger.warning(f"No files found for {source_type}")
+        logger.warning(f"No files found for {source_type} at {pattern}")
         return None
     
     logger.info(f"Found {len(files)} files for {source_type}")
@@ -38,6 +62,7 @@ def load_csv_files(data_dir, source_type):
         try:
             df = pd.read_csv(file)
             dfs.append(df)
+            logger.info(f"  Loaded {file}: {len(df)} records")
         except Exception as e:
             logger.error(f"Error loading {file}: {str(e)}")
     
@@ -55,10 +80,20 @@ def main():
     print("DATA PREPROCESSING PIPELINE - STEP 2")
     print("="*70 + "\n")
     
-    # Configuration
-    data_dir = "data"
-    output_dir = "data/processed"
+    # Configuration - use absolute paths
+    data_dir = os.path.join(thesis_dir, "data")
+    output_dir = os.path.join(data_dir, "processed")
     os.makedirs(output_dir, exist_ok=True)
+    
+    logger.info(f"Data directory: {data_dir}")
+    logger.info(f"Output directory: {output_dir}")
+    
+    # Check if data directory exists
+    if not os.path.exists(data_dir):
+        logger.error(f"Data directory not found: {data_dir}")
+        print(f"\n❌ Data directory does not exist: {data_dir}")
+        print("Please run the data collection script first (run_all_collectors.py)")
+        sys.exit(1)
     
     # Initialize preprocessor
     preprocessor = DataPreprocessor()
@@ -101,7 +136,7 @@ def main():
             
             # Save processed data
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-            output_file = f"{output_dir}/{source_name}_processed_{timestamp}.csv"
+            output_file = os.path.join(output_dir, f"{source_name}_processed_{timestamp}.csv")
             processed_df.to_csv(output_file, index=False)
             
             results[source_name] = {
@@ -132,6 +167,18 @@ def main():
     print("PREPROCESSING SUMMARY")
     print("="*70)
     
+    if not results:
+        print("\n⚠️  No data was processed. Possible reasons:")
+        print("  1. No data files found in the data directory")
+        print("  2. Run data collection first: python run_all_collectors.py")
+        print("  3. Check that data files exist in subdirectories:")
+        for source in sources.keys():
+            source_dir = os.path.join(data_dir, source)
+            exists = os.path.exists(source_dir)
+            status = "✅" if exists else "❌"
+            print(f"     {status} {source_dir}")
+        return
+    
     total_raw = sum(r['raw_count'] for r in results.values())
     total_processed = sum(r['processed_count'] for r in results.values())
     total_removed = sum(r['removed'] for r in results.values())
@@ -152,8 +199,8 @@ def main():
         print(f"    Retention: {retention:.1f}%")
         print(f"    File: {stats['output_file']}")
     
-    print(f"\n\nProcessed data saved to: {output_dir}/")
-    print("\nNext steps:")
+    print(f"\n\n💾 Processed data saved to: {output_dir}/")
+    print("\n📋 Next steps:")
     print("  Step 3: Sentiment Analysis Engine")
     print("  Step 4: User Preference System")
     print("  Step 5: Model Integration")

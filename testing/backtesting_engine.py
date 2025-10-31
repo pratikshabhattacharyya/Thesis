@@ -172,7 +172,7 @@ class BacktestEngine:
         total_cost = (shares * price) + cost
         
         if total_cost > self.cash:
-            print(f"  ⚠️  Insufficient cash for {ticker}: Need ${total_cost:.2f}, Have ${self.cash:.2f}")
+            print(f"Insufficient cash for {ticker}: Need ${total_cost:.2f}, Have ${self.cash:.2f}")
             return False
         
         self.cash -= total_cost
@@ -212,7 +212,7 @@ class BacktestEngine:
     def execute_sell(self, date: datetime, ticker: str, shares: int, price: float):
         """Execute a sell order"""
         if ticker not in self.positions:
-            print(f"  ⚠️  No position to sell for {ticker}")
+            print(f" No position to sell for {ticker}")
             return False
         
         pos = self.positions[ticker]

@@ -1,0 +1,36 @@
+{
+  "config": {
+    "initial_capital": 10000,
+    "transaction_cost_pct": 0.001,
+    "slippage_pct": 0.0005,
+    "benchmark": "SPY",
+    "period": "2025-10-20 to 2025-10-27"
+  },
+  "performance": {
+    "total_return_pct": -0.07120568664551463,
+    "annualized_return_pct": -3.526367099238936,
+    "volatility_pct": 2.3882034912786962,
+    "sharpe_ratio": -1.8699293623084892,
+    "max_drawdown_pct": -0.08955409923483929,
+    "win_rate_pct": 50.0,
+    "total_trades": 1,
+    "final_value": 9992.879431335448,
+    "initial_value": 10000.0
+  },
+  "trades": {
+    "total": 1,
+    "buys": 1,
+    "sells": 0,
+    "total_commission": 1.3606199340820313
+  },
+  "current_positions": {
+    "JPM": {
+      "shares": 3,
+      "avg_price": 302.3599853515625,
+      "current_price": 300.44000244140625,
+      "value": 901.3200073242188,
+      "pnl": -5.75994873046875,
+      "pnl_pct": -0.6349990088548974
+    }
+  }
+}

@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+plotly
+requests
+fredapi
+praw
+yfinance
+textblob
+vaderSentiment
+scikit-learn
+tweepy

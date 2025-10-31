@@ -68,7 +68,7 @@ class MultiPeriodBacktest:
     
     def load_sentiment_data(self, sentiment_dir='data/sentiment'):
         """Load all sentiment files with proper date handling"""
-        print("\n📊 Loading sentiment data...")
+        print("\nLoading sentiment data...")
         
         sentiment_files = glob.glob(f"{sentiment_dir}/*_with_sentiment_*.csv")
         
@@ -104,7 +104,7 @@ class MultiPeriodBacktest:
             combined = combined.dropna(subset=['date'])
             combined = combined.sort_values('date')
         else:
-            print("  ⚠️  No date column found")
+            print("   No date column found")
             return pd.DataFrame()
         
         print(f"\n✓ Total: {len(combined):,} records")
@@ -318,7 +318,7 @@ class MultiPeriodBacktest:
         
         print(f"\n{'='*70}")
         print(f"FINDING OPTIMAL ENTRY POINT")
-        print(f"📅 Testing range: {start_date} to {end_date}")
+        print(f"Testing range: {start_date} to {end_date}")
         print(f"{'='*70}")
         
         test_dates = pd.date_range(start=start_date, end=end_date, freq='D')
@@ -346,7 +346,7 @@ class MultiPeriodBacktest:
                 })
         
         if not results:
-            print("⚠️  No valid entry points found")
+            print("  No valid entry points found")
             return None
         
         # Find best performer
@@ -355,9 +355,9 @@ class MultiPeriodBacktest:
         print(f"\n{'='*70}")
         print(f"OPTIMAL ENTRY ANALYSIS")
         print(f"{'='*70}")
-        print(f"\n🎯 Best Entry Date: {best['entry_date']}")
-        print(f"💰 Return: {best['return_pct']:.2f}%")
-        print(f"📊 Final Value: ${best['final_value']:,.2f}")
+        print(f"\nBest Entry Date: {best['entry_date']}")
+        print(f"Return: {best['return_pct']:.2f}%")
+        print(f"Final Value: ${best['final_value']:,.2f}")
         
         return best
     
@@ -426,11 +426,11 @@ class MultiPeriodBacktest:
         recommendations['buy'].sort(key=lambda x: x['signal'], reverse=True)
         recommendations['sell'].sort(key=lambda x: x['signal'])
         
-        print(f"\n🟢 BUY Signals: {len(recommendations['buy'])}")
+        print(f"\nBUY Signals: {len(recommendations['buy'])}")
         for rec in recommendations['buy'][:5]:
             print(f"   {rec['ticker']}: Signal={rec['signal']:.3f}, Price=${rec['current_price']:.2f}")
         
-        print(f"\n🔴 SELL Signals: {len(recommendations['sell'])}")
+        print(f"\nSELL Signals: {len(recommendations['sell'])}")
         for rec in recommendations['sell'][:5]:
             print(f"   {rec['ticker']}: Signal={rec['signal']:.3f}, Price=${rec['current_price']:.2f}")
         
@@ -462,7 +462,7 @@ class MultiPeriodBacktest:
         date_7_days_ago = today - timedelta(days=7)
         
         # Download price data
-        print(f"\n📈 Downloading price data for {len(tickers)} tickers...")
+        print(f"\n Downloading price data for {len(tickers)} tickers...")
         from backtesting_engine import BacktestEngine, BacktestConfig
         temp_engine = BacktestEngine()
         price_data = temp_engine.download_historical_data(tickers, str(date_30_days_ago), str(today))
@@ -567,10 +567,10 @@ class MultiPeriodBacktest:
         # Forward predictions summary
         if 'forward' in results:
             forward = results['forward']
-            print(f"\n📈 Forward Predictions (Next Week):")
-            print(f"   🟢 Buy signals: {len(forward['buy'])}")
-            print(f"   🔴 Sell signals: {len(forward['sell'])}")
-            print(f"   ⚪ Hold signals: {len(forward['hold'])}")
+            print(f"\nForward Predictions (Next Week):")
+            print(f"   Buy signals: {len(forward['buy'])}")
+            print(f"   Sell signals: {len(forward['sell'])}")
+            print(f"   Hold signals: {len(forward['hold'])}")
     
     def save_results(self, results):
         """Save all results to files"""
@@ -616,7 +616,7 @@ def main():
     # Run analysis
     analyzer = MultiPeriodBacktest(risk_profile=profile)
     results = analyzer.run_full_analysis(
-        sentiment_dir='data/sentiment',
+        sentiment_dir='../data/sentiment',
         initial_capital=10000
     )
     

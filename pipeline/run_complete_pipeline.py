@@ -41,12 +41,12 @@ def run_script(script_name, step_name):
     except subprocess.CalledProcessError as e:
         elapsed = time.time() - start_time
         print("-"*70)
-        print(f"❌ {step_name} failed after {elapsed:.1f} seconds")
+        print(f"{step_name} failed after {elapsed:.1f} seconds")
         print(f"   Error code: {e.returncode}\n")
         return False
         
     except KeyboardInterrupt:
-        print("\n\n⚠️  Pipeline interrupted by user")
+        print("\n\nPipeline interrupted by user")
         sys.exit(1)
 
 
@@ -74,24 +74,24 @@ def main():
     # STEP 1: Data Collection
     print_step(1, "DATA COLLECTION")
     if not run_script("run_all_collectors.py", "Data Collection"):
-        print("\n⚠️  Data collection failed, but continuing with existing data...")
+        print("\nData collection failed, but continuing with existing data...")
     
     # STEP 2: Data Preprocessing
     print_step(2, "DATA PREPROCESSING")
     if not run_script("run_preprocessing.py", "Data Preprocessing"):
-        print("\n❌ Preprocessing failed. Cannot continue.")
+        print("\nPreprocessing failed. Cannot continue.")
         return
     
     # STEP 3: Sentiment Analysis
     print_step(3, "SENTIMENT ANALYSIS")
     if not run_script("run_sentiment_analysis.py", "Sentiment Analysis"):
-        print("\n❌ Sentiment analysis failed. Cannot continue.")
+        print("\nSentiment analysis failed. Cannot continue.")
         return
     
     # STEP 4: User Preferences & Recommendations
     print_step(4, "USER PREFERENCES & STOCK RECOMMENDATIONS")
     if not run_script("user_preference_system.py", "User Preferences & Recommendations"):
-        print("\n❌ Recommendation system failed.")
+        print("\nRecommendation system failed.")
         return
     
     # Final Summary

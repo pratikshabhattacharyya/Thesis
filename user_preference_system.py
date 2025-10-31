@@ -464,12 +464,12 @@ def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_act
             excluded_industries = exclusions_mgr.get_excluded_industry_names(user_id)
             
             if excluded_tickers:
-                print(f"\n🚫 Excluding {len(excluded_tickers)} companies: {', '.join(excluded_tickers[:5])}")
+                print(f"\nExcluding {len(excluded_tickers)} companies: {', '.join(excluded_tickers[:5])}")
                 if len(excluded_tickers) > 5:
                     print(f"    ... and {len(excluded_tickers) - 5} more")
             
             if excluded_industries:
-                print(f"🚫 Excluding {len(excluded_industries)} industries: {', '.join(excluded_industries)}")
+                print(f"Excluding {len(excluded_industries)} industries: {', '.join(excluded_industries)}")
         except Exception as e:
             print(f"Warning: Could not load exclusions: {e}")
     

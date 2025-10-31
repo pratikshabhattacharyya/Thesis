@@ -1,0 +1,68 @@
+{
+  "config": {
+    "initial_capital": 10000,
+    "transaction_cost_pct": 0.001,
+    "slippage_pct": 0.0005,
+    "benchmark": "SPY",
+    "period": "2025-09-27 to 2025-10-27"
+  },
+  "performance": {
+    "total_return_pct": 0.8628215176391674,
+    "annualized_return_pct": 11.43253798271413,
+    "volatility_pct": 3.922782663463426,
+    "sharpe_ratio": 2.9239728182748013,
+    "max_drawdown_pct": -0.5047766779171855,
+    "win_rate_pct": 68.42105263157895,
+    "total_trades": 5,
+    "final_value": 10086.282151763917,
+    "initial_value": 10000.0
+  },
+  "trades": {
+    "total": 5,
+    "buys": 5,
+    "sells": 0,
+    "total_commission": 5.687879974365234
+  },
+  "current_positions": {
+    "AAPL": {
+      "shares": 3,
+      "avg_price": 254.42999267578125,
+      "current_price": 262.82000732421875,
+      "value": 788.4600219726562,
+      "pnl": 25.1700439453125,
+      "pnl_pct": 3.297572963077844
+    },
+    "MSFT": {
+      "shares": 1,
+      "avg_price": 519.7100219726562,
+      "current_price": 523.6099853515625,
+      "value": 523.6099853515625,
+      "pnl": 3.89996337890625,
+      "pnl_pct": 0.7504114244522686
+    },
+    "COST": {
+      "shares": 1,
+      "avg_price": 910.9400024414062,
+      "current_price": 932.1400146484375,
+      "value": 932.1400146484375,
+      "pnl": 21.20001220703125,
+      "pnl_pct": 2.3272676740743847
+    },
+    "META": {
+      "shares": 1,
+      "avg_price": 705.2999877929688,
+      "current_price": 738.3599853515625,
+      "value": 738.3599853515625,
+      "pnl": 33.05999755859375,
+      "pnl_pct": 4.687366812814697
+    },
+    "JPM": {
+      "shares": 3,
+      "avg_price": 297.55999755859375,
+      "current_price": 300.44000244140625,
+      "value": 901.3200073242188,
+      "pnl": 8.6400146484375,
+      "pnl_pct": 0.9678736747016581
+    }
+  }
+}

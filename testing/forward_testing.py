@@ -60,7 +60,7 @@ class EnhancedForwardTesting:
     
     def load_sentiment_data(self, sentiment_dir='data/sentiment', lookback_days=30):
         """Load sentiment data from the last N days"""
-        print(f"\n📊 Loading sentiment data (last {lookback_days} days)...")
+        print(f"\nLoading sentiment data (last {lookback_days} days)...")
         
         sentiment_files = glob.glob(f"{sentiment_dir}/*_with_sentiment_*.csv")
         
@@ -74,9 +74,9 @@ class EnhancedForwardTesting:
                 df = pd.read_csv(file)
                 if 'symbol' in df.columns and 'sentiment_compound' in df.columns:
                     all_data.append(df)
-                    print(f"  ✓ {os.path.basename(file)}: {len(df)} records")
+                    print(f" {os.path.basename(file)}: {len(df)} records")
             except Exception as e:
-                print(f"  ✗ Error loading {file}: {e}")
+                print(f"Error loading {file}: {e}")
         
         if not all_data:
             return pd.DataFrame()
@@ -100,7 +100,7 @@ class EnhancedForwardTesting:
             combined = combined[combined['date'] >= cutoff_date]
             combined = combined.sort_values('date')
         else:
-            print("  ⚠️  No date column found")
+            print("No date column found")
             return pd.DataFrame()
         
         print(f"\n✓ Total records (last {lookback_days} days): {len(combined):,}")
@@ -475,12 +475,12 @@ class EnhancedForwardTesting:
                 errors.append(ticker)
         
         if errors:
-            print(f"\n⚠️  Could not analyze {len(errors)} tickers: {', '.join(errors[:10])}")
+            print(f"\nCould not analyze {len(errors)} tickers: {', '.join(errors[:10])}")
             if len(errors) > 10:
                 print(f"    ... and {len(errors) - 10} more")
         
         if not all_signals:
-            print("\n❌ No valid signals generated")
+            print("\nNo valid signals generated")
             return None
         
         # Categorize signals
@@ -543,7 +543,7 @@ class EnhancedForwardTesting:
         """Print formatted recommendations"""
         
         print("\n" + "="*70)
-        print("🟢 TOP BUY RECOMMENDATIONS (NEXT WEEK)")
+        print("TOP BUY RECOMMENDATIONS (NEXT WEEK)")
         print("="*70)
         
         if recommendations['buy']:
@@ -560,7 +560,7 @@ class EnhancedForwardTesting:
                       f"${rec['current_price']:>7.2f}  "
                       f"{rec['mentions']:>6}")
             
-            print(f"\n📊 Total Buy Signals: {len(recommendations['buy'])}")
+            print(f"\nTotal Buy Signals: {len(recommendations['buy'])}")
             
             # Highlight top 3
             if len(recommendations['buy']) >= 3:
@@ -573,7 +573,7 @@ class EnhancedForwardTesting:
             print("\n  No strong buy signals at this time")
         
         print("\n" + "="*70)
-        print("🔴 TOP SELL RECOMMENDATIONS")
+        print("TOP SELL RECOMMENDATIONS")
         print("="*70)
         
         if recommendations['sell']:
@@ -590,16 +590,16 @@ class EnhancedForwardTesting:
                       f"${rec['current_price']:>7.2f}  "
                       f"{rec['mentions']:>6}")
             
-            print(f"\n📊 Total Sell Signals: {len(recommendations['sell'])}")
+            print(f"\nTotal Sell Signals: {len(recommendations['sell'])}")
         else:
             print("\n  No strong sell signals")
         
         print("\n" + "="*70)
         print("SUMMARY")
         print("="*70)
-        print(f"🟢 Buy Signals:  {len(recommendations['buy'])}")
-        print(f"🔴 Sell Signals: {len(recommendations['sell'])}")
-        print(f"⏸️  Hold Signals: {len(recommendations['hold'])}")
+        print(f"Buy Signals:  {len(recommendations['buy'])}")
+        print(f"Sell Signals: {len(recommendations['sell'])}")
+        print(f"Hold Signals: {len(recommendations['hold'])}")
         
         # Risk analysis
         if recommendations['buy']:
@@ -607,7 +607,7 @@ class EnhancedForwardTesting:
             print(f"\n📊 Average Volatility (Buy Signals): {avg_volatility:.2%}")
             
             high_momentum = sum(1 for r in recommendations['buy'] if r['momentum'] > 0.05)
-            print(f"🚀 High Momentum Stocks: {high_momentum}")
+            print(f"High Momentum Stocks: {high_momentum}")
     
     def save_predictions(self, recommendations):
         """Save predictions to file"""
@@ -649,7 +649,7 @@ def main():
     # Run analysis
     tester = EnhancedForwardTesting(risk_profile=profile)
     recommendations = tester.generate_forward_predictions(
-        sentiment_dir='data/sentiment',
+        sentiment_dir='../data/sentiment',
         lookback_days=30
     )
     
@@ -657,13 +657,13 @@ def main():
         print("\n" + "="*70)
         print("ANALYSIS COMPLETE")
         print("="*70)
-        print("\n✅ Used 30 days of historical data")
-        print("✅ Analyzed sentiment trends")
-        print("✅ Calculated price momentum")
-        print("✅ Adjusted for volatility")
-        print("✅ Generated next week predictions")
+        print("\nUsed 30 days of historical data")
+        print("Analyzed sentiment trends")
+        print("Calculated price momentum")
+        print("Adjusted for volatility")
+        print("Generated next week predictions")
         
-        print("\n⚠️  DISCLAIMER:")
+        print("\nDISCLAIMER:")
         print("These predictions are for research purposes only.")
         print("Not financial advice. Always do your own research.")
     
