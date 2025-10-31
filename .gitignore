@@ -1,11 +1,11 @@
-# Python/venv
+# Python / env
 __pycache__/
 *.pyc
 *.pyo
 .venv/
 venv/
 
-# Data / models / caches / outputs / notebooks
+# Data / models / caches / notebooks / outputs
 data/
 datasets/
 cache/
@@ -17,7 +17,9 @@ results/
 notebooks/
 .ipynb_checkpoints/
 
-# Big common file types
+# Common big file types and secrets
+.DS_Store
+.env
 *.csv
 *.tsv
 *.xlsx
@@ -31,5 +33,3 @@ notebooks/
 *.pt
 *.pth
 *.npz
-.DS_Store
-.env
