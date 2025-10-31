@@ -1,11 +1,11 @@
-# Ignore Python cache and environment folders
+# Python/venv
 __pycache__/
 *.pyc
 *.pyo
 .venv/
 venv/
 
-# Ignore data and models
+# Data / models / caches / outputs / notebooks
 data/
 datasets/
 cache/
@@ -17,10 +17,9 @@ results/
 notebooks/
 .ipynb_checkpoints/
 
-# Ignore system files
-.DS_Store
-.env
+# Big common file types
 *.csv
+*.tsv
 *.xlsx
 *.parquet
 *.feather
@@ -32,3 +31,5 @@ notebooks/
 *.pt
 *.pth
 *.npz
+.DS_Store
+.env
