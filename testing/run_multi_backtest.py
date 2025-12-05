@@ -1,5 +1,4 @@
 """
-Comprehensive Backtesting & Forward Testing System
 Tests multiple timeframes: 30-day, optimal entry, 7-day, and forward predictions
 """
 
@@ -20,9 +19,6 @@ except ImportError:
 
 
 class MultiPeriodBacktest:
-    """
-    Backtesting system that tests multiple entry points and provides forward predictions
-    """
     
     def __init__(self, risk_profile='moderate'):
         # Risk profiles
@@ -114,7 +110,6 @@ class MultiPeriodBacktest:
         return combined
     
     def aggregate_daily_sentiment(self, sentiment_df):
-        """Aggregate sentiment by ticker and day"""
         daily = sentiment_df.groupby(['symbol', pd.Grouper(key='date', freq='D')]).agg({
             'sentiment_compound': 'mean',
             'confidence_score': 'mean' if 'confidence_score' in sentiment_df.columns else 'size'
@@ -128,7 +123,7 @@ class MultiPeriodBacktest:
     
     def calculate_signal(self, sentiment_row, technical_row):
         """Calculate trading signal"""
-        # Sentiment component
+        # Sentiment
         if sentiment_row['mention_count'] < self.profile['min_mentions']:
             sentiment_signal = 0.0
         else:
@@ -137,7 +132,7 @@ class MultiPeriodBacktest:
                 confidence = min(sentiment_row['confidence_score'], 1.0)
                 sentiment_signal *= (0.5 + 0.5 * confidence)
         
-        # Technical component
+        # Technical
         technical_signal = 0.0
         technical_weight = 1.0 - self.profile['sentiment_weight']
         technical_count = 0
@@ -184,11 +179,11 @@ class MultiPeriodBacktest:
     
     def run_backtest_period(self, start_date, end_date, daily_sentiment, price_data, 
                            initial_capital=10000, period_name=""):
-        """Run backtest for a specific period"""
+        """Run backtest for a period"""
         
         print(f"\n{'='*70}")
         print(f"BACKTEST: {period_name}")
-        print(f"📅 Period: {start_date} to {end_date}")
+        print(f"Period: {start_date} to {end_date}")
         print(f"{'='*70}")
         
         config = BacktestConfig(
@@ -207,7 +202,7 @@ class MultiPeriodBacktest:
         all_dates = sorted([d for d in all_dates if start_date <= d.date() <= end_date])
         
         if not all_dates:
-            print("⚠️  No trading days in this period")
+            print("No trading days in this period")
             return None
         
         print(f"Processing {len(all_dates)} trading days...")
@@ -314,7 +309,7 @@ class MultiPeriodBacktest:
         return engine
     
     def find_optimal_entry(self, start_date, end_date, daily_sentiment, price_data, initial_capital=10000):
-        """Find the best entry point between start and end dates"""
+        """Find the best entry point within start and end dates"""
         
         print(f"\n{'='*70}")
         print(f"FINDING OPTIMAL ENTRY POINT")
@@ -362,7 +357,7 @@ class MultiPeriodBacktest:
         return best
     
     def generate_forward_predictions(self, daily_sentiment, price_data):
-        """Generate predictions for next week"""
+        """Look at predictions for next week"""
         
         print(f"\n{'='*70}")
         print(f"FORWARD PREDICTIONS (NEXT WEEK)")
@@ -376,7 +371,7 @@ class MultiPeriodBacktest:
             if ticker not in price_data:
                 continue
             
-            # Get recent sentiment (last 7 days)
+            # Get sentiment
             lookback_date = pd.Timestamp(today) - pd.Timedelta(days=7)
             recent_sentiment = daily_sentiment[
                 (daily_sentiment['ticker'] == ticker) &
@@ -395,7 +390,7 @@ class MultiPeriodBacktest:
             if sentiment_row['confidence_score'] < self.profile['min_confidence']:
                 continue
             
-            # Get latest technical data
+            # Get technical data
             latest_date = price_data[ticker].index[-1]
             technical_data = price_data[ticker].loc[latest_date]
             
@@ -437,7 +432,7 @@ class MultiPeriodBacktest:
         return recommendations
     
     def run_full_analysis(self, sentiment_dir='data/sentiment', initial_capital=10000):
-        """Run complete multi-period analysis"""
+        """Run multi-period analysis"""
         
         print(f"\n{'='*70}")
         print(f"MULTI-PERIOD BACKTEST & FORWARD PREDICTIONS")
@@ -471,8 +466,7 @@ class MultiPeriodBacktest:
             print("ERROR: No price data")
             return None
         
-        # Add technical indicators
-        print(f"\n📊 Calculating technical indicators...")
+        # Add indicators
         for ticker in list(price_data.keys()):
             try:
                 price_data[ticker] = temp_engine.calculate_technical_indicators(price_data[ticker])
@@ -481,7 +475,6 @@ class MultiPeriodBacktest:
         
         results = {}
         
-        # 1. 30-Day Backtest
         engine_30 = self.run_backtest_period(
             date_30_days_ago,
             today,
@@ -493,7 +486,6 @@ class MultiPeriodBacktest:
         if engine_30:
             results['30_day'] = engine_30
         
-        # 2. Optimal Entry
         optimal = self.find_optimal_entry(
             date_30_days_ago,
             date_7_days_ago,
@@ -506,7 +498,6 @@ class MultiPeriodBacktest:
             results['optimal_date'] = optimal['entry_date']
             results['optimal_return'] = optimal['return_pct']
         
-        # 3. 7-Day Backtest
         engine_7 = self.run_backtest_period(
             date_7_days_ago,
             today,
@@ -518,7 +509,6 @@ class MultiPeriodBacktest:
         if engine_7:
             results['7_day'] = engine_7
         
-        # 4. Forward Predictions
         forward_recs = self.generate_forward_predictions(daily_sentiment, price_data)
         results['forward'] = forward_recs
         
@@ -573,12 +563,12 @@ class MultiPeriodBacktest:
             print(f"   Hold signals: {len(forward['hold'])}")
     
     def save_results(self, results):
-        """Save all results to files"""
+        """Save results to files"""
         
         os.makedirs('data/backtests', exist_ok=True)
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         
-        # Save individual backtest reports
+        # Save backtest reports
         for period_name, engine in results.items():
             if period_name == 'forward' or period_name in ['optimal_date', 'optimal_return']:
                 continue
@@ -593,11 +583,11 @@ class MultiPeriodBacktest:
             os.makedirs('data/recommendations', exist_ok=True)
             with open(forward_path, 'w') as f:
                 json.dump(results['forward'], f, indent=2, default=str)
-            print(f"\n💾 Forward predictions saved to: {forward_path}")
+            print(f"\nForward predictions saved to: {forward_path}")
 
 
 def main():
-    """Main execution"""
+    """Main"""
     
     print("="*70)
     print("COMPREHENSIVE BACKTESTING & FORWARD TESTING")
@@ -624,10 +614,10 @@ def main():
         print(f"\n{'='*70}")
         print(f"ANALYSIS COMPLETE")
         print(f"{'='*70}")
-        print(f"\n✓ Tested 3 historical entry points")
-        print(f"✓ Found optimal entry timing")
-        print(f"✓ Generated forward predictions")
-        print(f"✓ Results saved to data/backtests/ and data/recommendations/")
+        print(f"\nTested 3 historical entry points")
+        print(f"Found optimal entry timing")
+        print(f"Generated forward predictions")
+        print(f"Results saved to data/backtests/ and data/recommendations/")
     
     print(f"\n{'='*70}\n")
 

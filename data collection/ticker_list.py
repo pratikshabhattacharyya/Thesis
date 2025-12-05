@@ -1,7 +1,5 @@
 """
-Comprehensive ticker list for diversified portfolio analysis
-Organized by sector for better coverage
-UPDATED: Added new recommended 30 diverse list matching config.json
+Comprehensive ticker list for portfolio analysis
 """
 
 # MEGA CAP TECH (>$1T)
@@ -162,12 +160,7 @@ LUXURY = [
     'TIF',    # Tiffany (owned by LVMH)
 ]
 
-# ============================================
-# RECOMMENDED CONFIGURATIONS
-# ============================================
 
-# FOR FREE API TIER (Alpha Vantage 500 calls/day, NewsAPI 1000/month)
-# Choose 15-20 tickers max
 RECOMMENDED_15_DIVERSE = [
     # Tech (5)
     'AAPL', 'MSFT', 'GOOGL', 'NVDA', 'META',
@@ -181,8 +174,6 @@ RECOMMENDED_15_DIVERSE = [
     'TSLA', 'DIS',
 ]
 
-# FOR BROADER ANALYSIS (30 tickers) - MATCHES CONFIG.JSON
-# Optimized for growth stocks with strong near-term projections
 RECOMMENDED_30_DIVERSE = [
     # Technology & AI (8 stocks)
     'NVDA',   # AI chip leader
@@ -231,8 +222,6 @@ RECOMMENDED_30_DIVERSE = [
     'ACN',    # Accenture - IT consulting
 ]
 
-# FOR COMPREHENSIVE ANALYSIS (50 tickers)
-# Good for thesis - shows sector diversification
 RECOMMENDED_50_DIVERSE = (
     MEGA_CAP_TECH +  # 6
     ['ORCL', 'CRM', 'ADBE', 'NOW', 'APP'] +  # Software +5 = 11
@@ -248,9 +237,7 @@ RECOMMENDED_50_DIVERSE = (
     ['PANW', 'CRWD']  # Security +2 = 50
 )
 
-# ============================================
-# SECTOR ANALYSIS HELPERS
-# ============================================
+
 
 SECTOR_MAPPING = {
     'Technology': ['NVDA', 'APP', 'NOW', 'MSFT', 'AMZN', 'META', 'GOOGL', 'CRM', 'ORCL', 'ADBE'],
@@ -265,23 +252,18 @@ SECTOR_MAPPING = {
 }
 
 def get_sector_for_ticker(ticker):
-    """Get sector for a given ticker symbol"""
     for sector, tickers in SECTOR_MAPPING.items():
         if ticker in tickers:
             return sector
     return 'Other'
 
 def get_sector_distribution(ticker_list):
-    """Get distribution of sectors in a ticker list"""
     distribution = {}
     for ticker in ticker_list:
         sector = get_sector_for_ticker(ticker)
         distribution[sector] = distribution.get(sector, 0) + 1
     return distribution
 
-# ============================================
-# COMPLETE LIST - ALL TICKERS
-# ============================================
 ALL_TICKERS = list(set(
     MEGA_CAP_TECH + TECH_SOFTWARE + SEMICONDUCTORS + AUTOMOTIVE +
     FINANCIALS + HEALTHCARE + CONSUMER + MEDIA + ENERGY +
@@ -289,28 +271,26 @@ ALL_TICKERS = list(set(
     ECOMMERCE + REITS + CRYPTO_RELATED + PROFESSIONAL_SERVICES
 ))
 
-# ============================================
-# VALIDATION & STATISTICS
-# ============================================
+
 if __name__ == "__main__":
     print("=" * 70)
     print("TICKER LIST STATISTICS")
     print("=" * 70)
     
-    print(f"\n📊 Total unique tickers available: {len(ALL_TICKERS)}")
+    print(f"\nTotal unique tickers available: {len(ALL_TICKERS)}")
     
-    print(f"\n📋 Recommended Lists:")
+    print(f"\nRecommended Lists:")
     print(f"  - RECOMMENDED_15_DIVERSE: {len(RECOMMENDED_15_DIVERSE)} tickers")
     print(f"  - RECOMMENDED_30_DIVERSE: {len(RECOMMENDED_30_DIVERSE)} tickers")
     print(f"  - RECOMMENDED_50_DIVERSE: {len(RECOMMENDED_50_DIVERSE)} tickers")
     
-    print(f"\n🎯 RECOMMENDED_30_DIVERSE Sector Distribution:")
+    print(f"\nRECOMMENDED_30_DIVERSE Sector Distribution:")
     distribution = get_sector_distribution(RECOMMENDED_30_DIVERSE)
     for sector, count in sorted(distribution.items(), key=lambda x: x[1], reverse=True):
         percentage = (count / len(RECOMMENDED_30_DIVERSE)) * 100
         print(f"  {sector:25s}: {count:2d} ({percentage:5.1f}%)")
     
-    print(f"\n✅ List validation:")
+    print(f"\n List validation:")
     print(f"  - No duplicates in RECOMMENDED_30_DIVERSE: {len(RECOMMENDED_30_DIVERSE) == len(set(RECOMMENDED_30_DIVERSE))}")
     print(f"  - All tickers are uppercase: {all(t.isupper() for t in RECOMMENDED_30_DIVERSE)}")
     print(f"  - All tickers 1-5 chars: {all(1 <= len(t) <= 5 for t in RECOMMENDED_30_DIVERSE)}")

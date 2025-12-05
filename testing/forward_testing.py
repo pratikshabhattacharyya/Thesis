@@ -1,7 +1,5 @@
 """
-Enhanced Forward Testing with 30-Day Historical Analysis
-Uses last month of data for more accurate predictions
-FIXED: All error handling for None values and Series
+Enhanced Forward Testing with 30-Day Analysis
 """
 
 import pandas as pd
@@ -16,8 +14,7 @@ from collections import defaultdict
 
 class EnhancedForwardTesting:
     """
-    Forward testing that analyzes the last 30 days of data
-    to generate next week's predictions
+    Forward testing
     """
     
     def __init__(self, risk_profile='moderate'):
@@ -59,13 +56,12 @@ class EnhancedForwardTesting:
         self.risk_profile = risk_profile
     
     def load_sentiment_data(self, sentiment_dir='data/sentiment', lookback_days=30):
-        """Load sentiment data from the last N days"""
-        print(f"\nLoading sentiment data (last {lookback_days} days)...")
+        print(f"\nLoading sentiment data (last {lookback_days} days)")
         
         sentiment_files = glob.glob(f"{sentiment_dir}/*_with_sentiment_*.csv")
         
         if not sentiment_files:
-            print(f"  ✗ No sentiment files found in {sentiment_dir}")
+            print(f" No sentiment files found in {sentiment_dir}")
             return pd.DataFrame()
         
         all_data = []
@@ -83,7 +79,6 @@ class EnhancedForwardTesting:
         
         combined = pd.concat(all_data, ignore_index=True)
         
-        # Find and process date column
         date_col = None
         for col in ['published_at', 'created_at', 'date', 'timestamp']:
             if col in combined.columns:
@@ -103,18 +98,16 @@ class EnhancedForwardTesting:
             print("No date column found")
             return pd.DataFrame()
         
-        print(f"\n✓ Total records (last {lookback_days} days): {len(combined):,}")
-        print(f"✓ Unique tickers: {combined['symbol'].nunique()}")
-        print(f"✓ Date range: {combined['date'].min().date()} to {combined['date'].max().date()}")
+        print(f"\nTotal records (last {lookback_days} days): {len(combined):,}")
+        print(f"Unique tickers: {combined['symbol'].nunique()}")
+        print(f"Date range: {combined['date'].min().date()} to {combined['date'].max().date()}")
         
         return combined
     
     def calculate_sentiment_trend(self, ticker_sentiment):
-        """Calculate sentiment trend over last 30 days"""
         if len(ticker_sentiment) < 2:
             return 0.0
         
-        # Split into recent vs older
         mid_point = len(ticker_sentiment) // 2
         older_half = ticker_sentiment.iloc[:mid_point]
         recent_half = ticker_sentiment.iloc[mid_point:]
@@ -122,7 +115,6 @@ class EnhancedForwardTesting:
         older_avg = older_half['sentiment_compound'].mean()
         recent_avg = recent_half['sentiment_compound'].mean()
         
-        # Convert to scalar if needed
         if isinstance(older_avg, pd.Series):
             older_avg = older_avg.iloc[0] if len(older_avg) > 0 else 0
         if isinstance(recent_avg, pd.Series):
@@ -131,21 +123,18 @@ class EnhancedForwardTesting:
         older_avg = float(older_avg)
         recent_avg = float(recent_avg)
         
-        # Trend: positive if sentiment is improving
         trend = recent_avg - older_avg
         
         return trend
     
     def calculate_momentum(self, price_data):
-        """Calculate price momentum from last 30 days"""
         if len(price_data) < 20:
             return 0.0
         
-        # Recent momentum (last 7 days vs previous 7 days)
+        # Recent movement
         recent_7 = price_data['Close'].iloc[-7:].mean()
         previous_7 = price_data['Close'].iloc[-14:-7].mean()
         
-        # Convert to scalar if Series
         if isinstance(recent_7, pd.Series):
             recent_7 = recent_7.iloc[0] if len(recent_7) > 0 else 0
         if isinstance(previous_7, pd.Series):
@@ -162,14 +151,13 @@ class EnhancedForwardTesting:
         return momentum
     
     def calculate_volatility(self, price_data):
-        """Calculate price volatility from last 30 days"""
         if len(price_data) < 20:
             return 0.0
         
         returns = price_data['Close'].pct_change().dropna()
         volatility = returns.std()
         
-        # Convert to scalar if needed
+        
         if isinstance(volatility, pd.Series):
             volatility = volatility.iloc[0] if len(volatility) > 0 else 0
         
@@ -178,13 +166,10 @@ class EnhancedForwardTesting:
         return volatility
     
     def calculate_technical_score(self, technical_data):
-        """Calculate technical indicator score"""
         score = 0.0
         count = 0
         
-        # Helper function to extract scalar value
         def get_value(data, key):
-            """Safely extract scalar value from dict or Series"""
             if not isinstance(data, dict):
                 return None
             
@@ -203,7 +188,6 @@ class EnhancedForwardTesting:
             
             return val
         
-        # RSI
         rsi = get_value(technical_data, 'RSI')
         if rsi is not None:
             try:
@@ -220,7 +204,6 @@ class EnhancedForwardTesting:
             except (ValueError, TypeError):
                 pass
         
-        # MACD
         macd = get_value(technical_data, 'MACD')
         macd_signal = get_value(technical_data, 'MACD_Signal')
         
@@ -259,22 +242,12 @@ class EnhancedForwardTesting:
         return score
     
     def calculate_enhanced_signal(self, ticker, sentiment_data, price_data):
-        """
-        Calculate comprehensive signal using:
-        - 30-day sentiment (average + trend)
-        - Technical indicators
-        - Price momentum
-        - Volume trends
-        - Volatility adjustment
-        """
         
         try:
-            # 1. Sentiment Analysis (30-day window)
             avg_sentiment = sentiment_data['sentiment_compound'].mean()
             sentiment_trend = self.calculate_sentiment_trend(sentiment_data)
             mention_count = len(sentiment_data)
             
-            # Convert to scalar if needed
             if isinstance(avg_sentiment, pd.Series):
                 avg_sentiment = avg_sentiment.iloc[0] if len(avg_sentiment) > 0 else 0
             avg_sentiment = float(avg_sentiment)
@@ -288,25 +261,22 @@ class EnhancedForwardTesting:
             else:
                 avg_confidence = 0.5
             
-            # Check minimum requirements
+            # Check requirements
             if mention_count < self.profile['min_mentions']:
                 return None
             
             if avg_confidence < self.profile['min_confidence']:
                 return None
             
-            # Enhanced sentiment signal (includes trend)
             sentiment_signal = avg_sentiment * (0.7 + 0.3 * avg_confidence)
-            sentiment_signal += sentiment_trend * 0.3  # Add trend component
+            sentiment_signal += sentiment_trend * 0.3  # Add trend
             
-            # 2. Technical Analysis
             if len(price_data) == 0:
                 return None
             
             latest_date = price_data.index[-1]
             technical_data = price_data.loc[latest_date]
             
-            # Convert to dict for easier access
             if isinstance(technical_data, pd.Series):
                 technical_dict = technical_data.to_dict()
             else:
@@ -314,18 +284,14 @@ class EnhancedForwardTesting:
             
             technical_signal = self.calculate_technical_score(technical_dict)
             
-            # 3. Momentum Analysis
             momentum = self.calculate_momentum(price_data)
             
-            # 4. Volatility Analysis (risk adjustment)
             volatility = self.calculate_volatility(price_data)
             
-            # 5. Volume Analysis
             if 'Volume' in price_data.columns:
                 recent_volume = price_data['Volume'].iloc[-7:].mean()
                 avg_volume = price_data['Volume'].mean()
                 
-                # Convert to scalar
                 if isinstance(recent_volume, pd.Series):
                     recent_volume = recent_volume.iloc[0] if len(recent_volume) > 0 else 0
                 if isinstance(avg_volume, pd.Series):
@@ -338,7 +304,6 @@ class EnhancedForwardTesting:
             else:
                 volume_ratio = 1.0
             
-            # Combine all signals with weights
             sentiment_weight = self.profile['sentiment_weight']
             technical_weight = 1.0 - sentiment_weight - self.profile['momentum_weight']
             momentum_weight = self.profile['momentum_weight']
@@ -346,28 +311,24 @@ class EnhancedForwardTesting:
             combined_signal = (
                 sentiment_signal * sentiment_weight +
                 technical_signal * technical_weight +
-                momentum * momentum_weight * 10  # Scale momentum
+                momentum * momentum_weight * 10  
             )
             
-            # Adjust for volatility (penalize high volatility)
+            # Adjust for volatility 
             volatility_adjustment = 1.0 - (volatility * self.profile['volatility_penalty'] * 100)
             volatility_adjustment = max(0.5, min(1.0, volatility_adjustment))
             
             combined_signal *= volatility_adjustment
             
-            # Boost for high volume
             if volume_ratio > 1.5:
                 combined_signal *= 1.1
             elif volume_ratio < 0.7:
                 combined_signal *= 0.9
             
-            # Clip to [-1, 1]
             combined_signal = max(-1.0, min(1.0, combined_signal))
             
-            # Get current price - handle multiple cases
             current_price = None
             
-            # Try different ways to get the closing price
             if 'Close' in technical_dict and technical_dict['Close'] is not None:
                 current_price = technical_dict['Close']
             elif 'close' in technical_dict and technical_dict['close'] is not None:
@@ -375,18 +336,15 @@ class EnhancedForwardTesting:
             elif len(price_data) > 0 and 'Close' in price_data.columns:
                 current_price = price_data['Close'].iloc[-1]
             
-            # Convert to scalar if Series
             if isinstance(current_price, pd.Series):
                 if len(current_price) > 0:
                     current_price = current_price.iloc[0]
                 else:
                     current_price = None
             
-            # Check for NaN
             if current_price is not None and pd.isna(current_price):
                 current_price = None
             
-            # Final check
             if current_price is None:
                 return None
             
@@ -412,7 +370,7 @@ class EnhancedForwardTesting:
             return None
     
     def generate_forward_predictions(self, sentiment_dir='data/sentiment', lookback_days=30):
-        """Generate predictions using last 30 days of data"""
+        """Generate predictions"""
         
         print("\n" + "="*70)
         print("ENHANCED FORWARD PREDICTIONS (30-DAY ANALYSIS)")
@@ -426,13 +384,11 @@ class EnhancedForwardTesting:
             print("ERROR: No sentiment data")
             return None
         
-        # Get unique tickers
         tickers = sentiment_df['symbol'].unique().tolist()
         tickers = [t for t in tickers if isinstance(t, str) and t != 'nan']
         
-        print(f"\n📈 Downloading price data for {len(tickers)} tickers...")
+        print(f"\nDownloading price data for {len(tickers)} tickers")
         
-        # Download price data for last 30 days
         today = datetime.now().date()
         start_date = today - timedelta(days=lookback_days)
         
@@ -442,24 +398,22 @@ class EnhancedForwardTesting:
                 data = yf.download(ticker, start=str(start_date), end=str(today), 
                                  progress=False, auto_adjust=True)
                 if not data.empty:
-                    # Add technical indicators
                     price_data[ticker] = self.add_technical_indicators(data)
-                    print(f"  ✓ {ticker}: {len(data)} days")
+                    print(f" {ticker}: {len(data)} days")
             except Exception as e:
-                print(f"  ✗ {ticker}: {e}")
+                print(f" {ticker}: {e}")
         
         if not price_data:
             print("ERROR: No price data downloaded")
             return None
         
         # Calculate signals for each ticker
-        print(f"\n🔍 Analyzing {len(price_data)} tickers...")
+        print(f"\n Analyzing {len(price_data)} tickers...")
         
         all_signals = []
         errors = []
         
         for ticker in price_data.keys():
-            # Get sentiment for this ticker
             ticker_sentiment = sentiment_df[sentiment_df['symbol'] == ticker]
             
             if ticker_sentiment.empty:
@@ -470,7 +424,7 @@ class EnhancedForwardTesting:
             
             if signal_data:
                 all_signals.append(signal_data)
-                print(f"  ✓ {ticker}: Signal={signal_data['signal']:.3f}")
+                print(f"{ticker}: Signal={signal_data['signal']:.3f}")
             else:
                 errors.append(ticker)
         
@@ -497,11 +451,7 @@ class EnhancedForwardTesting:
         # Sort by signal strength
         recommendations['buy'].sort(key=lambda x: x['signal'], reverse=True)
         recommendations['sell'].sort(key=lambda x: x['signal'])
-        
-        # Print results
         self.print_recommendations(recommendations)
-        
-        # Save results
         self.save_predictions(recommendations)
         
         return recommendations
@@ -510,7 +460,6 @@ class EnhancedForwardTesting:
         """Add technical indicators to price data"""
         df = df.copy()
         
-        # Ensure we have enough data
         if len(df) < 14:
             return df
         
@@ -540,7 +489,7 @@ class EnhancedForwardTesting:
         return df
     
     def print_recommendations(self, recommendations):
-        """Print formatted recommendations"""
+        """Print recommendations"""
         
         print("\n" + "="*70)
         print("TOP BUY RECOMMENDATIONS (NEXT WEEK)")
@@ -564,7 +513,7 @@ class EnhancedForwardTesting:
             
             # Highlight top 3
             if len(recommendations['buy']) >= 3:
-                print("\n🌟 TOP 3 PICKS:")
+                print("\nTOP 3 PICKS")
                 for i, rec in enumerate(recommendations['buy'][:3], 1):
                     print(f"  {i}. {rec['ticker']}: Signal={rec['signal']:.3f}, "
                           f"Sentiment={rec['sentiment']:+.2f} (trend: {rec['sentiment_trend']:+.2f}), "
@@ -604,7 +553,7 @@ class EnhancedForwardTesting:
         # Risk analysis
         if recommendations['buy']:
             avg_volatility = sum(r['volatility'] for r in recommendations['buy']) / len(recommendations['buy'])
-            print(f"\n📊 Average Volatility (Buy Signals): {avg_volatility:.2%}")
+            print(f"\nAverage Volatility (Buy Signals): {avg_volatility:.2%}")
             
             high_momentum = sum(1 for r in recommendations['buy'] if r['momentum'] > 0.05)
             print(f"High Momentum Stocks: {high_momentum}")
@@ -625,11 +574,11 @@ class EnhancedForwardTesting:
                 'recommendations': recommendations
             }, f, indent=2, default=str)
         
-        print(f"\n💾 Predictions saved to: {output_file}")
+        print(f"\nPredictions saved to: {output_file}")
 
 
 def main():
-    """Main execution"""
+    """Main"""
     import sys
     
     print("="*70)
@@ -662,10 +611,6 @@ def main():
         print("Calculated price momentum")
         print("Adjusted for volatility")
         print("Generated next week predictions")
-        
-        print("\nDISCLAIMER:")
-        print("These predictions are for research purposes only.")
-        print("Not financial advice. Always do your own research.")
     
     print("\n" + "="*70 + "\n")
 

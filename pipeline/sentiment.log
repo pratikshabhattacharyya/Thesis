@@ -1,0 +1,1437 @@
+nohup: ignoring input
+2025-11-17 17:09:41,934 - INFO - Loading FinBERT model...
+2025-11-17 17:09:43,229 - INFO - FinBERT loaded successfully
+2025-11-17 17:09:43,240 - INFO - VADER loaded successfully
+2025-11-17 17:09:43,241 - INFO - TextBlob loaded successfully
+2025-11-17 17:09:43,242 - INFO - Evaluating finbert model...
+2025-11-17 17:09:43,530 - INFO - Evaluating vader model...
+2025-11-17 17:09:43,768 - INFO - Evaluating textblob model...
+2025-11-17 17:09:43,975 - INFO - Evaluating ensemble model...
+2025-11-17 17:09:44,203 - INFO - Loaded 1200 records from alpha_vantage_processed_20251110_191630.csv
+2025-11-17 17:09:44,203 - WARNING - No text column found in alpha_vantage_processed_20251110_191630.csv. Available: ['date', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'market_session', 'market_weight', 'is_trading_day', 'content_type']
+2025-11-17 17:09:44,208 - INFO - Loaded 201 records from news_processed_20251110_191630.csv
+2025-11-17 17:09:44,208 - INFO - Analyzing sentiment for 201 rows using 'title'
+2025-11-17 17:09:44,209 - INFO - Analyzing sentiment for 201 records
+2025-11-17 17:09:44,209 - INFO - Processing record 0/201
+2025-11-17 17:09:45,344 - INFO - Processing record 100/201
+2025-11-17 17:09:46,439 - INFO - Processing record 200/201
+2025-11-17 17:09:46,450 - INFO - Sentiment analysis complete
+2025-11-17 17:09:46,462 - INFO - Saved sentiment analysis to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/news_with_sentiment_20251117_170946.csv
+2025-11-17 17:09:47,046 - INFO - Loaded 51495 records from reddit_processed_20251110_191650.csv
+2025-11-17 17:09:47,047 - INFO - Analyzing sentiment for 51495 rows using 'text'
+2025-11-17 17:09:47,047 - INFO - Analyzing sentiment for 51495 records
+2025-11-17 17:09:47,050 - INFO - Processing record 0/51495
+2025-11-17 17:09:51,385 - INFO - Processing record 100/51495
+2025-11-17 17:09:54,611 - INFO - Processing record 200/51495
+2025-11-17 17:09:58,981 - INFO - Processing record 300/51495
+2025-11-17 17:10:01,714 - INFO - Processing record 400/51495
+2025-11-17 17:10:04,494 - INFO - Processing record 500/51495
+2025-11-17 17:10:06,921 - INFO - Processing record 600/51495
+2025-11-17 17:10:10,101 - INFO - Processing record 700/51495
+2025-11-17 17:10:13,915 - INFO - Processing record 800/51495
+2025-11-17 17:10:17,292 - INFO - Processing record 900/51495
+2025-11-17 17:10:21,481 - INFO - Processing record 1000/51495
+2025-11-17 17:10:26,362 - INFO - Processing record 1100/51495
+2025-11-17 17:10:31,158 - INFO - Processing record 1200/51495
+2025-11-17 17:10:33,706 - INFO - Processing record 1300/51495
+2025-11-17 17:10:37,289 - INFO - Processing record 1400/51495
+2025-11-17 17:10:39,930 - INFO - Processing record 1500/51495
+2025-11-17 17:10:42,708 - INFO - Processing record 1600/51495
+2025-11-17 17:10:46,152 - INFO - Processing record 1700/51495
+2025-11-17 17:10:49,242 - INFO - Processing record 1800/51495
+2025-11-17 17:10:51,997 - INFO - Processing record 1900/51495
+2025-11-17 17:10:55,653 - INFO - Processing record 2000/51495
+2025-11-17 17:10:58,304 - INFO - Processing record 2100/51495
+2025-11-17 17:11:01,022 - INFO - Processing record 2200/51495
+2025-11-17 17:11:03,760 - INFO - Processing record 2300/51495
+2025-11-17 17:11:08,638 - INFO - Processing record 2400/51495
+2025-11-17 17:11:13,188 - INFO - Processing record 2500/51495
+2025-11-17 17:11:16,991 - INFO - Processing record 2600/51495
+2025-11-17 17:11:20,076 - INFO - Processing record 2700/51495
+2025-11-17 17:11:23,698 - INFO - Processing record 2800/51495
+2025-11-17 17:11:27,398 - INFO - Processing record 2900/51495
+2025-11-17 17:11:30,437 - INFO - Processing record 3000/51495
+2025-11-17 17:11:33,694 - INFO - Processing record 3100/51495
+2025-11-17 17:11:37,389 - INFO - Processing record 3200/51495
+2025-11-17 17:11:41,241 - INFO - Processing record 3300/51495
+2025-11-17 17:11:44,988 - INFO - Processing record 3400/51495
+2025-11-17 17:11:48,670 - INFO - Processing record 3500/51495
+2025-11-17 17:11:52,010 - INFO - Processing record 3600/51495
+2025-11-17 17:11:54,349 - INFO - Processing record 3700/51495
+2025-11-17 17:11:56,630 - INFO - Processing record 3800/51495
+2025-11-17 17:11:58,592 - INFO - Processing record 3900/51495
+2025-11-17 17:12:00,679 - INFO - Processing record 4000/51495
+2025-11-17 17:12:02,951 - INFO - Processing record 4100/51495
+2025-11-17 17:12:05,236 - INFO - Processing record 4200/51495
+2025-11-17 17:12:07,303 - INFO - Processing record 4300/51495
+2025-11-17 17:12:09,982 - INFO - Processing record 4400/51495
+2025-11-17 17:12:12,736 - INFO - Processing record 4500/51495
+2025-11-17 17:12:15,351 - INFO - Processing record 4600/51495
+2025-11-17 17:12:18,062 - INFO - Processing record 4700/51495
+2025-11-17 17:12:20,543 - INFO - Processing record 4800/51495
+2025-11-17 17:12:22,979 - INFO - Processing record 4900/51495
+2025-11-17 17:12:25,729 - INFO - Processing record 5000/51495
+2025-11-17 17:12:28,199 - INFO - Processing record 5100/51495
+2025-11-17 17:12:30,610 - INFO - Processing record 5200/51495
+2025-11-17 17:12:33,777 - INFO - Processing record 5300/51495
+2025-11-17 17:12:37,019 - INFO - Processing record 5400/51495
+2025-11-17 17:12:40,654 - INFO - Processing record 5500/51495
+2025-11-17 17:12:44,136 - INFO - Processing record 5600/51495
+2025-11-17 17:12:47,588 - INFO - Processing record 5700/51495
+2025-11-17 17:12:50,788 - INFO - Processing record 5800/51495
+2025-11-17 17:12:54,077 - INFO - Processing record 5900/51495
+2025-11-17 17:12:57,201 - INFO - Processing record 6000/51495
+2025-11-17 17:13:00,519 - INFO - Processing record 6100/51495
+2025-11-17 17:13:03,781 - INFO - Processing record 6200/51495
+2025-11-17 17:13:07,205 - INFO - Processing record 6300/51495
+2025-11-17 17:13:10,109 - INFO - Processing record 6400/51495
+2025-11-17 17:13:13,181 - INFO - Processing record 6500/51495
+2025-11-17 17:13:16,390 - INFO - Processing record 6600/51495
+2025-11-17 17:13:19,481 - INFO - Processing record 6700/51495
+2025-11-17 17:13:22,710 - INFO - Processing record 6800/51495
+2025-11-17 17:13:25,937 - INFO - Processing record 6900/51495
+2025-11-17 17:13:29,228 - INFO - Processing record 7000/51495
+2025-11-17 17:13:32,779 - INFO - Processing record 7100/51495
+2025-11-17 17:13:36,314 - INFO - Processing record 7200/51495
+2025-11-17 17:13:39,928 - INFO - Processing record 7300/51495
+2025-11-17 17:13:41,781 - INFO - Processing record 7400/51495
+2025-11-17 17:13:43,745 - INFO - Processing record 7500/51495
+2025-11-17 17:13:45,671 - INFO - Processing record 7600/51495
+2025-11-17 17:13:47,782 - INFO - Processing record 7700/51495
+2025-11-17 17:13:49,983 - INFO - Processing record 7800/51495
+2025-11-17 17:13:51,774 - INFO - Processing record 7900/51495
+2025-11-17 17:13:53,803 - INFO - Processing record 8000/51495
+2025-11-17 17:13:55,800 - INFO - Processing record 8100/51495
+2025-11-17 17:13:58,072 - INFO - Processing record 8200/51495
+2025-11-17 17:14:01,037 - INFO - Processing record 8300/51495
+2025-11-17 17:14:04,499 - INFO - Processing record 8400/51495
+2025-11-17 17:14:07,638 - INFO - Processing record 8500/51495
+2025-11-17 17:14:09,831 - INFO - Processing record 8600/51495
+2025-11-17 17:14:12,050 - INFO - Processing record 8700/51495
+2025-11-17 17:14:14,040 - INFO - Processing record 8800/51495
+2025-11-17 17:14:16,382 - INFO - Processing record 8900/51495
+2025-11-17 17:14:18,917 - INFO - Processing record 9000/51495
+2025-11-17 17:14:21,342 - INFO - Processing record 9100/51495
+2025-11-17 17:14:23,688 - INFO - Processing record 9200/51495
+2025-11-17 17:14:26,186 - INFO - Processing record 9300/51495
+2025-11-17 17:14:29,058 - INFO - Processing record 9400/51495
+2025-11-17 17:14:31,233 - INFO - Processing record 9500/51495
+2025-11-17 17:14:33,497 - INFO - Processing record 9600/51495
+2025-11-17 17:14:35,401 - INFO - Processing record 9700/51495
+2025-11-17 17:14:36,948 - INFO - Processing record 9800/51495
+2025-11-17 17:14:38,634 - INFO - Processing record 9900/51495
+2025-11-17 17:14:40,332 - INFO - Processing record 10000/51495
+2025-11-17 17:14:42,007 - INFO - Processing record 10100/51495
+2025-11-17 17:14:44,244 - INFO - Processing record 10200/51495
+2025-11-17 17:14:46,379 - INFO - Processing record 10300/51495
+2025-11-17 17:14:48,767 - INFO - Processing record 10400/51495
+2025-11-17 17:14:51,103 - INFO - Processing record 10500/51495
+2025-11-17 17:14:53,499 - INFO - Processing record 10600/51495
+2025-11-17 17:14:55,891 - INFO - Processing record 10700/51495
+2025-11-17 17:14:58,650 - INFO - Processing record 10800/51495
+2025-11-17 17:15:01,040 - INFO - Processing record 10900/51495
+2025-11-17 17:15:03,455 - INFO - Processing record 11000/51495
+2025-11-17 17:15:05,723 - INFO - Processing record 11100/51495
+2025-11-17 17:15:08,096 - INFO - Processing record 11200/51495
+2025-11-17 17:15:10,461 - INFO - Processing record 11300/51495
+2025-11-17 17:15:13,616 - INFO - Processing record 11400/51495
+2025-11-17 17:15:16,144 - INFO - Processing record 11500/51495
+2025-11-17 17:15:19,027 - INFO - Processing record 11600/51495
+2025-11-17 17:15:22,055 - INFO - Processing record 11700/51495
+2025-11-17 17:15:25,232 - INFO - Processing record 11800/51495
+2025-11-17 17:15:27,707 - INFO - Processing record 11900/51495
+2025-11-17 17:15:31,255 - INFO - Processing record 12000/51495
+2025-11-17 17:15:33,808 - INFO - Processing record 12100/51495
+2025-11-17 17:15:35,904 - INFO - Processing record 12200/51495
+2025-11-17 17:15:37,930 - INFO - Processing record 12300/51495
+2025-11-17 17:15:41,319 - INFO - Processing record 12400/51495
+2025-11-17 17:15:45,168 - INFO - Processing record 12500/51495
+2025-11-17 17:15:48,128 - INFO - Processing record 12600/51495
+2025-11-17 17:15:51,357 - INFO - Processing record 12700/51495
+2025-11-17 17:15:54,426 - INFO - Processing record 12800/51495
+2025-11-17 17:15:57,344 - INFO - Processing record 12900/51495
+2025-11-17 17:16:01,940 - INFO - Processing record 13000/51495
+2025-11-17 17:16:05,937 - INFO - Processing record 13100/51495
+2025-11-17 17:16:08,869 - INFO - Processing record 13200/51495
+2025-11-17 17:16:11,860 - INFO - Processing record 13300/51495
+2025-11-17 17:16:16,682 - INFO - Processing record 13400/51495
+2025-11-17 17:16:20,372 - INFO - Processing record 13500/51495
+2025-11-17 17:16:23,437 - INFO - Processing record 13600/51495
+2025-11-17 17:16:26,988 - INFO - Processing record 13700/51495
+2025-11-17 17:16:31,043 - INFO - Processing record 13800/51495
+2025-11-17 17:16:34,265 - INFO - Processing record 13900/51495
+2025-11-17 17:16:36,996 - INFO - Processing record 14000/51495
+2025-11-17 17:16:39,839 - INFO - Processing record 14100/51495
+2025-11-17 17:16:42,555 - INFO - Processing record 14200/51495
+2025-11-17 17:16:46,462 - INFO - Processing record 14300/51495
+2025-11-17 17:16:50,718 - INFO - Processing record 14400/51495
+2025-11-17 17:16:54,075 - INFO - Processing record 14500/51495
+2025-11-17 17:16:56,402 - INFO - Processing record 14600/51495
+2025-11-17 17:16:59,430 - INFO - Processing record 14700/51495
+2025-11-17 17:17:02,248 - INFO - Processing record 14800/51495
+2025-11-17 17:17:06,631 - INFO - Processing record 14900/51495
+2025-11-17 17:17:09,637 - INFO - Processing record 15000/51495
+2025-11-17 17:17:12,254 - INFO - Processing record 15100/51495
+2025-11-17 17:17:14,863 - INFO - Processing record 15200/51495
+2025-11-17 17:17:17,761 - INFO - Processing record 15300/51495
+2025-11-17 17:17:21,029 - INFO - Processing record 15400/51495
+2025-11-17 17:17:22,600 - INFO - Processing record 15500/51495
+2025-11-17 17:17:24,219 - INFO - Processing record 15600/51495
+2025-11-17 17:17:25,925 - INFO - Processing record 15700/51495
+2025-11-17 17:17:27,599 - INFO - Processing record 15800/51495
+2025-11-17 17:17:29,834 - INFO - Processing record 15900/51495
+2025-11-17 17:17:32,471 - INFO - Processing record 16000/51495
+2025-11-17 17:17:35,389 - INFO - Processing record 16100/51495
+2025-11-17 17:17:37,761 - INFO - Processing record 16200/51495
+2025-11-17 17:17:40,181 - INFO - Processing record 16300/51495
+2025-11-17 17:17:42,616 - INFO - Processing record 16400/51495
+2025-11-17 17:17:45,308 - INFO - Processing record 16500/51495
+2025-11-17 17:17:47,495 - INFO - Processing record 16600/51495
+2025-11-17 17:17:49,797 - INFO - Processing record 16700/51495
+2025-11-17 17:17:52,246 - INFO - Processing record 16800/51495
+2025-11-17 17:17:54,471 - INFO - Processing record 16900/51495
+2025-11-17 17:17:56,788 - INFO - Processing record 17000/51495
+2025-11-17 17:17:59,624 - INFO - Processing record 17100/51495
+2025-11-17 17:18:03,201 - INFO - Processing record 17200/51495
+2025-11-17 17:18:06,456 - INFO - Processing record 17300/51495
+2025-11-17 17:18:09,821 - INFO - Processing record 17400/51495
+2025-11-17 17:18:13,180 - INFO - Processing record 17500/51495
+2025-11-17 17:18:16,346 - INFO - Processing record 17600/51495
+2025-11-17 17:18:19,273 - INFO - Processing record 17700/51495
+2025-11-17 17:18:22,326 - INFO - Processing record 17800/51495
+2025-11-17 17:18:25,602 - INFO - Processing record 17900/51495
+2025-11-17 17:18:28,794 - INFO - Processing record 18000/51495
+2025-11-17 17:18:31,940 - INFO - Processing record 18100/51495
+2025-11-17 17:18:34,762 - INFO - Processing record 18200/51495
+2025-11-17 17:18:37,267 - INFO - Processing record 18300/51495
+2025-11-17 17:18:40,207 - INFO - Processing record 18400/51495
+2025-11-17 17:18:43,021 - INFO - Processing record 18500/51495
+2025-11-17 17:18:46,449 - INFO - Processing record 18600/51495
+2025-11-17 17:18:48,653 - INFO - Processing record 18700/51495
+2025-11-17 17:18:50,705 - INFO - Processing record 18800/51495
+2025-11-17 17:18:53,089 - INFO - Processing record 18900/51495
+2025-11-17 17:18:55,232 - INFO - Processing record 19000/51495
+2025-11-17 17:18:57,185 - INFO - Processing record 19100/51495
+2025-11-17 17:18:59,373 - INFO - Processing record 19200/51495
+2025-11-17 17:19:01,635 - INFO - Processing record 19300/51495
+2025-11-17 17:19:03,788 - INFO - Processing record 19400/51495
+2025-11-17 17:19:06,704 - INFO - Processing record 19500/51495
+2025-11-17 17:19:09,345 - INFO - Processing record 19600/51495
+2025-11-17 17:19:12,040 - INFO - Processing record 19700/51495
+2025-11-17 17:19:14,865 - INFO - Processing record 19800/51495
+2025-11-17 17:19:17,604 - INFO - Processing record 19900/51495
+2025-11-17 17:19:20,741 - INFO - Processing record 20000/51495
+2025-11-17 17:19:24,061 - INFO - Processing record 20100/51495
+2025-11-17 17:19:26,212 - INFO - Processing record 20200/51495
+2025-11-17 17:19:28,343 - INFO - Processing record 20300/51495
+2025-11-17 17:19:30,379 - INFO - Processing record 20400/51495
+2025-11-17 17:19:32,880 - INFO - Processing record 20500/51495
+2025-11-17 17:19:35,355 - INFO - Processing record 20600/51495
+2025-11-17 17:19:37,662 - INFO - Processing record 20700/51495
+2025-11-17 17:19:40,129 - INFO - Processing record 20800/51495
+2025-11-17 17:19:43,663 - INFO - Processing record 20900/51495
+2025-11-17 17:19:47,702 - INFO - Processing record 21000/51495
+2025-11-17 17:19:51,044 - INFO - Processing record 21100/51495
+2025-11-17 17:19:53,142 - INFO - Processing record 21200/51495
+2025-11-17 17:19:55,415 - INFO - Processing record 21300/51495
+2025-11-17 17:19:57,194 - INFO - Processing record 21400/51495
+2025-11-17 17:19:59,225 - INFO - Processing record 21500/51495
+2025-11-17 17:20:01,270 - INFO - Processing record 21600/51495
+2025-11-17 17:20:03,515 - INFO - Processing record 21700/51495
+2025-11-17 17:20:06,159 - INFO - Processing record 21800/51495
+2025-11-17 17:20:08,965 - INFO - Processing record 21900/51495
+2025-11-17 17:20:12,734 - INFO - Processing record 22000/51495
+2025-11-17 17:20:15,164 - INFO - Processing record 22100/51495
+2025-11-17 17:20:17,460 - INFO - Processing record 22200/51495
+2025-11-17 17:20:20,636 - INFO - Processing record 22300/51495
+2025-11-17 17:20:23,902 - INFO - Processing record 22400/51495
+2025-11-17 17:20:26,354 - INFO - Processing record 22500/51495
+2025-11-17 17:20:28,850 - INFO - Processing record 22600/51495
+2025-11-17 17:20:31,618 - INFO - Processing record 22700/51495
+2025-11-17 17:20:35,099 - INFO - Processing record 22800/51495
+2025-11-17 17:20:38,600 - INFO - Processing record 22900/51495
+2025-11-17 17:20:42,164 - INFO - Processing record 23000/51495
+2025-11-17 17:20:47,690 - INFO - Processing record 23100/51495
+2025-11-17 17:20:51,632 - INFO - Processing record 23200/51495
+2025-11-17 17:20:54,195 - INFO - Processing record 23300/51495
+2025-11-17 17:20:56,906 - INFO - Processing record 23400/51495
+2025-11-17 17:21:02,412 - INFO - Processing record 23500/51495
+2025-11-17 17:21:06,553 - INFO - Processing record 23600/51495
+2025-11-17 17:21:10,525 - INFO - Processing record 23700/51495
+2025-11-17 17:21:15,300 - INFO - Processing record 23800/51495
+2025-11-17 17:21:20,745 - INFO - Processing record 23900/51495
+2025-11-17 17:21:25,368 - INFO - Processing record 24000/51495
+2025-11-17 17:21:30,094 - INFO - Processing record 24100/51495
+2025-11-17 17:21:34,028 - INFO - Processing record 24200/51495
+2025-11-17 17:21:37,887 - INFO - Processing record 24300/51495
+2025-11-17 17:21:41,721 - INFO - Processing record 24400/51495
+2025-11-17 17:21:46,048 - INFO - Processing record 24500/51495
+2025-11-17 17:21:50,350 - INFO - Processing record 24600/51495
+2025-11-17 17:21:53,481 - INFO - Processing record 24700/51495
+2025-11-17 17:21:57,432 - INFO - Processing record 24800/51495
+2025-11-17 17:22:01,071 - INFO - Processing record 24900/51495
+2025-11-17 17:22:05,484 - INFO - Processing record 25000/51495
+2025-11-17 17:22:09,483 - INFO - Processing record 25100/51495
+2025-11-17 17:22:12,413 - INFO - Processing record 25200/51495
+2025-11-17 17:22:15,301 - INFO - Processing record 25300/51495
+2025-11-17 17:22:19,005 - INFO - Processing record 25400/51495
+2025-11-17 17:22:22,559 - INFO - Processing record 25500/51495
+2025-11-17 17:22:25,366 - INFO - Processing record 25600/51495
+2025-11-17 17:22:28,860 - INFO - Processing record 25700/51495
+2025-11-17 17:22:33,096 - INFO - Processing record 25800/51495
+2025-11-17 17:22:38,504 - INFO - Processing record 25900/51495
+2025-11-17 17:22:45,442 - INFO - Processing record 26000/51495
+2025-11-17 17:22:51,247 - INFO - Processing record 26100/51495
+2025-11-17 17:22:55,958 - INFO - Processing record 26200/51495
+2025-11-17 17:22:58,396 - INFO - Processing record 26300/51495
+2025-11-17 17:23:00,833 - INFO - Processing record 26400/51495
+2025-11-17 17:23:03,182 - INFO - Processing record 26500/51495
+2025-11-17 17:23:05,446 - INFO - Processing record 26600/51495
+2025-11-17 17:23:07,870 - INFO - Processing record 26700/51495
+2025-11-17 17:23:10,402 - INFO - Processing record 26800/51495
+2025-11-17 17:23:13,176 - INFO - Processing record 26900/51495
+2025-11-17 17:23:15,838 - INFO - Processing record 27000/51495
+2025-11-17 17:23:18,657 - INFO - Processing record 27100/51495
+2025-11-17 17:23:21,121 - INFO - Processing record 27200/51495
+2025-11-17 17:23:23,558 - INFO - Processing record 27300/51495
+2025-11-17 17:23:26,154 - INFO - Processing record 27400/51495
+2025-11-17 17:23:28,972 - INFO - Processing record 27500/51495
+2025-11-17 17:23:31,353 - INFO - Processing record 27600/51495
+2025-11-17 17:23:33,806 - INFO - Processing record 27700/51495
+2025-11-17 17:23:36,413 - INFO - Processing record 27800/51495
+2025-11-17 17:23:39,311 - INFO - Processing record 27900/51495
+2025-11-17 17:23:42,493 - INFO - Processing record 28000/51495
+2025-11-17 17:23:46,410 - INFO - Processing record 28100/51495
+2025-11-17 17:23:50,688 - INFO - Processing record 28200/51495
+2025-11-17 17:23:54,026 - INFO - Processing record 28300/51495
+2025-11-17 17:23:57,390 - INFO - Processing record 28400/51495
+2025-11-17 17:24:00,972 - INFO - Processing record 28500/51495
+2025-11-17 17:24:03,070 - INFO - Processing record 28600/51495
+2025-11-17 17:24:05,572 - INFO - Processing record 28700/51495
+2025-11-17 17:24:08,715 - INFO - Processing record 28800/51495
+2025-11-17 17:24:11,703 - INFO - Processing record 28900/51495
+2025-11-17 17:24:14,124 - INFO - Processing record 29000/51495
+2025-11-17 17:24:16,518 - INFO - Processing record 29100/51495
+2025-11-17 17:24:19,055 - INFO - Processing record 29200/51495
+2025-11-17 17:24:22,143 - INFO - Processing record 29300/51495
+2025-11-17 17:24:25,447 - INFO - Processing record 29400/51495
+2025-11-17 17:24:28,440 - INFO - Processing record 29500/51495
+2025-11-17 17:24:31,454 - INFO - Processing record 29600/51495
+2025-11-17 17:24:35,477 - INFO - Processing record 29700/51495
+2025-11-17 17:24:38,786 - INFO - Processing record 29800/51495
+2025-11-17 17:24:43,728 - INFO - Processing record 29900/51495
+2025-11-17 17:24:48,617 - INFO - Processing record 30000/51495
+2025-11-17 17:24:52,209 - INFO - Processing record 30100/51495
+2025-11-17 17:24:57,718 - INFO - Processing record 30200/51495
+2025-11-17 17:25:02,115 - INFO - Processing record 30300/51495
+2025-11-17 17:25:06,301 - INFO - Processing record 30400/51495
+2025-11-17 17:25:10,928 - INFO - Processing record 30500/51495
+2025-11-17 17:25:15,252 - INFO - Processing record 30600/51495
+2025-11-17 17:25:18,323 - INFO - Processing record 30700/51495
+2025-11-17 17:25:20,986 - INFO - Processing record 30800/51495
+2025-11-17 17:25:23,763 - INFO - Processing record 30900/51495
+2025-11-17 17:25:26,477 - INFO - Processing record 31000/51495
+2025-11-17 17:25:29,389 - INFO - Processing record 31100/51495
+2025-11-17 17:25:33,059 - INFO - Processing record 31200/51495
+2025-11-17 17:25:37,241 - INFO - Processing record 31300/51495
+2025-11-17 17:25:40,346 - INFO - Processing record 31400/51495
+2025-11-17 17:25:45,322 - INFO - Processing record 31500/51495
+2025-11-17 17:25:50,258 - INFO - Processing record 31600/51495
+2025-11-17 17:25:54,628 - INFO - Processing record 31700/51495
+2025-11-17 17:25:58,975 - INFO - Processing record 31800/51495
+2025-11-17 17:26:02,568 - INFO - Processing record 31900/51495
+2025-11-17 17:26:07,610 - INFO - Processing record 32000/51495
+2025-11-17 17:26:11,966 - INFO - Processing record 32100/51495
+2025-11-17 17:26:15,819 - INFO - Processing record 32200/51495
+2025-11-17 17:26:21,113 - INFO - Processing record 32300/51495
+2025-11-17 17:26:25,318 - INFO - Processing record 32400/51495
+2025-11-17 17:26:29,165 - INFO - Processing record 32500/51495
+2025-11-17 17:26:32,864 - INFO - Processing record 32600/51495
+2025-11-17 17:26:36,269 - INFO - Processing record 32700/51495
+2025-11-17 17:26:39,495 - INFO - Processing record 32800/51495
+2025-11-17 17:26:41,638 - INFO - Processing record 32900/51495
+2025-11-17 17:26:43,893 - INFO - Processing record 33000/51495
+2025-11-17 17:26:45,950 - INFO - Processing record 33100/51495
+2025-11-17 17:26:47,946 - INFO - Processing record 33200/51495
+2025-11-17 17:26:50,196 - INFO - Processing record 33300/51495
+2025-11-17 17:26:52,399 - INFO - Processing record 33400/51495
+2025-11-17 17:26:54,679 - INFO - Processing record 33500/51495
+2025-11-17 17:26:57,870 - INFO - Processing record 33600/51495
+2025-11-17 17:27:00,641 - INFO - Processing record 33700/51495
+2025-11-17 17:27:03,652 - INFO - Processing record 33800/51495
+2025-11-17 17:27:06,341 - INFO - Processing record 33900/51495
+2025-11-17 17:27:09,588 - INFO - Processing record 34000/51495
+2025-11-17 17:27:12,936 - INFO - Processing record 34100/51495
+2025-11-17 17:27:15,748 - INFO - Processing record 34200/51495
+2025-11-17 17:27:18,755 - INFO - Processing record 34300/51495
+2025-11-17 17:27:21,331 - INFO - Processing record 34400/51495
+2025-11-17 17:27:24,497 - INFO - Processing record 34500/51495
+2025-11-17 17:27:28,533 - INFO - Processing record 34600/51495
+2025-11-17 17:27:31,802 - INFO - Processing record 34700/51495
+2025-11-17 17:27:33,763 - INFO - Processing record 34800/51495
+2025-11-17 17:27:36,177 - INFO - Processing record 34900/51495
+2025-11-17 17:27:38,472 - INFO - Processing record 35000/51495
+2025-11-17 17:27:40,826 - INFO - Processing record 35100/51495
+2025-11-17 17:27:43,045 - INFO - Processing record 35200/51495
+2025-11-17 17:27:46,100 - INFO - Processing record 35300/51495
+2025-11-17 17:27:49,177 - INFO - Processing record 35400/51495
+2025-11-17 17:27:52,649 - INFO - Processing record 35500/51495
+2025-11-17 17:27:56,435 - INFO - Processing record 35600/51495
+2025-11-17 17:27:59,367 - INFO - Processing record 35700/51495
+2025-11-17 17:28:02,788 - INFO - Processing record 35800/51495
+2025-11-17 17:28:06,303 - INFO - Processing record 35900/51495
+2025-11-17 17:28:10,127 - INFO - Processing record 36000/51495
+2025-11-17 17:28:13,810 - INFO - Processing record 36100/51495
+2025-11-17 17:28:17,164 - INFO - Processing record 36200/51495
+2025-11-17 17:28:20,588 - INFO - Processing record 36300/51495
+2025-11-17 17:28:24,490 - INFO - Processing record 36400/51495
+2025-11-17 17:28:27,836 - INFO - Processing record 36500/51495
+2025-11-17 17:28:30,729 - INFO - Processing record 36600/51495
+2025-11-17 17:28:33,262 - INFO - Processing record 36700/51495
+2025-11-17 17:28:35,592 - INFO - Processing record 36800/51495
+2025-11-17 17:28:37,911 - INFO - Processing record 36900/51495
+2025-11-17 17:28:40,575 - INFO - Processing record 37000/51495
+2025-11-17 17:28:43,602 - INFO - Processing record 37100/51495
+2025-11-17 17:28:46,286 - INFO - Processing record 37200/51495
+2025-11-17 17:28:49,915 - INFO - Processing record 37300/51495
+2025-11-17 17:28:52,825 - INFO - Processing record 37400/51495
+2025-11-17 17:28:55,671 - INFO - Processing record 37500/51495
+2025-11-17 17:28:58,313 - INFO - Processing record 37600/51495
+2025-11-17 17:29:02,109 - INFO - Processing record 37700/51495
+2025-11-17 17:29:06,110 - INFO - Processing record 37800/51495
+2025-11-17 17:29:09,083 - INFO - Processing record 37900/51495
+2025-11-17 17:29:12,553 - INFO - Processing record 38000/51495
+2025-11-17 17:29:15,949 - INFO - Processing record 38100/51495
+2025-11-17 17:29:19,507 - INFO - Processing record 38200/51495
+2025-11-17 17:29:21,969 - INFO - Processing record 38300/51495
+2025-11-17 17:29:24,457 - INFO - Processing record 38400/51495
+2025-11-17 17:29:27,440 - INFO - Processing record 38500/51495
+2025-11-17 17:29:31,494 - INFO - Processing record 38600/51495
+2025-11-17 17:29:35,992 - INFO - Processing record 38700/51495
+2025-11-17 17:29:39,197 - INFO - Processing record 38800/51495
+2025-11-17 17:29:41,995 - INFO - Processing record 38900/51495
+2025-11-17 17:29:45,456 - INFO - Processing record 39000/51495
+2025-11-17 17:29:49,148 - INFO - Processing record 39100/51495
+2025-11-17 17:29:52,761 - INFO - Processing record 39200/51495
+2025-11-17 17:29:57,534 - INFO - Processing record 39300/51495
+2025-11-17 17:30:00,776 - INFO - Processing record 39400/51495
+2025-11-17 17:30:03,246 - INFO - Processing record 39500/51495
+2025-11-17 17:30:07,380 - INFO - Processing record 39600/51495
+2025-11-17 17:30:10,936 - INFO - Processing record 39700/51495
+2025-11-17 17:30:13,699 - INFO - Processing record 39800/51495
+2025-11-17 17:30:17,275 - INFO - Processing record 39900/51495
+2025-11-17 17:30:20,231 - INFO - Processing record 40000/51495
+2025-11-17 17:30:22,807 - INFO - Processing record 40100/51495
+2025-11-17 17:30:25,726 - INFO - Processing record 40200/51495
+2025-11-17 17:30:30,636 - INFO - Processing record 40300/51495
+2025-11-17 17:30:34,528 - INFO - Processing record 40400/51495
+2025-11-17 17:30:38,555 - INFO - Processing record 40500/51495
+2025-11-17 17:30:40,646 - INFO - Processing record 40600/51495
+2025-11-17 17:30:42,969 - INFO - Processing record 40700/51495
+2025-11-17 17:30:45,017 - INFO - Processing record 40800/51495
+2025-11-17 17:30:47,018 - INFO - Processing record 40900/51495
+2025-11-17 17:30:49,265 - INFO - Processing record 41000/51495
+2025-11-17 17:30:51,452 - INFO - Processing record 41100/51495
+2025-11-17 17:30:53,767 - INFO - Processing record 41200/51495
+2025-11-17 17:30:56,824 - INFO - Processing record 41300/51495
+2025-11-17 17:31:00,403 - INFO - Processing record 41400/51495
+2025-11-17 17:31:04,017 - INFO - Processing record 41500/51495
+2025-11-17 17:31:07,050 - INFO - Processing record 41600/51495
+2025-11-17 17:31:10,176 - INFO - Processing record 41700/51495
+2025-11-17 17:31:13,893 - INFO - Processing record 41800/51495
+2025-11-17 17:31:18,105 - INFO - Processing record 41900/51495
+2025-11-17 17:31:22,600 - INFO - Processing record 42000/51495
+2025-11-17 17:31:26,004 - INFO - Processing record 42100/51495
+2025-11-17 17:31:28,539 - INFO - Processing record 42200/51495
+2025-11-17 17:31:31,492 - INFO - Processing record 42300/51495
+2025-11-17 17:31:34,306 - INFO - Processing record 42400/51495
+2025-11-17 17:31:37,710 - INFO - Processing record 42500/51495
+2025-11-17 17:31:40,939 - INFO - Processing record 42600/51495
+2025-11-17 17:31:44,528 - INFO - Processing record 42700/51495
+2025-11-17 17:31:48,191 - INFO - Processing record 42800/51495
+2025-11-17 17:31:51,879 - INFO - Processing record 42900/51495
+2025-11-17 17:31:55,017 - INFO - Processing record 43000/51495
+2025-11-17 17:31:57,007 - INFO - Processing record 43100/51495
+2025-11-17 17:31:59,467 - INFO - Processing record 43200/51495
+2025-11-17 17:32:01,745 - INFO - Processing record 43300/51495
+2025-11-17 17:32:04,098 - INFO - Processing record 43400/51495
+2025-11-17 17:32:06,402 - INFO - Processing record 43500/51495
+2025-11-17 17:32:09,438 - INFO - Processing record 43600/51495
+2025-11-17 17:32:12,269 - INFO - Processing record 43700/51495
+2025-11-17 17:32:13,840 - INFO - Processing record 43800/51495
+2025-11-17 17:32:15,482 - INFO - Processing record 43900/51495
+2025-11-17 17:32:17,123 - INFO - Processing record 44000/51495
+2025-11-17 17:32:18,860 - INFO - Processing record 44100/51495
+2025-11-17 17:32:20,575 - INFO - Processing record 44200/51495
+2025-11-17 17:32:22,411 - INFO - Processing record 44300/51495
+2025-11-17 17:32:24,045 - INFO - Processing record 44400/51495
+2025-11-17 17:32:25,715 - INFO - Processing record 44500/51495
+2025-11-17 17:32:27,453 - INFO - Processing record 44600/51495
+2025-11-17 17:32:29,495 - INFO - Processing record 44700/51495
+2025-11-17 17:32:31,811 - INFO - Processing record 44800/51495
+2025-11-17 17:32:34,500 - INFO - Processing record 44900/51495
+2025-11-17 17:32:37,172 - INFO - Processing record 45000/51495
+2025-11-17 17:32:39,837 - INFO - Processing record 45100/51495
+2025-11-17 17:32:42,266 - INFO - Processing record 45200/51495
+2025-11-17 17:32:44,736 - INFO - Processing record 45300/51495
+2025-11-17 17:32:47,520 - INFO - Processing record 45400/51495
+2025-11-17 17:32:50,020 - INFO - Processing record 45500/51495
+2025-11-17 17:32:52,347 - INFO - Processing record 45600/51495
+2025-11-17 17:32:54,728 - INFO - Processing record 45700/51495
+2025-11-17 17:32:57,110 - INFO - Processing record 45800/51495
+2025-11-17 17:32:59,369 - INFO - Processing record 45900/51495
+2025-11-17 17:33:01,745 - INFO - Processing record 46000/51495
+2025-11-17 17:33:04,158 - INFO - Processing record 46100/51495
+2025-11-17 17:33:06,894 - INFO - Processing record 46200/51495
+2025-11-17 17:33:09,863 - INFO - Processing record 46300/51495
+2025-11-17 17:33:12,616 - INFO - Processing record 46400/51495
+2025-11-17 17:33:15,557 - INFO - Processing record 46500/51495
+2025-11-17 17:33:18,527 - INFO - Processing record 46600/51495
+2025-11-17 17:33:21,795 - INFO - Processing record 46700/51495
+2025-11-17 17:33:24,849 - INFO - Processing record 46800/51495
+2025-11-17 17:33:27,836 - INFO - Processing record 46900/51495
+2025-11-17 17:33:30,904 - INFO - Processing record 47000/51495
+2025-11-17 17:33:35,147 - INFO - Processing record 47100/51495
+2025-11-17 17:33:38,547 - INFO - Processing record 47200/51495
+2025-11-17 17:33:41,292 - INFO - Processing record 47300/51495
+2025-11-17 17:33:43,905 - INFO - Processing record 47400/51495
+2025-11-17 17:33:46,355 - INFO - Processing record 47500/51495
+2025-11-17 17:33:48,968 - INFO - Processing record 47600/51495
+2025-11-17 17:33:51,653 - INFO - Processing record 47700/51495
+2025-11-17 17:33:54,422 - INFO - Processing record 47800/51495
+2025-11-17 17:33:56,702 - INFO - Processing record 47900/51495
+2025-11-17 17:33:59,137 - INFO - Processing record 48000/51495
+2025-11-17 17:34:01,687 - INFO - Processing record 48100/51495
+2025-11-17 17:34:04,023 - INFO - Processing record 48200/51495
+2025-11-17 17:34:06,158 - INFO - Processing record 48300/51495
+2025-11-17 17:34:08,237 - INFO - Processing record 48400/51495
+2025-11-17 17:34:10,100 - INFO - Processing record 48500/51495
+2025-11-17 17:34:12,073 - INFO - Processing record 48600/51495
+2025-11-17 17:34:14,071 - INFO - Processing record 48700/51495
+2025-11-17 17:34:16,420 - INFO - Processing record 48800/51495
+2025-11-17 17:34:18,336 - INFO - Processing record 48900/51495
+2025-11-17 17:34:20,562 - INFO - Processing record 49000/51495
+2025-11-17 17:34:22,522 - INFO - Processing record 49100/51495
+2025-11-17 17:34:24,473 - INFO - Processing record 49200/51495
+2025-11-17 17:34:26,454 - INFO - Processing record 49300/51495
+2025-11-17 17:34:28,289 - INFO - Processing record 49400/51495
+2025-11-17 17:34:31,356 - INFO - Processing record 49500/51495
+2025-11-17 17:34:34,875 - INFO - Processing record 49600/51495
+2025-11-17 17:34:38,199 - INFO - Processing record 49700/51495
+2025-11-17 17:34:41,203 - INFO - Processing record 49800/51495
+2025-11-17 17:34:44,307 - INFO - Processing record 49900/51495
+2025-11-17 17:34:47,472 - INFO - Processing record 50000/51495
+2025-11-17 17:34:50,396 - INFO - Processing record 50100/51495
+2025-11-17 17:34:53,644 - INFO - Processing record 50200/51495
+2025-11-17 17:34:56,677 - INFO - Processing record 50300/51495
+2025-11-17 17:34:59,493 - INFO - Processing record 50400/51495
+2025-11-17 17:35:02,416 - INFO - Processing record 50500/51495
+2025-11-17 17:35:05,507 - INFO - Processing record 50600/51495
+2025-11-17 17:35:07,749 - INFO - Processing record 50700/51495
+2025-11-17 17:35:09,812 - INFO - Processing record 50800/51495
+2025-11-17 17:35:12,471 - INFO - Processing record 50900/51495
+2025-11-17 17:35:15,231 - INFO - Processing record 51000/51495
+2025-11-17 17:35:19,417 - INFO - Processing record 51100/51495
+2025-11-17 17:35:22,272 - INFO - Processing record 51200/51495
+2025-11-17 17:35:24,544 - INFO - Processing record 51300/51495
+2025-11-17 17:35:26,543 - INFO - Processing record 51400/51495
+2025-11-17 17:35:29,195 - INFO - Sentiment analysis complete
+2025-11-17 17:35:29,195 - INFO - Aggregating daily sentiment using date 'created_at' and ticker 'mentioned_tickers'
+2025-11-17 17:35:29,195 - INFO - Aggregating daily sentiment by ticker
+2025-11-17 17:35:30,609 - INFO - Aggregated sentiment for 969 ticker-date combinations
+2025-11-17 17:35:30,636 - INFO - Saved aggregated sentiment to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/reddit_daily_sentiment_20251117_173530.csv
+2025-11-17 17:35:34,094 - INFO - Saved sentiment analysis to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/reddit_with_sentiment_20251117_173530.csv
+2025-11-17 17:35:34,117 - INFO - Loaded 722 records from twitter_processed_20251110_191654.csv
+2025-11-17 17:35:34,117 - INFO - Analyzing sentiment for 722 rows using 'text'
+2025-11-17 17:35:34,117 - INFO - Analyzing sentiment for 722 records
+2025-11-17 17:35:34,117 - INFO - Processing record 0/722
+2025-11-17 17:35:35,649 - INFO - Processing record 100/722
+2025-11-17 17:35:37,235 - INFO - Processing record 200/722
+2025-11-17 17:35:38,808 - INFO - Processing record 300/722
+2025-11-17 17:35:40,397 - INFO - Processing record 400/722
+2025-11-17 17:35:41,910 - INFO - Processing record 500/722
+2025-11-17 17:35:43,469 - INFO - Processing record 600/722
+2025-11-17 17:35:45,065 - INFO - Processing record 700/722
+2025-11-17 17:35:45,468 - INFO - Sentiment analysis complete
+2025-11-17 17:35:45,475 - INFO - Aggregating daily sentiment using date 'created_at' and ticker 'mentioned_tickers'
+2025-11-17 17:35:45,475 - INFO - Aggregating daily sentiment by ticker
+2025-11-17 17:35:45,595 - INFO - Aggregated sentiment for 504 ticker-date combinations
+2025-11-17 17:35:45,606 - INFO - Saved aggregated sentiment to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/twitter_daily_sentiment_20251117_173545.csv
+2025-11-17 17:35:45,637 - INFO - Saved sentiment analysis to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/twitter_with_sentiment_20251117_173545.csv
+2025-11-17 17:35:45,642 - INFO - Loaded 246 records from fred_processed_20251110_191654.csv
+2025-11-17 17:35:45,642 - WARNING - No text column found in fred_processed_20251110_191654.csv. Available: ['date', 'value', 'series_id', 'indicator_name', 'previous_value', 'change', 'pct_change', 'market_session', 'market_weight', 'is_trading_day', 'content_type']
+2025-11-17 17:35:45,647 - INFO - Loaded 476 records from government_processed_20251110_191654.csv
+2025-11-17 17:35:45,647 - WARNING - No text column found in government_processed_20251110_191654.csv. Available: ['series_id', 'series_name', 'year', 'period', 'period_name', 'value', 'date', 'record_date', 'avg_interest_rate', 'state_name', 'population', 'state_fips', 'market_session', 'market_weight', 'is_trading_day', 'content_type']
+2025-11-17 17:35:45,653 - INFO - Loaded 1500 records from alpha_vantage_processed_20251117_165134.csv
+2025-11-17 17:35:45,653 - WARNING - No text column found in alpha_vantage_processed_20251117_165134.csv. Available: ['date', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'market_session', 'market_weight', 'is_trading_day', 'content_type']
+2025-11-17 17:35:45,659 - INFO - Loaded 290 records from news_processed_20251117_165134.csv
+2025-11-17 17:35:45,659 - INFO - Analyzing sentiment for 290 rows using 'title'
+2025-11-17 17:35:45,659 - INFO - Analyzing sentiment for 290 records
+2025-11-17 17:35:45,661 - INFO - Processing record 0/290
+2025-11-17 17:35:46,781 - INFO - Processing record 100/290
+2025-11-17 17:35:47,895 - INFO - Processing record 200/290
+2025-11-17 17:35:48,913 - INFO - Sentiment analysis complete
+2025-11-17 17:35:48,928 - INFO - Saved sentiment analysis to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/news_with_sentiment_20251117_173548.csv
+/home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/pipeline/run_sentiment_analysis.py:196: DtypeWarning: Columns (13) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(file_path)
+2025-11-17 17:35:49,623 - INFO - Loaded 65643 records from reddit_processed_20251117_165159.csv
+2025-11-17 17:35:49,623 - INFO - Analyzing sentiment for 65643 rows using 'text'
+2025-11-17 17:35:49,623 - INFO - Analyzing sentiment for 65643 records
+2025-11-17 17:35:49,627 - INFO - Processing record 0/65643
+2025-11-17 17:35:53,900 - INFO - Processing record 100/65643
+2025-11-17 17:35:57,069 - INFO - Processing record 200/65643
+2025-11-17 17:36:01,381 - INFO - Processing record 300/65643
+2025-11-17 17:36:04,052 - INFO - Processing record 400/65643
+2025-11-17 17:36:06,791 - INFO - Processing record 500/65643
+2025-11-17 17:36:09,186 - INFO - Processing record 600/65643
+2025-11-17 17:36:12,294 - INFO - Processing record 700/65643
+2025-11-17 17:36:16,018 - INFO - Processing record 800/65643
+2025-11-17 17:36:19,379 - INFO - Processing record 900/65643
+2025-11-17 17:36:23,503 - INFO - Processing record 1000/65643
+2025-11-17 17:36:28,308 - INFO - Processing record 1100/65643
+2025-11-17 17:36:33,037 - INFO - Processing record 1200/65643
+2025-11-17 17:36:35,548 - INFO - Processing record 1300/65643
+2025-11-17 17:36:39,105 - INFO - Processing record 1400/65643
+2025-11-17 17:36:41,696 - INFO - Processing record 1500/65643
+2025-11-17 17:36:44,462 - INFO - Processing record 1600/65643
+2025-11-17 17:36:47,867 - INFO - Processing record 1700/65643
+2025-11-17 17:36:50,952 - INFO - Processing record 1800/65643
+2025-11-17 17:36:53,669 - INFO - Processing record 1900/65643
+2025-11-17 17:36:57,317 - INFO - Processing record 2000/65643
+2025-11-17 17:36:59,960 - INFO - Processing record 2100/65643
+2025-11-17 17:37:02,644 - INFO - Processing record 2200/65643
+2025-11-17 17:37:05,351 - INFO - Processing record 2300/65643
+2025-11-17 17:37:10,202 - INFO - Processing record 2400/65643
+2025-11-17 17:37:14,632 - INFO - Processing record 2500/65643
+2025-11-17 17:37:18,348 - INFO - Processing record 2600/65643
+2025-11-17 17:37:21,398 - INFO - Processing record 2700/65643
+2025-11-17 17:37:24,961 - INFO - Processing record 2800/65643
+2025-11-17 17:37:28,620 - INFO - Processing record 2900/65643
+2025-11-17 17:37:31,638 - INFO - Processing record 3000/65643
+2025-11-17 17:37:34,848 - INFO - Processing record 3100/65643
+2025-11-17 17:37:38,500 - INFO - Processing record 3200/65643
+2025-11-17 17:37:42,334 - INFO - Processing record 3300/65643
+2025-11-17 17:37:46,003 - INFO - Processing record 3400/65643
+2025-11-17 17:37:49,657 - INFO - Processing record 3500/65643
+2025-11-17 17:37:53,021 - INFO - Processing record 3600/65643
+2025-11-17 17:37:55,504 - INFO - Processing record 3700/65643
+2025-11-17 17:37:57,831 - INFO - Processing record 3800/65643
+2025-11-17 17:37:59,863 - INFO - Processing record 3900/65643
+2025-11-17 17:38:01,936 - INFO - Processing record 4000/65643
+2025-11-17 17:38:04,219 - INFO - Processing record 4100/65643
+2025-11-17 17:38:06,532 - INFO - Processing record 4200/65643
+2025-11-17 17:38:08,651 - INFO - Processing record 4300/65643
+2025-11-17 17:38:11,359 - INFO - Processing record 4400/65643
+2025-11-17 17:38:14,131 - INFO - Processing record 4500/65643
+2025-11-17 17:38:16,783 - INFO - Processing record 4600/65643
+2025-11-17 17:38:19,540 - INFO - Processing record 4700/65643
+2025-11-17 17:38:22,054 - INFO - Processing record 4800/65643
+2025-11-17 17:38:24,518 - INFO - Processing record 4900/65643
+2025-11-17 17:38:27,322 - INFO - Processing record 5000/65643
+2025-11-17 17:38:29,826 - INFO - Processing record 5100/65643
+2025-11-17 17:38:32,285 - INFO - Processing record 5200/65643
+2025-11-17 17:38:35,492 - INFO - Processing record 5300/65643
+2025-11-17 17:38:38,802 - INFO - Processing record 5400/65643
+2025-11-17 17:38:42,510 - INFO - Processing record 5500/65643
+2025-11-17 17:38:46,039 - INFO - Processing record 5600/65643
+2025-11-17 17:38:49,558 - INFO - Processing record 5700/65643
+2025-11-17 17:38:52,804 - INFO - Processing record 5800/65643
+2025-11-17 17:38:56,106 - INFO - Processing record 5900/65643
+2025-11-17 17:38:59,268 - INFO - Processing record 6000/65643
+2025-11-17 17:39:02,550 - INFO - Processing record 6100/65643
+2025-11-17 17:39:05,826 - INFO - Processing record 6200/65643
+2025-11-17 17:39:09,257 - INFO - Processing record 6300/65643
+2025-11-17 17:39:12,149 - INFO - Processing record 6400/65643
+2025-11-17 17:39:15,227 - INFO - Processing record 6500/65643
+2025-11-17 17:39:18,439 - INFO - Processing record 6600/65643
+2025-11-17 17:39:21,517 - INFO - Processing record 6700/65643
+2025-11-17 17:39:24,742 - INFO - Processing record 6800/65643
+2025-11-17 17:39:27,974 - INFO - Processing record 6900/65643
+2025-11-17 17:39:31,275 - INFO - Processing record 7000/65643
+2025-11-17 17:39:34,823 - INFO - Processing record 7100/65643
+2025-11-17 17:39:38,344 - INFO - Processing record 7200/65643
+2025-11-17 17:39:41,964 - INFO - Processing record 7300/65643
+2025-11-17 17:39:43,827 - INFO - Processing record 7400/65643
+2025-11-17 17:39:45,801 - INFO - Processing record 7500/65643
+2025-11-17 17:39:47,738 - INFO - Processing record 7600/65643
+2025-11-17 17:39:49,860 - INFO - Processing record 7700/65643
+2025-11-17 17:39:52,064 - INFO - Processing record 7800/65643
+2025-11-17 17:39:53,850 - INFO - Processing record 7900/65643
+2025-11-17 17:39:55,865 - INFO - Processing record 8000/65643
+2025-11-17 17:39:57,840 - INFO - Processing record 8100/65643
+2025-11-17 17:40:00,153 - INFO - Processing record 8200/65643
+2025-11-17 17:40:03,116 - INFO - Processing record 8300/65643
+2025-11-17 17:40:06,590 - INFO - Processing record 8400/65643
+2025-11-17 17:40:09,703 - INFO - Processing record 8500/65643
+2025-11-17 17:40:11,896 - INFO - Processing record 8600/65643
+2025-11-17 17:40:14,116 - INFO - Processing record 8700/65643
+2025-11-17 17:40:16,097 - INFO - Processing record 8800/65643
+2025-11-17 17:40:18,436 - INFO - Processing record 8900/65643
+2025-11-17 17:40:20,957 - INFO - Processing record 9000/65643
+2025-11-17 17:40:23,357 - INFO - Processing record 9100/65643
+2025-11-17 17:40:25,709 - INFO - Processing record 9200/65643
+2025-11-17 17:40:28,212 - INFO - Processing record 9300/65643
+2025-11-17 17:40:31,084 - INFO - Processing record 9400/65643
+2025-11-17 17:40:33,269 - INFO - Processing record 9500/65643
+2025-11-17 17:40:35,540 - INFO - Processing record 9600/65643
+2025-11-17 17:40:37,449 - INFO - Processing record 9700/65643
+2025-11-17 17:40:39,006 - INFO - Processing record 9800/65643
+2025-11-17 17:40:40,701 - INFO - Processing record 9900/65643
+2025-11-17 17:40:42,398 - INFO - Processing record 10000/65643
+2025-11-17 17:40:44,077 - INFO - Processing record 10100/65643
+2025-11-17 17:40:46,315 - INFO - Processing record 10200/65643
+2025-11-17 17:40:48,456 - INFO - Processing record 10300/65643
+2025-11-17 17:40:50,857 - INFO - Processing record 10400/65643
+2025-11-17 17:40:53,196 - INFO - Processing record 10500/65643
+2025-11-17 17:40:55,566 - INFO - Processing record 10600/65643
+2025-11-17 17:40:57,938 - INFO - Processing record 10700/65643
+2025-11-17 17:41:00,780 - INFO - Processing record 10800/65643
+2025-11-17 17:41:03,141 - INFO - Processing record 10900/65643
+2025-11-17 17:41:05,568 - INFO - Processing record 11000/65643
+2025-11-17 17:41:07,849 - INFO - Processing record 11100/65643
+2025-11-17 17:41:10,239 - INFO - Processing record 11200/65643
+2025-11-17 17:41:12,619 - INFO - Processing record 11300/65643
+2025-11-17 17:41:15,787 - INFO - Processing record 11400/65643
+2025-11-17 17:41:18,324 - INFO - Processing record 11500/65643
+2025-11-17 17:41:21,207 - INFO - Processing record 11600/65643
+2025-11-17 17:41:24,252 - INFO - Processing record 11700/65643
+2025-11-17 17:41:27,424 - INFO - Processing record 11800/65643
+2025-11-17 17:41:29,913 - INFO - Processing record 11900/65643
+2025-11-17 17:41:33,459 - INFO - Processing record 12000/65643
+2025-11-17 17:41:36,011 - INFO - Processing record 12100/65643
+2025-11-17 17:41:38,122 - INFO - Processing record 12200/65643
+2025-11-17 17:41:40,156 - INFO - Processing record 12300/65643
+2025-11-17 17:41:43,558 - INFO - Processing record 12400/65643
+2025-11-17 17:41:47,466 - INFO - Processing record 12500/65643
+2025-11-17 17:41:50,399 - INFO - Processing record 12600/65643
+2025-11-17 17:41:53,408 - INFO - Processing record 12700/65643
+2025-11-17 17:41:56,259 - INFO - Processing record 12800/65643
+2025-11-17 17:41:59,196 - INFO - Processing record 12900/65643
+2025-11-17 17:42:03,727 - INFO - Processing record 13000/65643
+2025-11-17 17:42:07,774 - INFO - Processing record 13100/65643
+2025-11-17 17:42:10,729 - INFO - Processing record 13200/65643
+2025-11-17 17:42:13,728 - INFO - Processing record 13300/65643
+2025-11-17 17:42:18,541 - INFO - Processing record 13400/65643
+2025-11-17 17:42:22,223 - INFO - Processing record 13500/65643
+2025-11-17 17:42:25,291 - INFO - Processing record 13600/65643
+2025-11-17 17:42:28,837 - INFO - Processing record 13700/65643
+2025-11-17 17:42:32,852 - INFO - Processing record 13800/65643
+2025-11-17 17:42:36,103 - INFO - Processing record 13900/65643
+2025-11-17 17:42:38,849 - INFO - Processing record 14000/65643
+2025-11-17 17:42:41,700 - INFO - Processing record 14100/65643
+2025-11-17 17:42:44,425 - INFO - Processing record 14200/65643
+2025-11-17 17:42:48,352 - INFO - Processing record 14300/65643
+2025-11-17 17:42:52,569 - INFO - Processing record 14400/65643
+2025-11-17 17:42:55,939 - INFO - Processing record 14500/65643
+2025-11-17 17:42:58,284 - INFO - Processing record 14600/65643
+2025-11-17 17:43:01,323 - INFO - Processing record 14700/65643
+2025-11-17 17:43:04,140 - INFO - Processing record 14800/65643
+2025-11-17 17:43:08,544 - INFO - Processing record 14900/65643
+2025-11-17 17:43:11,559 - INFO - Processing record 15000/65643
+2025-11-17 17:43:14,192 - INFO - Processing record 15100/65643
+2025-11-17 17:43:16,805 - INFO - Processing record 15200/65643
+2025-11-17 17:43:19,702 - INFO - Processing record 15300/65643
+2025-11-17 17:43:22,970 - INFO - Processing record 15400/65643
+2025-11-17 17:43:24,556 - INFO - Processing record 15500/65643
+2025-11-17 17:43:26,185 - INFO - Processing record 15600/65643
+2025-11-17 17:43:27,904 - INFO - Processing record 15700/65643
+2025-11-17 17:43:29,594 - INFO - Processing record 15800/65643
+2025-11-17 17:43:31,836 - INFO - Processing record 15900/65643
+2025-11-17 17:43:34,448 - INFO - Processing record 16000/65643
+2025-11-17 17:43:37,367 - INFO - Processing record 16100/65643
+2025-11-17 17:43:39,740 - INFO - Processing record 16200/65643
+2025-11-17 17:43:42,157 - INFO - Processing record 16300/65643
+2025-11-17 17:43:44,594 - INFO - Processing record 16400/65643
+2025-11-17 17:43:47,260 - INFO - Processing record 16500/65643
+2025-11-17 17:43:49,441 - INFO - Processing record 16600/65643
+2025-11-17 17:43:51,746 - INFO - Processing record 16700/65643
+2025-11-17 17:43:54,181 - INFO - Processing record 16800/65643
+2025-11-17 17:43:56,402 - INFO - Processing record 16900/65643
+2025-11-17 17:43:58,722 - INFO - Processing record 17000/65643
+2025-11-17 17:44:01,594 - INFO - Processing record 17100/65643
+2025-11-17 17:44:05,181 - INFO - Processing record 17200/65643
+2025-11-17 17:44:08,450 - INFO - Processing record 17300/65643
+2025-11-17 17:44:11,816 - INFO - Processing record 17400/65643
+2025-11-17 17:44:15,195 - INFO - Processing record 17500/65643
+2025-11-17 17:44:18,372 - INFO - Processing record 17600/65643
+2025-11-17 17:44:21,314 - INFO - Processing record 17700/65643
+2025-11-17 17:44:24,372 - INFO - Processing record 17800/65643
+2025-11-17 17:44:27,644 - INFO - Processing record 17900/65643
+2025-11-17 17:44:30,867 - INFO - Processing record 18000/65643
+2025-11-17 17:44:34,026 - INFO - Processing record 18100/65643
+2025-11-17 17:44:36,866 - INFO - Processing record 18200/65643
+2025-11-17 17:44:39,390 - INFO - Processing record 18300/65643
+2025-11-17 17:44:42,345 - INFO - Processing record 18400/65643
+2025-11-17 17:44:45,213 - INFO - Processing record 18500/65643
+2025-11-17 17:44:48,628 - INFO - Processing record 18600/65643
+2025-11-17 17:44:50,847 - INFO - Processing record 18700/65643
+2025-11-17 17:44:52,920 - INFO - Processing record 18800/65643
+2025-11-17 17:44:55,322 - INFO - Processing record 18900/65643
+2025-11-17 17:44:57,479 - INFO - Processing record 19000/65643
+2025-11-17 17:44:59,485 - INFO - Processing record 19100/65643
+2025-11-17 17:45:01,647 - INFO - Processing record 19200/65643
+2025-11-17 17:45:03,909 - INFO - Processing record 19300/65643
+2025-11-17 17:45:06,078 - INFO - Processing record 19400/65643
+2025-11-17 17:45:08,957 - INFO - Processing record 19500/65643
+2025-11-17 17:45:11,606 - INFO - Processing record 19600/65643
+2025-11-17 17:45:14,317 - INFO - Processing record 19700/65643
+2025-11-17 17:45:17,184 - INFO - Processing record 19800/65643
+2025-11-17 17:45:19,935 - INFO - Processing record 19900/65643
+2025-11-17 17:45:23,078 - INFO - Processing record 20000/65643
+2025-11-17 17:45:26,392 - INFO - Processing record 20100/65643
+2025-11-17 17:45:28,547 - INFO - Processing record 20200/65643
+2025-11-17 17:45:30,688 - INFO - Processing record 20300/65643
+2025-11-17 17:45:32,721 - INFO - Processing record 20400/65643
+2025-11-17 17:45:35,219 - INFO - Processing record 20500/65643
+2025-11-17 17:45:37,707 - INFO - Processing record 20600/65643
+2025-11-17 17:45:40,029 - INFO - Processing record 20700/65643
+2025-11-17 17:45:42,504 - INFO - Processing record 20800/65643
+2025-11-17 17:45:46,039 - INFO - Processing record 20900/65643
+2025-11-17 17:45:50,028 - INFO - Processing record 21000/65643
+2025-11-17 17:45:53,367 - INFO - Processing record 21100/65643
+2025-11-17 17:45:55,476 - INFO - Processing record 21200/65643
+2025-11-17 17:45:57,754 - INFO - Processing record 21300/65643
+2025-11-17 17:45:59,575 - INFO - Processing record 21400/65643
+2025-11-17 17:46:01,548 - INFO - Processing record 21500/65643
+2025-11-17 17:46:03,566 - INFO - Processing record 21600/65643
+2025-11-17 17:46:05,780 - INFO - Processing record 21700/65643
+2025-11-17 17:46:08,426 - INFO - Processing record 21800/65643
+2025-11-17 17:46:11,247 - INFO - Processing record 21900/65643
+2025-11-17 17:46:15,022 - INFO - Processing record 22000/65643
+2025-11-17 17:46:17,367 - INFO - Processing record 22100/65643
+2025-11-17 17:46:19,670 - INFO - Processing record 22200/65643
+2025-11-17 17:46:22,845 - INFO - Processing record 22300/65643
+2025-11-17 17:46:26,098 - INFO - Processing record 22400/65643
+2025-11-17 17:46:28,564 - INFO - Processing record 22500/65643
+2025-11-17 17:46:31,077 - INFO - Processing record 22600/65643
+2025-11-17 17:46:33,848 - INFO - Processing record 22700/65643
+2025-11-17 17:46:37,014 - INFO - Processing record 22800/65643
+2025-11-17 17:46:40,485 - INFO - Processing record 22900/65643
+2025-11-17 17:46:43,862 - INFO - Processing record 23000/65643
+2025-11-17 17:46:49,125 - INFO - Processing record 23100/65643
+2025-11-17 17:46:53,057 - INFO - Processing record 23200/65643
+2025-11-17 17:46:55,612 - INFO - Processing record 23300/65643
+2025-11-17 17:46:58,296 - INFO - Processing record 23400/65643
+2025-11-17 17:47:01,774 - INFO - Processing record 23500/65643
+2025-11-17 17:47:04,413 - INFO - Processing record 23600/65643
+2025-11-17 17:47:08,352 - INFO - Processing record 23700/65643
+2025-11-17 17:47:12,125 - INFO - Processing record 23800/65643
+2025-11-17 17:47:15,996 - INFO - Processing record 23900/65643
+2025-11-17 17:47:19,771 - INFO - Processing record 24000/65643
+2025-11-17 17:47:22,739 - INFO - Processing record 24100/65643
+2025-11-17 17:47:25,724 - INFO - Processing record 24200/65643
+2025-11-17 17:47:29,584 - INFO - Processing record 24300/65643
+2025-11-17 17:47:33,391 - INFO - Processing record 24400/65643
+2025-11-17 17:47:37,735 - INFO - Processing record 24500/65643
+2025-11-17 17:47:42,020 - INFO - Processing record 24600/65643
+2025-11-17 17:47:45,123 - INFO - Processing record 24700/65643
+2025-11-17 17:47:48,970 - INFO - Processing record 24800/65643
+2025-11-17 17:47:52,540 - INFO - Processing record 24900/65643
+2025-11-17 17:47:56,880 - INFO - Processing record 25000/65643
+2025-11-17 17:48:00,816 - INFO - Processing record 25100/65643
+2025-11-17 17:48:03,706 - INFO - Processing record 25200/65643
+2025-11-17 17:48:06,594 - INFO - Processing record 25300/65643
+2025-11-17 17:48:10,267 - INFO - Processing record 25400/65643
+2025-11-17 17:48:13,843 - INFO - Processing record 25500/65643
+2025-11-17 17:48:16,646 - INFO - Processing record 25600/65643
+2025-11-17 17:48:20,039 - INFO - Processing record 25700/65643
+2025-11-17 17:48:24,258 - INFO - Processing record 25800/65643
+2025-11-17 17:48:28,652 - INFO - Processing record 25900/65643
+2025-11-17 17:48:33,475 - INFO - Processing record 26000/65643
+2025-11-17 17:48:37,493 - INFO - Processing record 26100/65643
+2025-11-17 17:48:40,713 - INFO - Processing record 26200/65643
+2025-11-17 17:48:43,109 - INFO - Processing record 26300/65643
+2025-11-17 17:48:45,500 - INFO - Processing record 26400/65643
+2025-11-17 17:48:47,847 - INFO - Processing record 26500/65643
+2025-11-17 17:48:50,119 - INFO - Processing record 26600/65643
+2025-11-17 17:48:52,548 - INFO - Processing record 26700/65643
+2025-11-17 17:48:55,093 - INFO - Processing record 26800/65643
+2025-11-17 17:48:57,865 - INFO - Processing record 26900/65643
+2025-11-17 17:49:00,572 - INFO - Processing record 27000/65643
+2025-11-17 17:49:03,392 - INFO - Processing record 27100/65643
+2025-11-17 17:49:05,840 - INFO - Processing record 27200/65643
+2025-11-17 17:49:08,283 - INFO - Processing record 27300/65643
+2025-11-17 17:49:10,889 - INFO - Processing record 27400/65643
+2025-11-17 17:49:13,715 - INFO - Processing record 27500/65643
+2025-11-17 17:49:16,102 - INFO - Processing record 27600/65643
+2025-11-17 17:49:18,582 - INFO - Processing record 27700/65643
+2025-11-17 17:49:21,198 - INFO - Processing record 27800/65643
+2025-11-17 17:49:24,109 - INFO - Processing record 27900/65643
+2025-11-17 17:49:26,839 - INFO - Processing record 28000/65643
+2025-11-17 17:49:29,314 - INFO - Processing record 28100/65643
+2025-11-17 17:49:32,160 - INFO - Processing record 28200/65643
+2025-11-17 17:49:34,616 - INFO - Processing record 28300/65643
+2025-11-17 17:49:36,749 - INFO - Processing record 28400/65643
+2025-11-17 17:49:39,004 - INFO - Processing record 28500/65643
+2025-11-17 17:49:40,975 - INFO - Processing record 28600/65643
+2025-11-17 17:49:43,179 - INFO - Processing record 28700/65643
+2025-11-17 17:49:45,337 - INFO - Processing record 28800/65643
+2025-11-17 17:49:47,241 - INFO - Processing record 28900/65643
+2025-11-17 17:49:49,149 - INFO - Processing record 29000/65643
+2025-11-17 17:49:51,231 - INFO - Processing record 29100/65643
+2025-11-17 17:49:53,380 - INFO - Processing record 29200/65643
+2025-11-17 17:49:55,619 - INFO - Processing record 29300/65643
+2025-11-17 17:49:58,494 - INFO - Processing record 29400/65643
+2025-11-17 17:50:01,349 - INFO - Processing record 29500/65643
+2025-11-17 17:50:03,947 - INFO - Processing record 29600/65643
+2025-11-17 17:50:06,882 - INFO - Processing record 29700/65643
+2025-11-17 17:50:09,833 - INFO - Processing record 29800/65643
+2025-11-17 17:50:13,053 - INFO - Processing record 29900/65643
+2025-11-17 17:50:16,308 - INFO - Processing record 30000/65643
+2025-11-17 17:50:19,504 - INFO - Processing record 30100/65643
+2025-11-17 17:50:23,110 - INFO - Processing record 30200/65643
+2025-11-17 17:50:26,565 - INFO - Processing record 30300/65643
+2025-11-17 17:50:30,044 - INFO - Processing record 30400/65643
+2025-11-17 17:50:33,051 - INFO - Processing record 30500/65643
+2025-11-17 17:50:36,526 - INFO - Processing record 30600/65643
+2025-11-17 17:50:39,674 - INFO - Processing record 30700/65643
+2025-11-17 17:50:42,285 - INFO - Processing record 30800/65643
+2025-11-17 17:50:45,070 - INFO - Processing record 30900/65643
+2025-11-17 17:50:47,789 - INFO - Processing record 31000/65643
+2025-11-17 17:50:50,153 - INFO - Processing record 31100/65643
+2025-11-17 17:50:52,552 - INFO - Processing record 31200/65643
+2025-11-17 17:50:55,140 - INFO - Processing record 31300/65643
+2025-11-17 17:50:57,943 - INFO - Processing record 31400/65643
+2025-11-17 17:51:01,518 - INFO - Processing record 31500/65643
+2025-11-17 17:51:05,021 - INFO - Processing record 31600/65643
+2025-11-17 17:51:08,151 - INFO - Processing record 31700/65643
+2025-11-17 17:51:11,063 - INFO - Processing record 31800/65643
+2025-11-17 17:51:14,183 - INFO - Processing record 31900/65643
+2025-11-17 17:51:17,323 - INFO - Processing record 32000/65643
+2025-11-17 17:51:20,556 - INFO - Processing record 32100/65643
+2025-11-17 17:51:23,673 - INFO - Processing record 32200/65643
+2025-11-17 17:51:27,320 - INFO - Processing record 32300/65643
+2025-11-17 17:51:31,280 - INFO - Processing record 32400/65643
+2025-11-17 17:51:35,110 - INFO - Processing record 32500/65643
+2025-11-17 17:51:38,823 - INFO - Processing record 32600/65643
+2025-11-17 17:51:42,240 - INFO - Processing record 32700/65643
+2025-11-17 17:51:45,497 - INFO - Processing record 32800/65643
+2025-11-17 17:51:47,646 - INFO - Processing record 32900/65643
+2025-11-17 17:51:49,908 - INFO - Processing record 33000/65643
+2025-11-17 17:51:51,977 - INFO - Processing record 33100/65643
+2025-11-17 17:51:53,981 - INFO - Processing record 33200/65643
+2025-11-17 17:51:56,238 - INFO - Processing record 33300/65643
+2025-11-17 17:51:58,452 - INFO - Processing record 33400/65643
+2025-11-17 17:52:00,777 - INFO - Processing record 33500/65643
+2025-11-17 17:52:03,976 - INFO - Processing record 33600/65643
+2025-11-17 17:52:06,705 - INFO - Processing record 33700/65643
+2025-11-17 17:52:09,735 - INFO - Processing record 33800/65643
+2025-11-17 17:52:12,440 - INFO - Processing record 33900/65643
+2025-11-17 17:52:15,704 - INFO - Processing record 34000/65643
+2025-11-17 17:52:19,025 - INFO - Processing record 34100/65643
+2025-11-17 17:52:21,876 - INFO - Processing record 34200/65643
+2025-11-17 17:52:24,903 - INFO - Processing record 34300/65643
+2025-11-17 17:52:27,492 - INFO - Processing record 34400/65643
+2025-11-17 17:52:30,681 - INFO - Processing record 34500/65643
+2025-11-17 17:52:34,916 - INFO - Processing record 34600/65643
+2025-11-17 17:52:38,222 - INFO - Processing record 34700/65643
+2025-11-17 17:52:40,200 - INFO - Processing record 34800/65643
+2025-11-17 17:52:42,632 - INFO - Processing record 34900/65643
+2025-11-17 17:52:44,951 - INFO - Processing record 35000/65643
+2025-11-17 17:52:47,318 - INFO - Processing record 35100/65643
+2025-11-17 17:52:49,555 - INFO - Processing record 35200/65643
+2025-11-17 17:52:52,629 - INFO - Processing record 35300/65643
+2025-11-17 17:52:55,740 - INFO - Processing record 35400/65643
+2025-11-17 17:52:59,284 - INFO - Processing record 35500/65643
+2025-11-17 17:53:03,080 - INFO - Processing record 35600/65643
+2025-11-17 17:53:05,980 - INFO - Processing record 35700/65643
+2025-11-17 17:53:09,416 - INFO - Processing record 35800/65643
+2025-11-17 17:53:12,953 - INFO - Processing record 35900/65643
+2025-11-17 17:53:16,794 - INFO - Processing record 36000/65643
+2025-11-17 17:53:20,484 - INFO - Processing record 36100/65643
+2025-11-17 17:53:23,819 - INFO - Processing record 36200/65643
+2025-11-17 17:53:27,220 - INFO - Processing record 36300/65643
+2025-11-17 17:53:31,148 - INFO - Processing record 36400/65643
+2025-11-17 17:53:34,510 - INFO - Processing record 36500/65643
+2025-11-17 17:53:37,397 - INFO - Processing record 36600/65643
+2025-11-17 17:53:39,933 - INFO - Processing record 36700/65643
+2025-11-17 17:53:42,277 - INFO - Processing record 36800/65643
+2025-11-17 17:53:44,616 - INFO - Processing record 36900/65643
+2025-11-17 17:53:47,257 - INFO - Processing record 37000/65643
+2025-11-17 17:53:50,285 - INFO - Processing record 37100/65643
+2025-11-17 17:53:52,979 - INFO - Processing record 37200/65643
+2025-11-17 17:53:56,652 - INFO - Processing record 37300/65643
+2025-11-17 17:53:59,612 - INFO - Processing record 37400/65643
+2025-11-17 17:54:02,458 - INFO - Processing record 37500/65643
+2025-11-17 17:54:05,131 - INFO - Processing record 37600/65643
+2025-11-17 17:54:08,870 - INFO - Processing record 37700/65643
+2025-11-17 17:54:12,886 - INFO - Processing record 37800/65643
+2025-11-17 17:54:15,913 - INFO - Processing record 37900/65643
+2025-11-17 17:54:19,391 - INFO - Processing record 38000/65643
+2025-11-17 17:54:22,843 - INFO - Processing record 38100/65643
+2025-11-17 17:54:26,423 - INFO - Processing record 38200/65643
+2025-11-17 17:54:28,916 - INFO - Processing record 38300/65643
+2025-11-17 17:54:31,436 - INFO - Processing record 38400/65643
+2025-11-17 17:54:34,450 - INFO - Processing record 38500/65643
+2025-11-17 17:54:38,526 - INFO - Processing record 38600/65643
+2025-11-17 17:54:43,049 - INFO - Processing record 38700/65643
+2025-11-17 17:54:46,287 - INFO - Processing record 38800/65643
+2025-11-17 17:54:49,111 - INFO - Processing record 38900/65643
+2025-11-17 17:54:52,598 - INFO - Processing record 39000/65643
+2025-11-17 17:54:56,316 - INFO - Processing record 39100/65643
+2025-11-17 17:54:59,999 - INFO - Processing record 39200/65643
+2025-11-17 17:55:04,782 - INFO - Processing record 39300/65643
+2025-11-17 17:55:08,118 - INFO - Processing record 39400/65643
+2025-11-17 17:55:10,559 - INFO - Processing record 39500/65643
+2025-11-17 17:55:14,715 - INFO - Processing record 39600/65643
+2025-11-17 17:55:18,334 - INFO - Processing record 39700/65643
+2025-11-17 17:55:21,101 - INFO - Processing record 39800/65643
+2025-11-17 17:55:24,682 - INFO - Processing record 39900/65643
+2025-11-17 17:55:27,670 - INFO - Processing record 40000/65643
+2025-11-17 17:55:30,278 - INFO - Processing record 40100/65643
+2025-11-17 17:55:33,218 - INFO - Processing record 40200/65643
+2025-11-17 17:55:38,133 - INFO - Processing record 40300/65643
+2025-11-17 17:55:42,033 - INFO - Processing record 40400/65643
+2025-11-17 17:55:46,098 - INFO - Processing record 40500/65643
+2025-11-17 17:55:48,187 - INFO - Processing record 40600/65643
+2025-11-17 17:55:50,526 - INFO - Processing record 40700/65643
+2025-11-17 17:55:52,583 - INFO - Processing record 40800/65643
+2025-11-17 17:55:54,596 - INFO - Processing record 40900/65643
+2025-11-17 17:55:56,849 - INFO - Processing record 41000/65643
+2025-11-17 17:55:59,070 - INFO - Processing record 41100/65643
+2025-11-17 17:56:01,409 - INFO - Processing record 41200/65643
+2025-11-17 17:56:04,484 - INFO - Processing record 41300/65643
+2025-11-17 17:56:07,981 - INFO - Processing record 41400/65643
+2025-11-17 17:56:11,620 - INFO - Processing record 41500/65643
+2025-11-17 17:56:14,697 - INFO - Processing record 41600/65643
+2025-11-17 17:56:17,837 - INFO - Processing record 41700/65643
+2025-11-17 17:56:21,580 - INFO - Processing record 41800/65643
+2025-11-17 17:56:25,311 - INFO - Processing record 41900/65643
+2025-11-17 17:56:29,093 - INFO - Processing record 42000/65643
+2025-11-17 17:56:32,106 - INFO - Processing record 42100/65643
+2025-11-17 17:56:34,664 - INFO - Processing record 42200/65643
+2025-11-17 17:56:37,636 - INFO - Processing record 42300/65643
+2025-11-17 17:56:40,460 - INFO - Processing record 42400/65643
+2025-11-17 17:56:43,864 - INFO - Processing record 42500/65643
+2025-11-17 17:56:47,118 - INFO - Processing record 42600/65643
+2025-11-17 17:56:50,684 - INFO - Processing record 42700/65643
+2025-11-17 17:56:54,350 - INFO - Processing record 42800/65643
+2025-11-17 17:56:58,046 - INFO - Processing record 42900/65643
+2025-11-17 17:57:01,244 - INFO - Processing record 43000/65643
+2025-11-17 17:57:03,249 - INFO - Processing record 43100/65643
+2025-11-17 17:57:05,681 - INFO - Processing record 43200/65643
+2025-11-17 17:57:07,975 - INFO - Processing record 43300/65643
+2025-11-17 17:57:10,346 - INFO - Processing record 43400/65643
+2025-11-17 17:57:12,669 - INFO - Processing record 43500/65643
+2025-11-17 17:57:15,727 - INFO - Processing record 43600/65643
+2025-11-17 17:57:18,578 - INFO - Processing record 43700/65643
+2025-11-17 17:57:20,161 - INFO - Processing record 43800/65643
+2025-11-17 17:57:21,805 - INFO - Processing record 43900/65643
+2025-11-17 17:57:23,450 - INFO - Processing record 44000/65643
+2025-11-17 17:57:25,191 - INFO - Processing record 44100/65643
+2025-11-17 17:57:26,915 - INFO - Processing record 44200/65643
+2025-11-17 17:57:28,765 - INFO - Processing record 44300/65643
+2025-11-17 17:57:30,416 - INFO - Processing record 44400/65643
+2025-11-17 17:57:32,092 - INFO - Processing record 44500/65643
+2025-11-17 17:57:33,842 - INFO - Processing record 44600/65643
+2025-11-17 17:57:35,745 - INFO - Processing record 44700/65643
+2025-11-17 17:57:38,071 - INFO - Processing record 44800/65643
+2025-11-17 17:57:40,765 - INFO - Processing record 44900/65643
+2025-11-17 17:57:43,441 - INFO - Processing record 45000/65643
+2025-11-17 17:57:46,117 - INFO - Processing record 45100/65643
+2025-11-17 17:57:48,565 - INFO - Processing record 45200/65643
+2025-11-17 17:57:51,057 - INFO - Processing record 45300/65643
+2025-11-17 17:57:53,845 - INFO - Processing record 45400/65643
+2025-11-17 17:57:56,362 - INFO - Processing record 45500/65643
+2025-11-17 17:57:58,689 - INFO - Processing record 45600/65643
+2025-11-17 17:58:01,128 - INFO - Processing record 45700/65643
+2025-11-17 17:58:03,526 - INFO - Processing record 45800/65643
+2025-11-17 17:58:05,768 - INFO - Processing record 45900/65643
+2025-11-17 17:58:08,162 - INFO - Processing record 46000/65643
+2025-11-17 17:58:10,590 - INFO - Processing record 46100/65643
+2025-11-17 17:58:13,334 - INFO - Processing record 46200/65643
+2025-11-17 17:58:16,353 - INFO - Processing record 46300/65643
+2025-11-17 17:58:19,123 - INFO - Processing record 46400/65643
+2025-11-17 17:58:22,079 - INFO - Processing record 46500/65643
+2025-11-17 17:58:25,119 - INFO - Processing record 46600/65643
+2025-11-17 17:58:28,401 - INFO - Processing record 46700/65643
+2025-11-17 17:58:31,496 - INFO - Processing record 46800/65643
+2025-11-17 17:58:34,520 - INFO - Processing record 46900/65643
+2025-11-17 17:58:37,663 - INFO - Processing record 47000/65643
+2025-11-17 17:58:42,057 - INFO - Processing record 47100/65643
+2025-11-17 17:58:46,007 - INFO - Processing record 47200/65643
+2025-11-17 17:58:49,172 - INFO - Processing record 47300/65643
+2025-11-17 17:58:52,043 - INFO - Processing record 47400/65643
+2025-11-17 17:58:54,575 - INFO - Processing record 47500/65643
+2025-11-17 17:58:57,255 - INFO - Processing record 47600/65643
+2025-11-17 17:59:00,036 - INFO - Processing record 47700/65643
+2025-11-17 17:59:02,869 - INFO - Processing record 47800/65643
+2025-11-17 17:59:05,204 - INFO - Processing record 47900/65643
+2025-11-17 17:59:07,666 - INFO - Processing record 48000/65643
+2025-11-17 17:59:10,256 - INFO - Processing record 48100/65643
+2025-11-17 17:59:12,649 - INFO - Processing record 48200/65643
+2025-11-17 17:59:14,826 - INFO - Processing record 48300/65643
+2025-11-17 17:59:16,941 - INFO - Processing record 48400/65643
+2025-11-17 17:59:18,849 - INFO - Processing record 48500/65643
+2025-11-17 17:59:20,859 - INFO - Processing record 48600/65643
+2025-11-17 17:59:22,892 - INFO - Processing record 48700/65643
+2025-11-17 17:59:25,309 - INFO - Processing record 48800/65643
+2025-11-17 17:59:27,253 - INFO - Processing record 48900/65643
+2025-11-17 17:59:29,521 - INFO - Processing record 49000/65643
+2025-11-17 17:59:31,518 - INFO - Processing record 49100/65643
+2025-11-17 17:59:33,514 - INFO - Processing record 49200/65643
+2025-11-17 17:59:35,528 - INFO - Processing record 49300/65643
+2025-11-17 17:59:37,405 - INFO - Processing record 49400/65643
+2025-11-17 17:59:40,530 - INFO - Processing record 49500/65643
+2025-11-17 17:59:44,121 - INFO - Processing record 49600/65643
+2025-11-17 17:59:47,513 - INFO - Processing record 49700/65643
+2025-11-17 17:59:50,575 - INFO - Processing record 49800/65643
+2025-11-17 17:59:53,742 - INFO - Processing record 49900/65643
+2025-11-17 17:59:56,988 - INFO - Processing record 50000/65643
+2025-11-17 18:00:00,003 - INFO - Processing record 50100/65643
+2025-11-17 18:00:03,362 - INFO - Processing record 50200/65643
+2025-11-17 18:00:06,450 - INFO - Processing record 50300/65643
+2025-11-17 18:00:09,270 - INFO - Processing record 50400/65643
+2025-11-17 18:00:12,227 - INFO - Processing record 50500/65643
+2025-11-17 18:00:15,383 - INFO - Processing record 50600/65643
+2025-11-17 18:00:17,733 - INFO - Processing record 50700/65643
+2025-11-17 18:00:20,279 - INFO - Processing record 50800/65643
+2025-11-17 18:00:23,035 - INFO - Processing record 50900/65643
+2025-11-17 18:00:25,859 - INFO - Processing record 51000/65643
+2025-11-17 18:00:30,154 - INFO - Processing record 51100/65643
+2025-11-17 18:00:33,057 - INFO - Processing record 51200/65643
+2025-11-17 18:00:35,368 - INFO - Processing record 51300/65643
+2025-11-17 18:00:37,395 - INFO - Processing record 51400/65643
+2025-11-17 18:00:40,233 - INFO - Processing record 51500/65643
+2025-11-17 18:00:44,401 - INFO - Processing record 51600/65643
+2025-11-17 18:00:48,356 - INFO - Processing record 51700/65643
+2025-11-17 18:00:51,423 - INFO - Processing record 51800/65643
+2025-11-17 18:00:54,487 - INFO - Processing record 51900/65643
+2025-11-17 18:00:57,171 - INFO - Processing record 52000/65643
+2025-11-17 18:01:00,335 - INFO - Processing record 52100/65643
+2025-11-17 18:01:04,361 - INFO - Processing record 52200/65643
+2025-11-17 18:01:08,184 - INFO - Processing record 52300/65643
+2025-11-17 18:01:12,227 - INFO - Processing record 52400/65643
+2025-11-17 18:01:15,540 - INFO - Processing record 52500/65643
+2025-11-17 18:01:20,296 - INFO - Processing record 52600/65643
+2025-11-17 18:01:24,055 - INFO - Processing record 52700/65643
+2025-11-17 18:01:27,233 - INFO - Processing record 52800/65643
+2025-11-17 18:01:31,989 - INFO - Processing record 52900/65643
+2025-11-17 18:01:34,962 - INFO - Processing record 53000/65643
+2025-11-17 18:01:38,311 - INFO - Processing record 53100/65643
+2025-11-17 18:01:41,933 - INFO - Processing record 53200/65643
+2025-11-17 18:01:45,991 - INFO - Processing record 53300/65643
+2025-11-17 18:01:49,993 - INFO - Processing record 53400/65643
+2025-11-17 18:01:53,118 - INFO - Processing record 53500/65643
+2025-11-17 18:01:56,322 - INFO - Processing record 53600/65643
+2025-11-17 18:01:59,433 - INFO - Processing record 53700/65643
+2025-11-17 18:02:03,264 - INFO - Processing record 53800/65643
+2025-11-17 18:02:06,264 - INFO - Processing record 53900/65643
+2025-11-17 18:02:09,608 - INFO - Processing record 54000/65643
+2025-11-17 18:02:12,126 - INFO - Processing record 54100/65643
+2025-11-17 18:02:15,950 - INFO - Processing record 54200/65643
+2025-11-17 18:02:20,315 - INFO - Processing record 54300/65643
+2025-11-17 18:02:24,968 - INFO - Processing record 54400/65643
+2025-11-17 18:02:30,020 - INFO - Processing record 54500/65643
+2025-11-17 18:02:32,974 - INFO - Processing record 54600/65643
+2025-11-17 18:02:35,803 - INFO - Processing record 54700/65643
+2025-11-17 18:02:38,635 - INFO - Processing record 54800/65643
+2025-11-17 18:02:41,773 - INFO - Processing record 54900/65643
+2025-11-17 18:02:44,746 - INFO - Processing record 55000/65643
+2025-11-17 18:02:47,572 - INFO - Processing record 55100/65643
+2025-11-17 18:02:50,586 - INFO - Processing record 55200/65643
+2025-11-17 18:02:53,640 - INFO - Processing record 55300/65643
+2025-11-17 18:02:56,871 - INFO - Processing record 55400/65643
+2025-11-17 18:02:59,688 - INFO - Processing record 55500/65643
+2025-11-17 18:03:02,368 - INFO - Processing record 55600/65643
+2025-11-17 18:03:05,273 - INFO - Processing record 55700/65643
+2025-11-17 18:03:08,026 - INFO - Processing record 55800/65643
+2025-11-17 18:03:11,309 - INFO - Processing record 55900/65643
+2025-11-17 18:03:14,786 - INFO - Processing record 56000/65643
+2025-11-17 18:03:18,222 - INFO - Processing record 56100/65643
+2025-11-17 18:03:21,477 - INFO - Processing record 56200/65643
+2025-11-17 18:03:25,116 - INFO - Processing record 56300/65643
+2025-11-17 18:03:28,675 - INFO - Processing record 56400/65643
+2025-11-17 18:03:32,069 - INFO - Processing record 56500/65643
+2025-11-17 18:03:35,252 - INFO - Processing record 56600/65643
+2025-11-17 18:03:38,713 - INFO - Processing record 56700/65643
+2025-11-17 18:03:41,383 - INFO - Processing record 56800/65643
+2025-11-17 18:03:43,012 - INFO - Processing record 56900/65643
+2025-11-17 18:03:44,609 - INFO - Processing record 57000/65643
+2025-11-17 18:03:46,325 - INFO - Processing record 57100/65643
+2025-11-17 18:03:47,952 - INFO - Processing record 57200/65643
+2025-11-17 18:03:49,705 - INFO - Processing record 57300/65643
+2025-11-17 18:03:51,321 - INFO - Processing record 57400/65643
+2025-11-17 18:03:53,186 - INFO - Processing record 57500/65643
+2025-11-17 18:03:54,879 - INFO - Processing record 57600/65643
+2025-11-17 18:03:56,556 - INFO - Processing record 57700/65643
+2025-11-17 18:03:59,263 - INFO - Processing record 57800/65643
+2025-11-17 18:04:03,707 - INFO - Processing record 57900/65643
+2025-11-17 18:04:07,121 - INFO - Processing record 58000/65643
+2025-11-17 18:04:11,002 - INFO - Processing record 58100/65643
+2025-11-17 18:04:14,049 - INFO - Processing record 58200/65643
+2025-11-17 18:04:16,628 - INFO - Processing record 58300/65643
+2025-11-17 18:04:19,116 - INFO - Processing record 58400/65643
+2025-11-17 18:04:21,436 - INFO - Processing record 58500/65643
+2025-11-17 18:04:23,810 - INFO - Processing record 58600/65643
+2025-11-17 18:04:26,081 - INFO - Processing record 58700/65643
+2025-11-17 18:04:28,405 - INFO - Processing record 58800/65643
+2025-11-17 18:04:30,412 - INFO - Processing record 58900/65643
+2025-11-17 18:04:32,697 - INFO - Processing record 59000/65643
+2025-11-17 18:04:34,964 - INFO - Processing record 59100/65643
+2025-11-17 18:04:38,051 - INFO - Processing record 59200/65643
+2025-11-17 18:04:41,037 - INFO - Processing record 59300/65643
+2025-11-17 18:04:44,187 - INFO - Processing record 59400/65643
+2025-11-17 18:04:47,623 - INFO - Processing record 59500/65643
+2025-11-17 18:04:50,937 - INFO - Processing record 59600/65643
+2025-11-17 18:04:53,962 - INFO - Processing record 59700/65643
+2025-11-17 18:04:57,024 - INFO - Processing record 59800/65643
+2025-11-17 18:05:00,255 - INFO - Processing record 59900/65643
+2025-11-17 18:05:03,294 - INFO - Processing record 60000/65643
+2025-11-17 18:05:07,021 - INFO - Processing record 60100/65643
+2025-11-17 18:05:10,669 - INFO - Processing record 60200/65643
+2025-11-17 18:05:14,142 - INFO - Processing record 60300/65643
+2025-11-17 18:05:17,502 - INFO - Processing record 60400/65643
+2025-11-17 18:05:21,014 - INFO - Processing record 60500/65643
+2025-11-17 18:05:24,214 - INFO - Processing record 60600/65643
+2025-11-17 18:05:27,422 - INFO - Processing record 60700/65643
+2025-11-17 18:05:30,862 - INFO - Processing record 60800/65643
+2025-11-17 18:05:33,817 - INFO - Processing record 60900/65643
+2025-11-17 18:05:36,015 - INFO - Processing record 61000/65643
+2025-11-17 18:05:38,274 - INFO - Processing record 61100/65643
+2025-11-17 18:05:40,616 - INFO - Processing record 61200/65643
+2025-11-17 18:05:42,868 - INFO - Processing record 61300/65643
+2025-11-17 18:05:45,047 - INFO - Processing record 61400/65643
+2025-11-17 18:05:47,046 - INFO - Processing record 61500/65643
+2025-11-17 18:05:49,404 - INFO - Processing record 61600/65643
+2025-11-17 18:05:51,582 - INFO - Processing record 61700/65643
+2025-11-17 18:05:53,484 - INFO - Processing record 61800/65643
+2025-11-17 18:05:55,456 - INFO - Processing record 61900/65643
+2025-11-17 18:05:58,288 - INFO - Processing record 62000/65643
+2025-11-17 18:06:00,858 - INFO - Processing record 62100/65643
+2025-11-17 18:06:03,599 - INFO - Processing record 62200/65643
+2025-11-17 18:06:06,073 - INFO - Processing record 62300/65643
+2025-11-17 18:06:08,791 - INFO - Processing record 62400/65643
+2025-11-17 18:06:11,628 - INFO - Processing record 62500/65643
+2025-11-17 18:06:14,275 - INFO - Processing record 62600/65643
+2025-11-17 18:06:16,591 - INFO - Processing record 62700/65643
+2025-11-17 18:06:19,110 - INFO - Processing record 62800/65643
+2025-11-17 18:06:21,055 - INFO - Processing record 62900/65643
+2025-11-17 18:06:23,418 - INFO - Processing record 63000/65643
+2025-11-17 18:06:25,708 - INFO - Processing record 63100/65643
+2025-11-17 18:06:27,671 - INFO - Processing record 63200/65643
+2025-11-17 18:06:30,389 - INFO - Processing record 63300/65643
+2025-11-17 18:06:34,098 - INFO - Processing record 63400/65643
+2025-11-17 18:06:37,936 - INFO - Processing record 63500/65643
+2025-11-17 18:06:41,779 - INFO - Processing record 63600/65643
+2025-11-17 18:06:45,635 - INFO - Processing record 63700/65643
+2025-11-17 18:06:49,297 - INFO - Processing record 63800/65643
+2025-11-17 18:06:51,604 - INFO - Processing record 63900/65643
+2025-11-17 18:06:54,088 - INFO - Processing record 64000/65643
+2025-11-17 18:06:56,430 - INFO - Processing record 64100/65643
+2025-11-17 18:06:58,906 - INFO - Processing record 64200/65643
+2025-11-17 18:07:01,653 - INFO - Processing record 64300/65643
+2025-11-17 18:07:04,521 - INFO - Processing record 64400/65643
+2025-11-17 18:07:07,203 - INFO - Processing record 64500/65643
+2025-11-17 18:07:10,553 - INFO - Processing record 64600/65643
+2025-11-17 18:07:13,541 - INFO - Processing record 64700/65643
+2025-11-17 18:07:16,048 - INFO - Processing record 64800/65643
+2025-11-17 18:07:20,758 - INFO - Processing record 64900/65643
+2025-11-17 18:07:23,048 - INFO - Processing record 65000/65643
+2025-11-17 18:07:25,392 - INFO - Processing record 65100/65643
+2025-11-17 18:07:29,109 - INFO - Processing record 65200/65643
+2025-11-17 18:07:31,483 - INFO - Processing record 65300/65643
+2025-11-17 18:07:34,164 - INFO - Processing record 65400/65643
+2025-11-17 18:07:37,587 - INFO - Processing record 65500/65643
+2025-11-17 18:07:40,187 - INFO - Processing record 65600/65643
+2025-11-17 18:07:41,287 - INFO - Sentiment analysis complete
+2025-11-17 18:07:41,287 - INFO - Aggregating daily sentiment using date 'created_at' and ticker 'mentioned_tickers'
+2025-11-17 18:07:41,288 - INFO - Aggregating daily sentiment by ticker
+2025-11-17 18:07:43,261 - INFO - Aggregated sentiment for 1146 ticker-date combinations
+2025-11-17 18:07:43,304 - INFO - Saved aggregated sentiment to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/reddit_daily_sentiment_20251117_180743.csv
+2025-11-17 18:07:47,740 - INFO - Saved sentiment analysis to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/reddit_with_sentiment_20251117_180743.csv
+2025-11-17 18:07:47,760 - INFO - Loaded 531 records from twitter_processed_20251117_165203.csv
+2025-11-17 18:07:47,760 - INFO - Analyzing sentiment for 531 rows using 'text'
+2025-11-17 18:07:47,760 - INFO - Analyzing sentiment for 531 records
+2025-11-17 18:07:47,760 - INFO - Processing record 0/531
+2025-11-17 18:07:49,295 - INFO - Processing record 100/531
+2025-11-17 18:07:50,922 - INFO - Processing record 200/531
+2025-11-17 18:07:52,523 - INFO - Processing record 300/531
+2025-11-17 18:07:54,104 - INFO - Processing record 400/531
+2025-11-17 18:07:55,722 - INFO - Processing record 500/531
+2025-11-17 18:07:56,225 - INFO - Sentiment analysis complete
+2025-11-17 18:07:56,234 - INFO - Aggregating daily sentiment using date 'created_at' and ticker 'mentioned_tickers'
+2025-11-17 18:07:56,234 - INFO - Aggregating daily sentiment by ticker
+2025-11-17 18:07:56,321 - INFO - Aggregated sentiment for 351 ticker-date combinations
+2025-11-17 18:07:56,336 - INFO - Saved aggregated sentiment to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/twitter_daily_sentiment_20251117_180756.csv
+2025-11-17 18:07:56,361 - INFO - Saved sentiment analysis to /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/twitter_with_sentiment_20251117_180756.csv
+2025-11-17 18:07:56,366 - INFO - Loaded 306 records from fred_processed_20251117_165203.csv
+2025-11-17 18:07:56,366 - WARNING - No text column found in fred_processed_20251117_165203.csv. Available: ['date', 'value', 'series_id', 'indicator_name', 'previous_value', 'change', 'pct_change', 'market_session', 'market_weight', 'is_trading_day', 'content_type']
+2025-11-17 18:07:56,370 - INFO - Loaded 595 records from government_processed_20251117_165203.csv
+2025-11-17 18:07:56,370 - WARNING - No text column found in government_processed_20251117_165203.csv. Available: ['series_id', 'series_name', 'year', 'period', 'period_name', 'value', 'date', 'record_date', 'avg_interest_rate', 'state_name', 'population', 'state_fips', 'market_session', 'market_weight', 'is_trading_day', 'content_type']
+✓ Using sentiment modules from: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/sentiment
+
+
+======================================================================
+SENTIMENT ANALYSIS PIPELINE - STEP 3
+======================================================================
+
+Working directory: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/pipeline
+Processed data directory: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/processed
+Output directory: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment
+
+Initializing Sentiment Analyzer...
+This may take a few minutes on first run (downloading FinBERT model)
+
+
+Available models:
+  FinBERT: True
+  VADER: True
+  TextBlob: True
+
+======================================================================
+MODEL TESTING AND COMPARISON
+======================================================================
+
+======================================================================
+SENTIMENT ANALYSIS MODEL COMPARISON
+======================================================================
+
+Test dataset: 20 samples
+  Bullish: 6
+  Neutral: 8
+  Bearish: 6
+
+======================================================================
+MODEL PERFORMANCE COMPARISON
+======================================================================
+   Model Accuracy Precision Recall F1-Score Avg Time (s) Total Time (s)
+ FINBERT    0.550     0.717  0.550    0.476       0.0138           0.28
+   VADER    0.450     0.487  0.450    0.458       0.0117           0.23
+TEXTBLOB    0.550     0.687  0.550    0.527       0.0102           0.20
+ENSEMBLE    0.550     0.717  0.550    0.476       0.0100           0.20
+
+🏆 Best Model: FINBERT (Accuracy: 0.550)
+
+Comparison results saved to: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/model_comparison_20251117_170944.csv
+
+======================================================================
+PROCESSING PREPROCESSED DATA
+======================================================================
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+
+======================================================================
+Processing: NEWS
+======================================================================
+
+======================================================================
+Processing: REDDIT
+======================================================================
+
+Daily Sentiment Summary:
+  Ticker-Date rows: 969
+  Unique tickers: 330
+  Date range: 2025-10-11 to 2025-11-10
+  Bullish: 655
+  Neutral: 106
+  Bearish: 208
+
+======================================================================
+Processing: TWITTER
+======================================================================
+
+Daily Sentiment Summary:
+  Ticker-Date rows: 504
+  Unique tickers: 504
+  Date range: 2025-11-10 to 2025-11-10
+  Bullish: 463
+  Neutral: 18
+  Bearish: 23
+
+======================================================================
+Processing: FRED
+======================================================================
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+
+======================================================================
+Processing: ALPHA_VANTAGE
+======================================================================
+
+======================================================================
+Processing: NEWS
+======================================================================
+
+======================================================================
+Processing: REDDIT
+======================================================================
+
+Daily Sentiment Summary:
+  Ticker-Date rows: 1146
+  Unique tickers: 358
+  Date range: 2025-10-11 to 2025-11-17
+  Bullish: 765
+  Neutral: 117
+  Bearish: 264
+
+======================================================================
+Processing: TWITTER
+======================================================================
+
+Daily Sentiment Summary:
+  Ticker-Date rows: 351
+  Unique tickers: 351
+  Date range: 2025-11-17 to 2025-11-17
+  Bullish: 309
+  Neutral: 19
+  Bearish: 23
+
+======================================================================
+Processing: FRED
+======================================================================
+
+======================================================================
+Processing: GOVERNMENT
+======================================================================
+
+======================================================================
+SENTIMENT ANALYSIS SUMMARY
+======================================================================
+
+Total records analyzed: 66,464
+Overall sentiment distribution:
+  Bullish: 41,051 (61.8%)
+  Neutral: 6,638 (10.0%)
+  Bearish: 18,775 (28.2%)
+
+Detailed results by source:
+
+  NEWS:
+    Records: 290
+    Avg Sentiment: -0.034557808709792255
+    Distribution:
+      Bullish: 126 (43.4%)
+      Neutral: 43 (14.8%)
+      Bearish: 121 (41.7%)
+
+  REDDIT:
+    Records: 65,643
+    Avg Sentiment: 0.08729286685073079
+    Distribution:
+      Bullish: 40504 (61.7%)
+      Neutral: 6551 (10.0%)
+      Bearish: 18588 (28.3%)
+
+  TWITTER:
+    Records: 531
+    Avg Sentiment: 0.21834488727332887
+    Distribution:
+      Bullish: 421 (79.3%)
+      Neutral: 44 (8.3%)
+      Bearish: 66 (12.4%)
+
+
+Sentiment analysis results saved to: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/
+
+Next steps:
+  1. Review sentiment results in the dashboard
+  2. Generate trading recommendations
+  3. Review and confirm positions
+
+======================================================================
+

@@ -4,8 +4,7 @@ Configuration and Constants
 
 from pathlib import Path
 
-# Directory paths - using absolute path from app module location
-BASE_DIR = Path(__file__).parent.parent  # Goes up from app/ to Thesis Code/
+BASE_DIR = Path(__file__).parent.parent 
 DATA_DIR = BASE_DIR / 'data'
 CACHE_DIR = DATA_DIR / 'cache'
 USERS_DIR = DATA_DIR / 'users'
@@ -16,15 +15,12 @@ SENTIMENT_DIR = DATA_DIR / 'sentiment'
 USERS_DB = USERS_DIR / 'users.db'
 ROBINHOOD_DB = USERS_DIR / 'robinhood_tokens.db'
 
-# Cache settings
 CACHE_TTL = 60  # seconds
 
-# Password requirements
 PASSWORD_MIN_LENGTH = 8
 PASSWORD_SALT = "trading_system_salt_2025"
 
 def setup_directories():
-    """Create necessary directories if they don't exist"""
     directories = [
         CACHE_DIR,
         USERS_DIR,

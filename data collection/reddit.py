@@ -1,7 +1,5 @@
 """
-reddit_collector.py
-Collects financial sentiment data from Reddit with 3-month historical support
-UPDATED: Added support for company-specific, sector, and strategy subreddits
+Collects financial sentiment data from Reddit
 """
 
 import os
@@ -21,14 +19,6 @@ logger = logging.getLogger(__name__)
 
 class RedditCollector:
     def __init__(self, config: Dict[str, Any], start_date: Optional[datetime] = None, end_date: Optional[datetime] = None):
-        """
-        Initialize with config dict containing api_keys and settings
-        
-        Args:
-            config: Configuration dictionary
-            start_date: Start date for data collection (default: 3 months ago)
-            end_date: End date for data collection (default: today)
-        """
         api_keys = config.get('api_keys', {})
         self.client_id = api_keys.get('reddit_client_id', '')
         self.client_secret = api_keys.get('reddit_client_secret', '')
@@ -54,7 +44,7 @@ class RedditCollector:
         ))
         self.all_subreddits = all_subs
         
-        logger.info(f"📊 Configured subreddits:")
+        logger.info(f"Configured subreddits:")
         logger.info(f"  - General: {len(self.subreddits)}")
         logger.info(f"  - Company-specific: {len(self.subreddits_company)}")
         logger.info(f"  - Sector: {len(self.subreddits_sector)}")
@@ -65,7 +55,7 @@ class RedditCollector:
         self.end_date = end_date or datetime.now()
         self.start_date = start_date or (self.end_date - timedelta(days=90))
         
-        logger.info(f"📅 Collection period: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
+        logger.info(f"Collection period: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
 
         os.makedirs(self.data_dir, exist_ok=True)
 
@@ -79,19 +69,15 @@ class RedditCollector:
             )
             # Test connection (will be None for script apps, but call to validate creds)
             _ = self.reddit.user.me()
-            logger.info("✓ Reddit API connected successfully")
+            logger.info("Reddit API connected successfully")
         except Exception as e:
             logger.error(f"Failed to connect to Reddit API: {e}")
             self.reddit = None
 
-    # ---------------------------
-    # Internal helpers
-    # ---------------------------
+
     def _is_within_date_range(self, created_utc: float) -> bool:
-        """Check if a post timestamp is within the specified date range"""
         try:
             post_date = datetime.fromtimestamp(created_utc)
-            # Make timezone-naive comparison
             start = self.start_date.replace(tzinfo=None) if self.start_date.tzinfo else self.start_date
             end = self.end_date.replace(tzinfo=None) if self.end_date.tzinfo else self.end_date
             post_date = post_date.replace(tzinfo=None)
@@ -100,19 +86,11 @@ class RedditCollector:
             return False
 
     def _normalize_and_save(self, df: pd.DataFrame, filename: str) -> pd.DataFrame:
-        """
-        Normalize schema to:
-          - created_at: ISO 8601 (UTC) string
-          - mentioned_tickers: list[str]
-        Then save to CSV.
-        """
         df = df.copy()
 
-        # 1) Ensure created_at (UTC, ISO8601: 2025-10-07T20:30:12Z)
         if 'created_at' in df.columns:
             df['created_at'] = pd.to_datetime(df['created_at'], errors='coerce', utc=True)
         elif 'created_utc' in df.columns:
-            # created_utc may be epoch seconds (float) or datetime-like
             try:
                 df['created_at'] = pd.to_datetime(df['created_utc'], unit='s', errors='raise', utc=True)
             except Exception:
@@ -123,7 +101,6 @@ class RedditCollector:
         df = df.dropna(subset=['created_at']).copy()
         df['created_at'] = df['created_at'].dt.strftime('%Y-%m-%dT%H:%M:%SZ')
 
-        # 2) Ensure mentioned_tickers (list[str]) exists
         if 'mentioned_tickers' not in df.columns:
             if 'ticker' in df.columns:
                 df['mentioned_tickers'] = df['ticker'].apply(
@@ -136,17 +113,15 @@ class RedditCollector:
             else:
                 df['mentioned_tickers'] = [[] for _ in range(len(df))]
 
-        # 3) Basic hygiene
         for col in ['title', 'text', 'author', 'subreddit']:
             if col in df.columns:
                 df[col] = df[col].fillna('')
 
-        # 4) Consistent column ordering
         preferred = [
             'post_id', 'subreddit', 'author', 'created_at',
             'title', 'text', 'mentioned_tickers',
             'score', 'upvote_ratio', 'num_comments',
-            'url', 'permalink', 'created_utc'  # keep raw for debugging if present
+            'url', 'permalink', 'created_utc' 
         ]
         cols = [c for c in preferred if c in df.columns] + [c for c in df.columns if c not in preferred]
         df = df[cols]
@@ -156,19 +131,8 @@ class RedditCollector:
         logger.info(f"✓ Saved {len(df)} rows to {filename}")
         return df
 
-    # ---------------------------
-    # Public collection methods
-    # ---------------------------
+
     def search_ticker_posts(self, subreddit_name: str, ticker: str, limit: int = 100, time_filter: str = 'all') -> List[Dict[str, Any]]:
-        """
-        Search for posts mentioning a specific ticker with date filtering
-        
-        Args:
-            subreddit_name: Name of subreddit to search
-            ticker: Ticker symbol to search for
-            limit: Maximum number of posts to retrieve
-            time_filter: Reddit time filter ('hour', 'day', 'week', 'month', 'year', 'all')
-        """
         if not self.reddit:
             return []
 
@@ -177,19 +141,17 @@ class RedditCollector:
         try:
             subreddit = self.reddit.subreddit(subreddit_name)
 
-            # Search for ticker with $ prefix and plain ticker
             search_queries = [f"${ticker}", ticker]
 
             for query in search_queries:
                 try:
-                    # Use 'all' time filter to get maximum historical data
                     for submission in subreddit.search(query, limit=limit, time_filter=time_filter, sort='new'):
                         # Check if within date range
                         created_utc = float(getattr(submission, 'created_utc', 0))
                         if not self._is_within_date_range(created_utc):
                             continue
                         
-                        # Check if ticker is actually mentioned
+                        # Check if ticker is mentioned
                         text = f"{submission.title} {getattr(submission, 'selftext', '')}".upper()
                         if ticker.upper() in text or f"${ticker.upper()}" in text:
                             posts.append({
@@ -217,7 +179,7 @@ class RedditCollector:
         except Exception as e:
             logger.error(f"Error accessing r/{subreddit_name}: {e}")
 
-        # Remove duplicates based on post_id
+        # Remove duplicates
         seen_ids = set()
         unique_posts = []
         for post in posts:
@@ -228,10 +190,6 @@ class RedditCollector:
         return unique_posts
 
     def get_new_financial_posts(self, subreddit_name: str, limit: int = 1000) -> List[Dict[str, Any]]:
-        """
-        Get new posts from a subreddit with date filtering
-        This retrieves more posts to cover the 3-month period
-        """
         if not self.reddit:
             return []
 
@@ -244,12 +202,11 @@ class RedditCollector:
                 # Check if within date range
                 created_utc = float(getattr(submission, 'created_utc', 0))
                 if not self._is_within_date_range(created_utc):
-                    # If we've gone past the start date, we can stop
                     if created_utc < self.start_date.timestamp():
                         break
                     continue
                 
-                # Look for ticker mentions in title/text
+                # Look for ticker mentions
                 text = f"{submission.title} {getattr(submission, 'selftext', '')}".upper()
 
                 mentioned_tickers: List[str] = []
@@ -281,7 +238,6 @@ class RedditCollector:
         return posts
 
     def get_hot_financial_posts(self, subreddit_name: str, limit: int = 100) -> List[Dict[str, Any]]:
-        """Get hot posts from a subreddit and capture any ticker mentions with date filtering"""
         if not self.reddit:
             return []
 
@@ -296,7 +252,7 @@ class RedditCollector:
                 if not self._is_within_date_range(created_utc):
                     continue
                 
-                # Look for ticker mentions in title/text
+                # Look for ticker mentions
                 text = f"{submission.title} {getattr(submission, 'selftext', '')}".upper()
 
                 mentioned_tickers: List[str] = []
@@ -328,10 +284,6 @@ class RedditCollector:
         return posts
 
     def collect(self) -> List[pd.DataFrame]:
-        """
-        Main collection method called by orchestrator
-        Returns: List of DataFrames collected
-        """
         if not self.reddit:
             logger.error("Reddit API not initialized. Check your credentials.")
             return []
@@ -340,37 +292,34 @@ class RedditCollector:
         all_data: List[pd.DataFrame] = []
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-        # Use all_subreddits for comprehensive collection
-        subreddits_to_use = self.all_subreddits[:25]  # Limit to 25 to stay within rate limits
+        subreddits_to_use = self.all_subreddits[:25]  # Limit to 25
         
-        print(f"\n🔍 Reddit Collection Summary")
+        print(f"\nReddit Collection Summary")
         print(f"=" * 70)
-        print(f"📅 Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
-        print(f"📊 Tickers: {len(self.tickers)}")
-        print(f"📱 Subreddits: {len(subreddits_to_use)} (limited from {len(self.all_subreddits)} total)")
+        print(f"Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
+        print(f"Tickers: {len(self.tickers)}")
+        print(f"Subreddits: {len(subreddits_to_use)} (limited from {len(self.all_subreddits)} total)")
         print(f"   - General investing: {len([s for s in subreddits_to_use if s in self.subreddits])}")
         print(f"   - Company-specific: {len([s for s in subreddits_to_use if s in self.subreddits_company])}")
         print(f"   - Sector-focused: {len([s for s in subreddits_to_use if s in self.subreddits_sector])}")
         print(f"   - Strategy-focused: {len([s for s in subreddits_to_use if s in self.subreddits_strategy])}")
         print(f"=" * 70)
 
-        # Collect ticker-specific posts with 'all' time filter for historical data
-        print(f"\n🔍 Collecting ticker-specific posts...")
+        print(f"\nCollecting ticker-specific posts")
         print(f"   Searching for {min(20, len(self.tickers))} tickers across {len(subreddits_to_use)} subreddits")
 
         ticker_posts: List[Dict[str, Any]] = []
-        for ticker in self.tickers[:20]:  # Limit to 20 tickers to stay within rate limits
+        for ticker in self.tickers[:20]:  # Limit to 20 tickers 
             print(f"\n  ${ticker}:")
             for subreddit in subreddits_to_use:
                 try:
-                    # Use 'all' time filter to get historical data
                     posts = self.search_ticker_posts(subreddit, ticker, limit=100, time_filter='all')
                     ticker_posts.extend(posts)
 
                     if posts:
                         print(f"    r/{subreddit}: {len(posts)} posts")
 
-                    time.sleep(1)  # Rate limiting between subreddits
+                    time.sleep(1)  # Rate limiting
 
                 except Exception as e:
                     logger.error(f"Error collecting {ticker} from r/{subreddit}: {e}")
@@ -382,18 +331,16 @@ class RedditCollector:
             df_ticker = self._normalize_and_save(df_ticker, filename)
             all_data.append(df_ticker)
             
-            # Show date coverage
             if 'created_utc' in df_ticker.columns:
                 dates = pd.to_datetime(df_ticker['created_utc'], unit='s')
                 date_range = f"{dates.min().strftime('%Y-%m-%d')} to {dates.max().strftime('%Y-%m-%d')}"
-                logger.info(f"✓ Saved {len(df_ticker)} ticker-specific posts (coverage: {date_range})")
-                print(f"\n✓ Ticker posts: {len(df_ticker)} posts ({date_range})")
+                logger.info(f"Saved {len(df_ticker)} ticker-specific posts (coverage: {date_range})")
+                print(f"\n Ticker posts: {len(df_ticker)} posts ({date_range})")
             else:
-                logger.info(f"✓ Saved {len(df_ticker)} ticker-specific posts")
-                print(f"\n✓ Ticker posts: {len(df_ticker)} posts")
+                logger.info(f"Saved {len(df_ticker)} ticker-specific posts")
+                print(f"\nTicker posts: {len(df_ticker)} posts")
 
-        # Collect new posts from all subreddits for better historical coverage
-        print(f"\n🔍 Collecting new posts from subreddits for historical data...")
+        print(f"\nCollecting new posts from subreddits for historical data...")
 
         new_posts: List[Dict[str, Any]] = []
         for subreddit in subreddits_to_use:
@@ -420,14 +367,14 @@ class RedditCollector:
             if 'created_utc' in df_new.columns:
                 dates = pd.to_datetime(df_new['created_utc'], unit='s')
                 date_range = f"{dates.min().strftime('%Y-%m-%d')} to {dates.max().strftime('%Y-%m-%d')}"
-                logger.info(f"✓ Saved {len(df_new)} new posts (coverage: {date_range})")
-                print(f"\n✓ New posts: {len(df_new)} posts ({date_range})")
+                logger.info(f"Saved {len(df_new)} new posts (coverage: {date_range})")
+                print(f"\nNew posts: {len(df_new)} posts ({date_range})")
             else:
-                logger.info(f"✓ Saved {len(df_new)} new posts")
-                print(f"\n✓ New posts: {len(df_new)} posts")
+                logger.info(f"Saved {len(df_new)} new posts")
+                print(f"\nNew posts: {len(df_new)} posts")
 
-        # Collect hot posts from all subreddits (current trending with date filter)
-        print(f"\n🔥 Collecting hot posts from subreddits...")
+        # Collect hot posts from all subreddits
+        print(f"\nCollecting hot posts from subreddits")
 
         hot_posts: List[Dict[str, Any]] = []
         for subreddit in subreddits_to_use:
@@ -455,14 +402,14 @@ class RedditCollector:
         # Summary
         total_posts = sum(len(df) for df in all_data)
         print(f"\n{'=' * 70}")
-        print(f"✅ Reddit collection complete!")
+        print(f"Reddit collection complete!")
         print(f"{'=' * 70}")
         print(f"  Total unique posts collected: {total_posts}")
         print(f"  Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
 
         if all_data:
             all_posts = pd.concat(all_data, ignore_index=True).drop_duplicates(subset=['post_id'])
-            print(f"\n  📊 Posts by subreddit:")
+            print(f"\n Posts by subreddit:")
             subreddit_counts = all_posts['subreddit'].value_counts().head(10)
             for sub, count in subreddit_counts.items():
                 print(f"     r/{sub}: {count}")
@@ -470,15 +417,14 @@ class RedditCollector:
             if len(subreddit_counts) < len(all_posts['subreddit'].unique()):
                 print(f"     ... and {len(all_posts['subreddit'].unique()) - 10} more")
             
-            # Show actual date coverage
             if 'created_utc' in all_posts.columns:
                 dates = pd.to_datetime(all_posts['created_utc'], unit='s')
-                print(f"\n  📅 Actual date coverage: {dates.min().strftime('%Y-%m-%d')} to {dates.max().strftime('%Y-%m-%d')}")
-                print(f"  📆 Total days covered: {(dates.max() - dates.min()).days}")
+                print(f"\n  Actual date coverage: {dates.min().strftime('%Y-%m-%d')} to {dates.max().strftime('%Y-%m-%d')}")
+                print(f"Total days covered: {(dates.max() - dates.min()).days}")
             
             # Show ticker distribution
             if 'mentioned_tickers' in all_posts.columns:
-                print(f"\n  💹 Top mentioned tickers:")
+                print(f"\n  Top mentioned tickers:")
                 all_tickers = []
                 for tickers_list in all_posts['mentioned_tickers']:
                     if isinstance(tickers_list, list):
@@ -515,14 +461,14 @@ if __name__ == "__main__":
         try:
             start_date = datetime.strptime(args.start_date, '%Y-%m-%d')
         except ValueError:
-            print(f"❌ Invalid start date format: {args.start_date}. Use YYYY-MM-DD")
+            print(f"Invalid start date format: {args.start_date}. Use YYYY-MM-DD")
             exit(1)
     
     if args.end_date:
         try:
             end_date = datetime.strptime(args.end_date, '%Y-%m-%d')
         except ValueError:
-            print(f"❌ Invalid end date format: {args.end_date}. Use YYYY-MM-DD")
+            print(f"Invalid end date format: {args.end_date}. Use YYYY-MM-DD")
             exit(1)
 
     # Load config
@@ -541,20 +487,19 @@ if __name__ == "__main__":
         }
 
     except Exception as e:
-        print(f"❌ Error loading config: {e}")
+        print(f"Error loading config: {e}")
         print("Please ensure config.json has reddit_client_id and reddit_client_secret")
         raise SystemExit(1)
 
-    # Test collector
     collector = RedditCollector(config, start_date=start_date, end_date=end_date)
 
     if collector.reddit:
-        print("\n✓ Reddit API connected")
-        print(f"📅 Collection period: {collector.start_date.strftime('%Y-%m-%d')} to {collector.end_date.strftime('%Y-%m-%d')}")
+        print("\nReddit API connected")
+        print(f"Collection period: {collector.start_date.strftime('%Y-%m-%d')} to {collector.end_date.strftime('%Y-%m-%d')}")
         print("\n" + "=" * 70)
-        print("Running full collection...")
+        print("Running full collection.")
         all_data = collector.collect()
-        print(f"\n✅ Collected {len(all_data)} datasets")
+        print(f"\nCollected {len(all_data)} datasets")
     else:
-        print("\n✗ Reddit API connection failed")
+        print("\nReddit API connection failed")
         print("Please check your credentials in config.json")

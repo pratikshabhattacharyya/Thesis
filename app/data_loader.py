@@ -1,5 +1,5 @@
 """
-Data Loading Functions - WITH EXCLUSIONS SUPPORT
+Data Loading Functions
 """
 
 import pandas as pd
@@ -9,17 +9,13 @@ from app.config import PREFERENCES_DIR, SENTIMENT_DIR
 from app.utils import company_cache
 
 def load_portfolio_data(user_email, user_id=None):
-    """Load portfolio recommendation data for a user - FILTERED BY EXCLUSIONS"""
     user_id_str = user_email.replace('@', '_').replace('.', '_')
     
-    # Try user-specific files first
     rec_files = glob.glob(str(PREFERENCES_DIR / 'users' / f'{user_id_str}_*.csv'))
     
-    # Fall back to general recommendations
     if not rec_files:
         rec_files = glob.glob(str(PREFERENCES_DIR / 'recommendations' / '*.csv'))
     
-    # Fall back to any CSV in data directory
     if not rec_files:
         rec_files = glob.glob(str(Path('data') / '**' / '*.csv'), recursive=True)
     
@@ -55,15 +51,11 @@ def load_portfolio_data(user_email, user_id=None):
         return None
 
 def load_sentiment_data(user_id=None):
-    """Load sentiment analysis data - FILTERED BY EXCLUSIONS"""
-    # Try to find sentiment files
     files = glob.glob(str(SENTIMENT_DIR / 'news_with_sentiment_*.csv'))
     
-    # Fall back to any sentiment files
     if not files:
         files = glob.glob(str(SENTIMENT_DIR / '*.csv'))
     
-    # Fall back to any CSV with 'sentiment' in name
     if not files:
         files = glob.glob(str(Path('data') / '**' / 'sentiment*.csv'), recursive=True)
     
@@ -79,7 +71,6 @@ def load_sentiment_data(user_id=None):
                 lambda x: company_cache.get_company_name(x) if pd.notna(x) else 'N/A'
             )
         
-        # Apply exclusions if user_id provided
         if user_id is not None and 'symbol' in df.columns:
             try:
                 from app.exclusions import ExclusionsManager

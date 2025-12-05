@@ -1,6 +1,5 @@
 """
-Educational Content and Quiz System - Enhanced for Complete Beginners
-Clean version without formatting issues
+Educational Content and Quiz 
 """
 
 # Educational modules content - Designed for people with ZERO trading knowledge

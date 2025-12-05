@@ -1,7 +1,5 @@
 """
-sentiment/sentiment_analyzer.py
-Step 3: Sentiment Analysis Engine
-Implements FinBERT, VADER, TextBlob, and ensemble methods
+Does FinBERT, VADER, TextBlob, and ensemble methods
 """
 
 import pandas as pd
@@ -40,11 +38,6 @@ class SentimentAnalyzer:
     def __init__(self, use_finbert=True, use_vader=True, use_textblob=True):
         """
         Initialize sentiment analyzers
-        
-        Args:
-            use_finbert: Use FinBERT (requires transformers)
-            use_vader: Use VADER (requires vaderSentiment)
-            use_textblob: Use TextBlob (requires textblob)
         """
         self.models = {}
         
@@ -85,7 +78,7 @@ class SentimentAnalyzer:
         else:
             self.models['textblob'] = False
         
-        # Ensemble weights (will be optimized)
+        # Ensemble weights
         self.ensemble_weights = {
             'finbert': 0.5,
             'vader': 0.3,
@@ -95,7 +88,6 @@ class SentimentAnalyzer:
     def analyze_finbert(self, text: str) -> Dict[str, float]:
         """
         Analyze sentiment using FinBERT
-        Returns: {'positive': float, 'negative': float, 'neutral': float, 'compound': float}
         """
         if not self.models.get('finbert'):
             return None
@@ -131,7 +123,6 @@ class SentimentAnalyzer:
     def analyze_vader(self, text: str) -> Dict[str, float]:
         """
         Analyze sentiment using VADER
-        Returns: {'positive': float, 'negative': float, 'neutral': float, 'compound': float}
         """
         if not self.models.get('vader'):
             return None
@@ -151,7 +142,6 @@ class SentimentAnalyzer:
     def analyze_textblob(self, text: str) -> Dict[str, float]:
         """
         Analyze sentiment using TextBlob
-        Returns: {'positive': float, 'negative': float, 'neutral': float, 'compound': float}
         """
         if not self.models.get('textblob'):
             return None
@@ -161,7 +151,7 @@ class SentimentAnalyzer:
             polarity = blob.sentiment.polarity  # -1 to 1
             subjectivity = blob.sentiment.subjectivity  # 0 to 1
             
-            # Convert polarity to positive/negative/neutral
+            # Convert polarity
             if polarity > 0.1:
                 positive = polarity
                 negative = 0
@@ -189,7 +179,6 @@ class SentimentAnalyzer:
     def analyze_text(self, text: str) -> Dict[str, any]:
         """
         Analyze text with all available models
-        Returns combined results from all models
         """
         if pd.isna(text) or text == '':
             return None
@@ -214,7 +203,7 @@ class SentimentAnalyzer:
             if textblob_result:
                 results['textblob'] = textblob_result
         
-        # Calculate ensemble score
+        # Calculate ensemble
         results['ensemble'] = self.calculate_ensemble(results)
         
         return results
@@ -246,7 +235,6 @@ class SentimentAnalyzer:
             for key in ensemble:
                 ensemble[key] /= total_weight
         
-        # Add sentiment label
         if ensemble['compound'] > 0.05:
             ensemble['label'] = 'bullish'
         elif ensemble['compound'] < -0.05:
@@ -259,13 +247,6 @@ class SentimentAnalyzer:
     def analyze_dataframe(self, df: pd.DataFrame, text_column: str = 'text') -> pd.DataFrame:
         """
         Analyze sentiment for entire DataFrame
-        
-        Args:
-            df: DataFrame with text to analyze
-            text_column: Name of column containing text
-        
-        Returns:
-            DataFrame with added sentiment columns
         """
         logger.info(f"Analyzing sentiment for {len(df)} records")
         
@@ -319,17 +300,6 @@ class SentimentAnalyzer:
         date_column: str = 'created_at',
         ticker_column: str = 'mentioned_tickers'
     ) -> pd.DataFrame:
-        """
-        Aggregate sentiment by date and ticker
-        
-        Args:
-            df: DataFrame with sentiment scores
-            date_column: Column with dates
-            ticker_column: Column with ticker symbols (can be list)
-        
-        Returns:
-            DataFrame with daily aggregated sentiment by ticker
-        """
         logger.info("Aggregating daily sentiment by ticker")
         
         # Ensure date column is datetime
@@ -377,10 +347,9 @@ class SentimentAnalyzer:
             'sentiment_negative': 'mean',
             'confidence_score': 'mean',
             'market_weight': 'mean',
-            'ticker': 'count'  # Number of mentions
+            'ticker': 'count'
         }).reset_index()
         
-        # Flatten column names
         aggregated.columns = [
             'date', 'ticker', 'sentiment_mean', 'sentiment_std', 
             'sentiment_weighted', 'positive_mean', 'negative_mean',
@@ -392,7 +361,6 @@ class SentimentAnalyzer:
             lambda x: 'bullish' if x > 0.05 else ('bearish' if x < -0.05 else 'neutral')
         )
         
-        # Handle low-volume days (< 3 mentions)
         aggregated['low_volume'] = aggregated['mention_count'] < 3
         
         logger.info(f"Aggregated sentiment for {len(aggregated)} ticker-date combinations")
@@ -400,7 +368,6 @@ class SentimentAnalyzer:
         return aggregated
 
 
-# Standalone usage
 if __name__ == "__main__":
     import warnings
     warnings.filterwarnings('ignore')

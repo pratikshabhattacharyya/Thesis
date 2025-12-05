@@ -1,6 +1,5 @@
 """
-sentiment/sentiment_tester.py
-Testing framework for sentiment analysis models
+Testing for sentiment analysis models
 """
 
 import pandas as pd
@@ -14,20 +13,10 @@ logger = logging.getLogger(__name__)
 
 class SentimentTester:
     def __init__(self, analyzer):
-        """
-        Initialize tester with a SentimentAnalyzer instance
-        
-        Args:
-            analyzer: SentimentAnalyzer instance
-        """
         self.analyzer = analyzer
         self.test_results = {}
     
     def create_test_dataset(self):
-        """
-        Create manually labeled test dataset
-        Financial news examples with known sentiment
-        """
         test_data = [
             # Bullish examples
             ("Apple reports record quarterly earnings, beating analyst expectations", "bullish"),
@@ -62,14 +51,7 @@ class SentimentTester:
     
     def evaluate_model(self, model_name: str, test_df: pd.DataFrame) -> dict:
         """
-        Evaluate a specific model on test dataset
-        
-        Args:
-            model_name: 'finbert', 'vader', 'textblob', or 'ensemble'
-            test_df: Test DataFrame with 'text' and 'true_label' columns
-        
-        Returns:
-            Dictionary with performance metrics
+        Evaluate a model on test dataset
         """
         logger.info(f"Evaluating {model_name} model...")
         
@@ -108,7 +90,6 @@ class SentimentTester:
             zero_division=0
         )
         
-        # Confusion matrix
         cm = confusion_matrix(
             test_df['true_label'], 
             test_df['predicted_label'],
@@ -131,13 +112,7 @@ class SentimentTester:
     
     def compare_all_models(self, test_df: pd.DataFrame = None) -> pd.DataFrame:
         """
-        Compare all available models
-        
-        Args:
-            test_df: Optional test DataFrame (will create default if None)
-        
-        Returns:
-            DataFrame comparing all models
+        Compare all models
         """
         if test_df is None:
             test_df = self.create_test_dataset()
@@ -186,7 +161,7 @@ class SentimentTester:
         best_accuracy = max(results['Accuracy'] for results in comparison_results)
         best_model = [r['Model'] for r in comparison_results if r['Accuracy'] == best_accuracy][0]
         
-        print(f"\n🏆 Best Model: {best_model} (Accuracy: {best_accuracy})")
+        print(f"\nBest Model: {best_model} (Accuracy: {best_accuracy})")
         
         return comparison_df
     
@@ -204,7 +179,7 @@ class SentimentTester:
                 "Microsoft Corporation reported fiscal Q4 earnings per share of $2.95."
             ],
             'Social Media': [
-                "$AAPL to the moon! 🚀🚀🚀 Best earnings ever!",
+                "$AAPL to the moon! Best earnings ever!",
                 "Thoughts on $TSLA? Kinda worried about the delivery numbers..."
             ],
             'Technical': [
@@ -294,16 +269,11 @@ class SentimentTester:
 if __name__ == "__main__":
     from sentiment_analyzer import SentimentAnalyzer
     
-    print("Initializing Sentiment Analyzer and Tester...")
+    print("Initializing Sentiment Analyzer and Tester")
     
     analyzer = SentimentAnalyzer()
     tester = SentimentTester(analyzer)
     
-    # Run comparison
     comparison_df = tester.compare_all_models()
-    
-    # Test different text types
     tester.test_text_types()
-    
-    # Optimize ensemble (if multiple models available)
     tester.optimize_ensemble_weights()

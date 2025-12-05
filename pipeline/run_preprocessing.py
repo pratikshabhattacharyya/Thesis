@@ -1,6 +1,5 @@
 """
-run_preprocessing.py
-Batch preprocessing script for all collected data
+Preprocessing script for all collected data
 """
 
 import os
@@ -10,31 +9,27 @@ from datetime import datetime
 import logging
 import sys
 
-# Get the directory where this script is located
 script_dir = os.path.dirname(os.path.abspath(__file__))
 
-# Get the Thesis Code directory (one level up from pipeline)
 thesis_dir = os.path.dirname(script_dir)
 
-# Add preprocessing directory to path
 preprocessing_dir = os.path.join(thesis_dir, 'preprocessing')
 sys.path.insert(0, preprocessing_dir)
 
-print(f"📁 Script directory: {script_dir}")
-print(f"📁 Thesis directory: {thesis_dir}")
-print(f"📁 Preprocessing directory: {preprocessing_dir}")
-print(f"📁 Preprocessing exists: {os.path.exists(preprocessing_dir)}")
+print(f"Script directory: {script_dir}")
+print(f"Thesis directory: {thesis_dir}")
+print(f"Preprocessing directory: {preprocessing_dir}")
+print(f"Preprocessing exists: {os.path.exists(preprocessing_dir)}")
 
-# Check if data_preprocessor.py exists
 preprocessor_file = os.path.join(preprocessing_dir, 'data_preprocessor.py')
-print(f"📁 Looking for: {preprocessor_file}")
-print(f"📁 File exists: {os.path.exists(preprocessor_file)}\n")
+print(f"Looking for: {preprocessor_file}")
+print(f"File exists: {os.path.exists(preprocessor_file)}\n")
 
 try:
     from data_preprocessor import DataPreprocessor
-    print("✅ Successfully imported DataPreprocessor\n")
+    print("Successfully imported DataPreprocessor\n")
 except ImportError as e:
-    print(f"❌ Failed to import DataPreprocessor: {e}")
+    print(f"Failed to import DataPreprocessor: {e}")
     print(f"\nMake sure data_preprocessor.py exists in: {preprocessing_dir}")
     sys.exit(1)
 
@@ -46,7 +41,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def load_csv_files(data_dir, source_type):
-    """Load all CSV files for a given source type"""
+    """Load all CSV files for given source type"""
     pattern = os.path.join(data_dir, source_type, "*.csv")
     files = glob.glob(pattern)
     
@@ -56,7 +51,6 @@ def load_csv_files(data_dir, source_type):
     
     logger.info(f"Found {len(files)} files for {source_type}")
     
-    # Load and combine all files
     dfs = []
     for file in files:
         try:
@@ -75,12 +69,11 @@ def load_csv_files(data_dir, source_type):
     return combined
 
 def main():
-    """Main preprocessing execution"""
+    """Main"""
     print("\n" + "="*70)
     print("DATA PREPROCESSING PIPELINE - STEP 2")
     print("="*70 + "\n")
     
-    # Configuration - use absolute paths
     data_dir = os.path.join(thesis_dir, "data")
     output_dir = os.path.join(data_dir, "processed")
     os.makedirs(output_dir, exist_ok=True)
@@ -91,7 +84,7 @@ def main():
     # Check if data directory exists
     if not os.path.exists(data_dir):
         logger.error(f"Data directory not found: {data_dir}")
-        print(f"\n❌ Data directory does not exist: {data_dir}")
+        print(f"\nData directory does not exist: {data_dir}")
         print("Please run the data collection script first (run_all_collectors.py)")
         sys.exit(1)
     
@@ -164,18 +157,18 @@ def main():
     
     # Summary
     print("\n" + "="*70)
-    print("PREPROCESSING SUMMARY")
+    print("PREPROCESS SUMMARY")
     print("="*70)
     
     if not results:
-        print("\n⚠️  No data was processed. Possible reasons:")
+        print("\nNo data was processed. Possible reasons:")
         print("  1. No data files found in the data directory")
         print("  2. Run data collection first: python run_all_collectors.py")
         print("  3. Check that data files exist in subdirectories:")
         for source in sources.keys():
             source_dir = os.path.join(data_dir, source)
             exists = os.path.exists(source_dir)
-            status = "✅" if exists else "❌"
+            status = "yes" if exists else "no"
             print(f"     {status} {source_dir}")
         return
     
@@ -199,11 +192,7 @@ def main():
         print(f"    Retention: {retention:.1f}%")
         print(f"    File: {stats['output_file']}")
     
-    print(f"\n\n💾 Processed data saved to: {output_dir}/")
-    print("\n📋 Next steps:")
-    print("  Step 3: Sentiment Analysis Engine")
-    print("  Step 4: User Preference System")
-    print("  Step 5: Model Integration")
+    print(f"\n\nProcessed data saved to: {output_dir}/")
     
     print("\n" + "="*70 + "\n")
 

@@ -1,7 +1,5 @@
 """
-collectors/fred_collector.py
-Federal Reserve Economic Data (FRED) API collector - returns clean DataFrames
-UPDATED: supports start_date / end_date with 30-day default window
+FRED API collector
 """
 
 import pandas as pd
@@ -30,18 +28,10 @@ def _as_str(d):
 
 class FREDCollector:
     def __init__(self, config, start_date=None, end_date=None):
-        """
-        Initialize with config dict containing api_keys and settings
-
-        Args:
-            start_date (datetime | 'YYYY-MM-DD' | None): default = 30 days ago
-            end_date   (datetime | 'YYYY-MM-DD' | None): default = today
-        """
         self.api_key = config.get('api_keys', {}).get('fred', '')
         self.base_url = "https://api.stlouisfed.org/fred"
         self.data_dir = f"{config.get('data_directory', 'data')}/fred"
 
-        # Instance date window (default last 30 days)
         today = datetime.now()
         self.end_date = _as_dt(end_date) or today
         self.start_date = _as_dt(start_date) or (self.end_date - timedelta(days=30))
@@ -50,7 +40,7 @@ class FREDCollector:
             self.start_date, self.end_date = self.end_date, self.start_date
 
         logger.info(
-            f"📅 FREDCollector window: {self.start_date.strftime('%Y-%m-%d')} → {self.end_date.strftime('%Y-%m-%d')}"
+            f"FREDCollector window: {self.start_date.strftime('%Y-%m-%d')} → {self.end_date.strftime('%Y-%m-%d')}"
         )
 
         # Key economic indicators
@@ -74,13 +64,8 @@ class FREDCollector:
         os.makedirs(self.data_dir, exist_ok=True)
 
     def get_series(self, series_id, start_date=None, end_date=None, limit=None):
-        """
-        Fetch a single FRED series within a date window.
-        Returns: DataFrame with columns [date, value, series_id]
-        """
         url = f"{self.base_url}/series/observations"
 
-        # Use per-call overrides if provided, else instance window
         sd = _as_str(_as_dt(start_date) or self.start_date)
         ed = _as_str(_as_dt(end_date) or self.end_date)
 
@@ -127,10 +112,6 @@ class FREDCollector:
             return None
 
     def get_indicator(self, indicator_name, start_date=None, end_date=None):
-        """
-        Get an economic indicator by name
-        Returns: DataFrame with columns [date, value, series_id, indicator_name]
-        """
         if indicator_name not in self.indicators:
             logger.warning(f"Unknown indicator: {indicator_name}")
             return None
@@ -144,10 +125,6 @@ class FREDCollector:
         return df
 
     def get_all_indicators(self, start_date=None, end_date=None):
-        """
-        Fetch all configured economic indicators within the window (or overrides).
-        Returns: DataFrame with columns [date, value, series_id, indicator_name]
-        """
         all_data = []
         for name, _sid in self.indicators.items():
             try:
@@ -166,15 +143,10 @@ class FREDCollector:
         return combined
 
     def get_latest_values(self):
-        """
-        Get the most recent value for each indicator
-        Returns: DataFrame with columns [indicator_name, series_id, date, value, change, pct_change]
-        """
         latest_data = []
 
         for name, series_id in self.indicators.items():
             try:
-                # Get last 2 points (no date window here so we truly get latest)
                 df = self.get_series(series_id, limit=2)
                 if df is not None and len(df) >= 2:
                     latest_value = df.iloc[-1]['value']
@@ -209,21 +181,14 @@ class FREDCollector:
         return pd.DataFrame(latest_data) if latest_data else None
 
     def collect(self, start_date=None, end_date=None):
-        """
-        Main collection method called by orchestrator.
-        If start/end provided here, overrides instance window for the historical pull.
-        Returns: List of DataFrames collected
-        """
         logger.info("Starting FRED collection")
         all_data = []
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-        # Decide window (CLI/orchestrator can override per run)
         sd = _as_dt(start_date) or self.start_date
         ed = _as_dt(end_date) or self.end_date
 
         try:
-            # Historical data for all indicators in window
             df = self.get_all_indicators(start_date=_as_str(sd), end_date=_as_str(ed))
             if df is not None and not df.empty:
                 filename = f"{self.data_dir}/economic_indicators_{timestamp}.csv"
@@ -231,7 +196,6 @@ class FREDCollector:
                 all_data.append(df)
                 logger.info(f"Collected {len(df)} economic indicator records [{sd:%Y-%m-%d} → {ed:%Y-%m-%d}]")
 
-            # Latest snapshots (independent of window)
             latest_df = self.get_latest_values()
             if latest_df is not None and not latest_df.empty:
                 filename = f"{self.data_dir}/latest_indicators_{timestamp}.csv"
@@ -246,7 +210,6 @@ class FREDCollector:
         return all_data
 
 
-# Standalone usage example
 if __name__ == "__main__":
     import argparse
     config = {
@@ -263,9 +226,9 @@ if __name__ == "__main__":
 
     print("Testing FRED Collector")
     print("=" * 50)
-    print(f"📅 Date range: {collector.start_date:%Y-%m-%d} → {collector.end_date:%Y-%m-%d}")
+    print(f"Date range: {collector.start_date:%Y-%m-%d} → {collector.end_date:%Y-%m-%d}")
 
-    # Test individual series (uses instance window unless overridden)
+    # Test individual series
     df = collector.get_series('UNRATE', limit=5)
     if df is not None:
         print(f"\nUnemployment Rate: {len(df)} records")
@@ -283,7 +246,7 @@ if __name__ == "__main__":
         print(f"\nLatest Indicators:")
         print(latest_df)
 
-    # Run full collection (uses instance window unless overridden)
+    # Run full collection 
     print("\n" + "=" * 50)
     print("Running full collection...")
     all_data = collector.collect()

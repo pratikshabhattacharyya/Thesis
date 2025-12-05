@@ -1,0 +1,57 @@
+nohup: ignoring input
+WARNING:root:transformers not installed. FinBERT will not be available.
+WARNING:root:transformers not installed. FinBERT will not be available.
+Looking for sentiment modules at: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/sentiment
+sentiment_analyzer.py exists: True
+✓ Successfully imported sentiment modules
+
+
+======================================================================
+SENTIMENT ANALYSIS PIPELINE - STEP 3
+======================================================================
+
+Working directory: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/pipeline
+Processed data directory: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/processed
+Output directory: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment
+
+Initializing Sentiment Analyzer...
+This may take a few minutes on first run (downloading FinBERT model)
+
+
+Available models:
+  FinBERT: False
+  VADER: True
+  TextBlob: True
+
+======================================================================
+MODEL TESTING AND COMPARISON
+======================================================================
+
+======================================================================
+SENTIMENT ANALYSIS MODEL COMPARISON
+======================================================================
+
+Test dataset: 20 samples
+  Bullish: 6
+  Neutral: 8
+  Bearish: 6
+
+======================================================================
+MODEL PERFORMANCE COMPARISON
+======================================================================
+   Model Accuracy Precision Recall F1-Score Avg Time (s) Total Time (s)
+   VADER    0.450     0.487  0.450    0.458       0.0016           0.03
+TEXTBLOB    0.550     0.687  0.550    0.527       0.0002           0.00
+ENSEMBLE    0.400     0.450  0.400    0.406       0.0001           0.00
+
+🏆 Best Model: TEXTBLOB (Accuracy: 0.550)
+
+Comparison results saved to: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/sentiment/model_comparison_20251103_213955.csv
+
+======================================================================
+PROCESSING PREPROCESSED DATA
+======================================================================
+No preprocessed files found in /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/processed
+
+Looking for pattern: /home/classes/cpsc4900/class/bhattacharyya.pratiksha.pb794/Thesis Code/data/processed/*_processed_*.csv
+Files in directory:

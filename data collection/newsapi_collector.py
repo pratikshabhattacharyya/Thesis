@@ -1,8 +1,5 @@
 """
-collectors/newsapi_collector.py
-NewsAPI collector for financial news - returns clean DataFrames
-Updated to support 3-month historical data collection with proper rate limiting
-UPDATED: Added support for all 30 diverse tickers
+NewsAPI collector for financial news 
 """
 
 import pandas as pd
@@ -19,40 +16,30 @@ logger = logging.getLogger(__name__)
 
 class NewsAPICollector:
     def __init__(self, config, start_date=None, end_date=None):
-        """
-        Initialize with config dict containing api_keys and settings
-        
-        Args:
-            config: Configuration dictionary
-            start_date: Start date for data collection (default: 3 months ago)
-            end_date: End date for data collection (default: today)
-        """
         self.api_key = config.get('api_keys', {}).get('newsapi', '')
         self.base_url = "https://newsapi.org/v2"
         self.data_dir = f"{config.get('data_directory', 'data')}/news"
         self.tickers = config.get('tickers', TICKERS)
         self.request_count = 0
         
-        # Set date range (default to 3 months, but NewsAPI free tier limited to 1 month)
         self.end_date = end_date or datetime.now()
         self.start_date = start_date or (self.end_date - timedelta(days=90))
         
-        # Check if requested range exceeds NewsAPI free tier limit (1 month)
         days_requested = (self.end_date - self.start_date).days
         if days_requested > 30:
             logger.warning(f"NewsAPI free tier limited to 1 month of historical data")
             logger.warning(f"Requested {days_requested} days, will only collect last 30 days")
             self.start_date = self.end_date - timedelta(days=30)
         
-        logger.info(f"📅 Collection period: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
+        logger.info(f"Collection period: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
         
         # Rate limiting settings
         self.min_delay_between_requests = 2.0  # 2 seconds between requests
         self.last_request_time = 0
         self.max_retries = 3
-        self.retry_delay = 5  # seconds to wait before retry
+        self.retry_delay = 5  
         
-        # Company name mappings for search - ALL 30 TICKERS
+        # Company name mappings for search 
         self.company_terms = {
             # Technology & AI
             'NVDA': ['Nvidia', 'GPU', 'AI chip', 'Jensen Huang'],
@@ -78,7 +65,7 @@ class NewsAPICollector:
             'JNJ': ['Johnson & Johnson', 'J&J', 'pharmaceutical'],
             'PFE': ['Pfizer', 'pharmaceutical', 'vaccine', 'Albert Bourla'],
             
-            # Consumer & Retail
+            # Consumer Retail
             'COST': ['Costco', 'wholesale', 'retail'],
             'WMT': ['Walmart', 'retail', 'Doug McMillon'],
             'NKE': ['Nike', 'sportswear', 'athletic', 'sneaker'],
@@ -111,7 +98,6 @@ class NewsAPICollector:
         os.makedirs(self.data_dir, exist_ok=True)
     
     def _wait_for_rate_limit(self):
-        """Enforce minimum delay between requests"""
         current_time = time.time()
         time_since_last_request = current_time - self.last_request_time
         
@@ -123,19 +109,16 @@ class NewsAPICollector:
         self.last_request_time = time.time()
     
     def _make_request(self, endpoint, params):
-        """Make API request with error handling and rate limiting"""
         url = f"{self.base_url}/{endpoint}"
         params['apiKey'] = self.api_key
         
         for attempt in range(self.max_retries):
             try:
-                # Enforce rate limiting
                 self._wait_for_rate_limit()
                 
                 self.request_count += 1
                 response = requests.get(url, params=params, timeout=30)
                 
-                # Handle rate limit specifically
                 if response.status_code == 429:
                     retry_after = int(response.headers.get('Retry-After', self.retry_delay))
                     logger.warning(f"Rate limit hit (429). Waiting {retry_after} seconds before retry...")
@@ -170,10 +153,6 @@ class NewsAPICollector:
         return None
     
     def get_everything(self, query=None, sources=None, from_date=None, to_date=None, page_size=100):
-        """
-        Search articles using 'everything' endpoint with date filtering
-        Returns: DataFrame with columns [title, description, content, url, source_name, author, published_at, url_to_image]
-        """
         params = {
             'pageSize': min(page_size, 100),
             'sortBy': 'publishedAt',
@@ -185,7 +164,6 @@ class NewsAPICollector:
         if sources:
             params['sources'] = sources
         
-        # Use instance date range if not provided
         params['from'] = from_date or self.start_date.strftime('%Y-%m-%d')
         params['to'] = to_date or self.end_date.strftime('%Y-%m-%d')
         
@@ -208,10 +186,8 @@ class NewsAPICollector:
         
         df = pd.DataFrame(records) if records else None
         
-        # Additional date filtering to ensure within range - FIXED TIMEZONE ISSUE
         if df is not None and not df.empty:
             df = df.dropna(subset=['published_at'])
-            # Convert to timezone-aware timestamps for comparison
             start_ts = pd.Timestamp(self.start_date).tz_localize('UTC')
             end_ts = pd.Timestamp(self.end_date).tz_localize('UTC')
             df = df[
@@ -222,10 +198,6 @@ class NewsAPICollector:
         return df if df is not None and not df.empty else None
     
     def get_top_headlines(self, country='us', category='business', page_size=100):
-        """
-        Get top headlines (NOTE: This endpoint doesn't support date ranges, returns recent only)
-        Returns: DataFrame with same structure as get_everything
-        """
         params = {
             'country': country,
             'category': category,
@@ -251,10 +223,8 @@ class NewsAPICollector:
         
         df = pd.DataFrame(records) if records else None
         
-        # Filter by date range - FIXED TIMEZONE ISSUE
         if df is not None and not df.empty:
             df = df.dropna(subset=['published_at'])
-            # Convert to timezone-aware timestamps for comparison
             start_ts = pd.Timestamp(self.start_date).tz_localize('UTC')
             end_ts = pd.Timestamp(self.end_date).tz_localize('UTC')
             df = df[
@@ -265,26 +235,18 @@ class NewsAPICollector:
         return df if df is not None and not df.empty else None
     
     def get_company_news(self, symbol, max_articles=50):
-        """
-        Get news for a specific company within the date range
-        Returns: DataFrame with additional columns [symbol, company_name, relevance_score]
-        """
         if symbol not in self.company_terms:
             logger.warning(f"Unknown symbol: {symbol}, using generic search")
-            # Fallback: just search for the ticker symbol itself
             company_terms = [symbol, f"{symbol} stock"]
         else:
             company_terms = self.company_terms[symbol]
         
-        # Build search query from company terms (use top 2-3 most specific terms)
         query_parts = [f'"{term}"' for term in company_terms[:2]]
         query = ' OR '.join(query_parts)
         
-        # Use instance date range
         to_date = self.end_date.strftime('%Y-%m-%d')
         from_date = self.start_date.strftime('%Y-%m-%d')
         
-        # Try with financial sources first (SINGLE REQUEST ONLY)
         sources_str = ','.join(self.financial_sources[:5])
         
         df = self.get_everything(
@@ -303,7 +265,6 @@ class NewsAPICollector:
         return df
     
     def _calculate_relevance(self, df, company_terms):
-        """Calculate relevance score based on company term mentions"""
         if df.empty:
             return df
         
@@ -321,25 +282,20 @@ class NewsAPICollector:
         return df
     
     def collect(self):
-        """
-        Main collection method called by orchestrator
-        Returns: List of DataFrames collected
-        """
         logger.info(f"Starting NewsAPI collection for {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}")
         all_data = []
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         
         days_coverage = (self.end_date - self.start_date).days
         
-        print(f"\n📰 NewsAPI Collection")
-        print(f"📅 Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')} ({days_coverage} days)")
+        print(f"\nNewsAPI Collection")
+        print(f"Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')} ({days_coverage} days)")
         
         if days_coverage > 30:
-            print(f"⚠️  Note: NewsAPI free tier limited to 1 month. Collecting last 30 days only.")
+            print(f"Note: NewsAPI free tier limited to 1 month. Collecting last 30 days only.")
         
-        # Get general business headlines (within date range)
         try:
-            print("\nFetching business headlines...")
+            print("\nFetching business headlines")
             headlines_df = self.get_top_headlines(category='business', page_size=100)
             if headlines_df is not None and not headlines_df.empty:
                 filename = f"{self.data_dir}/headlines_{timestamp}.csv"
@@ -348,12 +304,11 @@ class NewsAPICollector:
                 
                 date_range = f"{headlines_df['published_at'].min().strftime('%Y-%m-%d')} to {headlines_df['published_at'].max().strftime('%Y-%m-%d')}"
                 logger.info(f"Collected {len(headlines_df)} business headlines ({date_range})")
-                print(f"✓ Collected {len(headlines_df)} business headlines ({date_range})")
+                print(f"Collected {len(headlines_df)} business headlines ({date_range})")
         except Exception as e:
             logger.error(f"Failed to collect headlines: {str(e)}")
-            print(f"✗ Failed to collect headlines: {str(e)}")
+            print(f"Failed to collect headlines: {str(e)}")
         
-        # Get company-specific news for the date range
         max_companies = min(15, len(self.tickers))
         
         print(f"\nCollecting news for {max_companies} companies over {days_coverage}-day period...")
@@ -371,20 +326,20 @@ class NewsAPICollector:
                     all_data.append(company_df)
                     
                     date_range = f"{company_df['published_at'].min().strftime('%Y-%m-%d')} to {company_df['published_at'].max().strftime('%Y-%m-%d')}"
-                    print(f"✓ {len(company_df)} articles ({date_range})")
+                    print(f"{len(company_df)} articles ({date_range})")
                 else:
-                    print("✗ No articles in date range")
+                    print("No articles in date range")
                 
             except Exception as e:
                 logger.error(f"Failed to collect news for {symbol}: {str(e)}")
-                print(f"✗ Error: {str(e)}")
+                print(f"Error: {str(e)}")
         
-        print(f"\n✅ NewsAPI collection complete!")
+        print(f"\nNewsAPI collection complete!")
         print(f"  Total datasets: {len(all_data)}")
         print(f"  API requests used: {self.request_count}/1000 monthly limit")
         print(f"  Estimated remaining runs this month: {1000 // (self.request_count or 1)}")
         
-        # Show overall date coverage
+        # Show date coverage
         if all_data:
             all_articles = pd.concat(all_data, ignore_index=True)
             if not all_articles.empty and 'published_at' in all_articles.columns:
@@ -398,7 +353,6 @@ class NewsAPICollector:
         return all_data
 
 
-# Standalone usage example
 if __name__ == "__main__":
     import json
     
@@ -409,7 +363,6 @@ if __name__ == "__main__":
     
     args = parser.parse_args()
     
-    # Parse dates - DEFAULT TO LAST 30 DAYS (NewsAPI free tier limit)
     start_date = None
     end_date = None
     
@@ -417,10 +370,10 @@ if __name__ == "__main__":
         try:
             start_date = datetime.strptime(args.start_date, '%Y-%m-%d')
         except ValueError:
-            print(f"❌ Invalid start date format: {args.start_date}. Use YYYY-MM-DD")
+            print(f"Invalid start date format: {args.start_date}. Use YYYY-MM-DD")
             exit(1)
     else:
-        # Default to 30 days ago (NewsAPI free tier limit)
+        # Default to 30 days 
         end_date = datetime.now()
         start_date = end_date - timedelta(days=30)
     
@@ -428,10 +381,9 @@ if __name__ == "__main__":
         try:
             end_date = datetime.strptime(args.end_date, '%Y-%m-%d')
         except ValueError:
-            print(f"❌ Invalid end date format: {args.end_date}. Use YYYY-MM-DD")
+            print(f"Invalid end date format: {args.end_date}. Use YYYY-MM-DD")
             exit(1)
     
-    # Load config from file
     try:
         with open(args.config, 'r') as f:
             config_data = json.load(f)
@@ -452,15 +404,15 @@ if __name__ == "__main__":
     
     print("\nNewsAPI Collector - 3 Month Mode")
     print("=" * 70)
-    print(f"📅 Date range: {collector.start_date.strftime('%Y-%m-%d')} to {collector.end_date.strftime('%Y-%m-%d')}")
+    print(f"Date range: {collector.start_date.strftime('%Y-%m-%d')} to {collector.end_date.strftime('%Y-%m-%d')}")
     
     if (collector.end_date - collector.start_date).days > 30:
-        print("⚠️  NewsAPI free tier limited to 1 month - collecting last 30 days only")
+        print("NewsAPI free tier limited to 1 month - collecting last 30 days only")
     
     print("=" * 70)
     
     # Run full collection
     print("\nRunning collection...")
     all_data = collector.collect()
-    print(f"\n✅ Collected {len(all_data)} datasets")
-    print(f"✅ API requests used: {collector.request_count}/1000")
+    print(f"\nCollected {len(all_data)} datasets")
+    print(f"API requests used: {collector.request_count}/1000")

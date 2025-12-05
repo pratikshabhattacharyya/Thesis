@@ -1,5 +1,5 @@
 """
-Robinhood Integration (Demo Mode)
+Robinhood Integration - demo
 """
 
 import sqlite3

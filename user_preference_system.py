@@ -1,7 +1,5 @@
 """
-User Preference System - Fixed for folder structure
-Implements configurable risk management and trading preferences
-Updated to work with: Thesis Code/user_preference_system.py
+User Preference System 
 """
 
 import json
@@ -13,11 +11,8 @@ from datetime import datetime, timedelta
 from enum import Enum
 from pathlib import Path
 
-# ============================================================================
-# IMPORT BEHAVIORAL TRACKING FROM PIPELINE FOLDER
-# ============================================================================
+
 try:
-    # Try importing from pipeline folder
     from pipeline.behavioral_tracking import (
         BehavioralTracker,
         ActionType,
@@ -26,7 +21,6 @@ try:
     )
 except ImportError:
     try:
-        # Fallback: try direct import
         from behavioral_tracking import (
             BehavioralTracker,
             ActionType,
@@ -36,7 +30,6 @@ except ImportError:
     except ImportError:
         print("Warning: behavioral_tracking module not found")
         print("Behavioral tracking will be disabled")
-        # Create dummy classes
         class BehavioralTracker:
             def __init__(self, user_id): pass
             def record_action(self, action): pass
@@ -63,9 +56,6 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
-# ============================================================================
-# USER PREFERENCE SYSTEM
-# ============================================================================
 
 class RiskLevel(Enum):
     """Risk tolerance levels"""
@@ -82,7 +72,6 @@ class HoldingPeriod(Enum):
 
 
 class MarketCap(Enum):
-    """Market capitalization categories"""
     LARGE_CAP = "large_cap"
     MID_CAP = "mid_cap"
     SMALL_CAP = "small_cap"
@@ -100,7 +89,6 @@ class RiskManagementSettings:
     cash_reserve_max: float = 0.30
     
     def validate(self):
-        """Validate risk management settings"""
         errors = []
         
         if not 0.02 <= self.max_position_size <= 0.05:
@@ -123,7 +111,6 @@ class RiskManagementSettings:
 
 @dataclass
 class TimeHorizonSettings:
-    """Time-based trading parameters"""
     holding_period: HoldingPeriod = HoldingPeriod.MONTHLY
     rebalancing_frequency: str = "monthly"
     sentiment_lookback_days: int = 3
@@ -147,7 +134,6 @@ class TimeHorizonSettings:
 
 @dataclass
 class SentimentParameters:
-    """Sentiment analysis preferences"""
     news_weight: float = 0.70
     social_weight: float = 0.30
     min_confidence_threshold: float = 0.60
@@ -166,7 +152,6 @@ class SentimentParameters:
             }
     
     def validate(self):
-        """Validate sentiment parameters"""
         errors = []
         
         if not abs(self.news_weight + self.social_weight - 1.0) < 0.01:
@@ -183,7 +168,6 @@ class SentimentParameters:
 
 @dataclass
 class MarketFocusSettings:
-    """Market and sector preferences"""
     allowed_sectors: List[str] = None
     excluded_sectors: List[str] = None
     market_cap_focus: List[MarketCap] = None
@@ -220,7 +204,6 @@ class MarketFocusSettings:
 
 
 class UserProfile:
-    """Complete user preference profile with behavioral tracking"""
     
     def __init__(
         self,
@@ -245,7 +228,6 @@ class UserProfile:
         self.behavioral_tracker = BehavioralTracker(user_id)
     
     def _get_default_risk_settings(self, risk_level: RiskLevel) -> RiskManagementSettings:
-        """Get risk settings based on risk level"""
         if risk_level == RiskLevel.CONSERVATIVE:
             return RiskManagementSettings(
                 max_position_size=0.03,
@@ -278,7 +260,6 @@ class UserProfile:
             )
     
     def _get_default_time_settings(self, risk_level: RiskLevel) -> TimeHorizonSettings:
-        """Get time settings based on risk level"""
         if risk_level == RiskLevel.CONSERVATIVE:
             return TimeHorizonSettings(
                 holding_period=HoldingPeriod.QUARTERLY,
@@ -302,7 +283,6 @@ class UserProfile:
             )
     
     def _get_default_sentiment_settings(self, risk_level: RiskLevel) -> SentimentParameters:
-        """Get sentiment settings based on risk level"""
         if risk_level == RiskLevel.CONSERVATIVE:
             return SentimentParameters(
                 news_weight=0.80,
@@ -330,17 +310,15 @@ class UserProfile:
         try:
             self.behavioral_tracker.record_action(action)
         except:
-            pass  # Silently fail if behavioral tracking not available
+            pass  
     
     def get_behavioral_report(self) -> Dict:
-        """Get behavioral analysis report"""
         try:
             return self.behavioral_tracker.get_behavioral_risk_adjustment()
         except:
             return {'adjusted': False}
     
     def auto_adjust_from_behavior(self, min_actions: int = 10):
-        """Auto-adjust profile based on behavioral patterns"""
         try:
             updated_profile, changes = self.behavioral_tracker.auto_adjust_profile(self, min_actions)
             
@@ -360,7 +338,6 @@ class UserProfile:
             return self, {'adjusted': False}
     
     def validate_all(self) -> Dict[str, List[str]]:
-        """Validate all settings"""
         validation_results = {
             "risk_management": self.risk_management.validate(),
             "time_horizon": self.time_horizon.validate(),
@@ -371,7 +348,6 @@ class UserProfile:
         return {k: v for k, v in validation_results.items() if v}
     
     def to_dict(self) -> dict:
-        """Convert profile to dictionary"""
         return {
             "user_id": self.user_id,
             "risk_level": self.risk_level.value,
@@ -434,9 +410,7 @@ class UserProfile:
         return profile
 
 
-# ============================================================================
-# STOCK RECOMMENDATION ENGINE - FIXED PATHS
-# ============================================================================
+
 
 def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_actions: bool = True, user_id: int = None):
     """Generate stock recommendations based on profile and sentiment data"""
@@ -448,12 +422,10 @@ def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_act
     print("STOCK RECOMMENDATION ENGINE")
     print("="*70)
     
-    # Get user exclusions if user_id provided
     excluded_tickers = []
     excluded_industries = []
     if user_id is not None:
         try:
-            # Import here to avoid circular dependency
             import sys
             from pathlib import Path
             sys.path.insert(0, str(Path(__file__).parent))
@@ -473,9 +445,8 @@ def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_act
         except Exception as e:
             print(f"Warning: Could not load exclusions: {e}")
     
-    # FIXED: Try multiple locations for sentiment data
     if sentiment_file is None:
-        # Try different possible locations
+        # Try all possible locations
         search_paths = [
             'data/sentiment/news_with_sentiment_*.csv',
             'pipeline/data/sentiment/news_with_sentiment_*.csv',
@@ -635,11 +606,9 @@ def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_act
     
     print("\n" + "="*70)
     
-    # FIXED: Save recommendations to proper location
     rec_df = pd.DataFrame(recommendations)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
-    # Try multiple output locations
     output_dirs = [
         Path("data/preferences/recommendations"),
         Path("pipeline/data/preferences/recommendations")
@@ -655,7 +624,7 @@ def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_act
         except:
             continue
     
-    # Track that portfolio was reviewed
+    # Track
     if track_actions:
         try:
             profile.record_action(UserAction(
@@ -664,23 +633,19 @@ def recommend_stocks(profile: UserProfile, sentiment_file: str = None, track_act
                 metadata={'num_recommendations': len(recommendations)}
             ))
         except:
-            pass  # Silently fail if action tracking not available
+            pass  
     
     return recommendations
 
 
-# ============================================================================
-# MAIN EXECUTION
-# ============================================================================
+
 
 if __name__ == "__main__":
     print("User Preference System - Testing")
     print("="*70)
     
-    # Create test profile
     profile = UserProfile("test_user", RiskLevel.MODERATE)
     
-    # Try to generate recommendations
     recommendations = recommend_stocks(profile, track_actions=False)
     
     if recommendations:

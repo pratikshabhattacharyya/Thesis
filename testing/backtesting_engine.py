@@ -1,6 +1,5 @@
 """
-Backtesting Engine - Step 5: Model Integration
-Implements walk-forward validation, performance metrics, and benchmark comparison
+Implements forward validation, performance metrics, and benchmark comparison
 """
 
 import pandas as pd
@@ -13,7 +12,6 @@ import json
 
 @dataclass
 class BacktestConfig:
-    """Configuration for backtesting"""
     initial_capital: float = 10000.0
     transaction_cost_pct: float = 0.001  # 0.1% per trade
     slippage_pct: float = 0.0005  # 0.05% slippage
@@ -23,7 +21,6 @@ class BacktestConfig:
     
 @dataclass
 class Trade:
-    """Represents a single trade"""
     date: datetime
     ticker: str
     action: str  # 'BUY' or 'SELL'
@@ -34,7 +31,6 @@ class Trade:
 
 @dataclass
 class Position:
-    """Represents a current position"""
     ticker: str
     shares: int
     avg_price: float
@@ -44,10 +40,6 @@ class Position:
     pnl_pct: float
 
 class BacktestEngine:
-    """
-    Backtesting engine with walk-forward validation
-    """
-    
     def __init__(self, config: BacktestConfig = None):
         self.config = config or BacktestConfig()
         self.trades: List[Trade] = []
@@ -59,24 +51,13 @@ class BacktestEngine:
     def download_historical_data(self, tickers: List[str], 
                                  start_date: str = None, 
                                  end_date: str = None) -> Dict[str, pd.DataFrame]:
-        """
-        Download historical price data for backtesting
-        
-        Args:
-            tickers: List of stock tickers
-            start_date: Start date (YYYY-MM-DD)
-            end_date: End date (YYYY-MM-DD)
-            
-        Returns:
-            Dictionary of ticker -> DataFrame with price data
-        """
         start = start_date or self.config.start_date
         end = end_date or self.config.end_date
         
         # Filter out invalid tickers
         valid_tickers = [t for t in tickers if isinstance(t, str) and t and t != 'nan']
         
-        print(f"Downloading historical data for {len(valid_tickers)} tickers...")
+        print(f"Downloading historical data for {len(valid_tickers)} tickers")
         print(f"Period: {start} to {end}")
         
         data = {}
@@ -94,28 +75,16 @@ class BacktestEngine:
         return data
     
     def calculate_technical_indicators(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Add technical indicators to price data
-        
-        Args:
-            df: DataFrame with OHLCV data
-            
-        Returns:
-            DataFrame with added technical indicators
-        """
         df = df.copy()
         
-        # Flatten MultiIndex columns if present
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
         
-        # Simple Moving Averages
         close_series = df['Close'].squeeze() if isinstance(df['Close'], pd.DataFrame) else df['Close']
         df['SMA_20'] = close_series.rolling(window=20).mean()
         df['SMA_50'] = close_series.rolling(window=50).mean()
         df['SMA_200'] = close_series.rolling(window=200).mean()
         
-        # Exponential Moving Average
         df['EMA_12'] = close_series.ewm(span=12, adjust=False).mean()
         df['EMA_26'] = close_series.ewm(span=26, adjust=False).mean()
         
@@ -126,7 +95,7 @@ class BacktestEngine:
         macd_series = df['MACD'].squeeze() if isinstance(df['MACD'], pd.DataFrame) else df['MACD']
         df['MACD_Signal'] = macd_series.ewm(span=9, adjust=False).mean()
         
-        # RSI (Relative Strength Index)
+        # RSI
         delta = close_series.diff()
         gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
         loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
@@ -140,7 +109,6 @@ class BacktestEngine:
         df['BB_Upper'] = bb_middle + (bb_std * 2)
         df['BB_Lower'] = bb_middle - (bb_std * 2)
         
-        # Average True Range (for volatility)
         high_series = df['High'].squeeze() if isinstance(df['High'], pd.DataFrame) else df['High']
         low_series = df['Low'].squeeze() if isinstance(df['Low'], pd.DataFrame) else df['Low']
         
@@ -160,14 +128,12 @@ class BacktestEngine:
         return df
     
     def calculate_transaction_cost(self, shares: int, price: float) -> float:
-        """Calculate transaction costs including commission and slippage"""
         trade_value = shares * price
         commission = trade_value * self.config.transaction_cost_pct
         slippage = trade_value * self.config.slippage_pct
         return commission + slippage
     
     def execute_buy(self, date: datetime, ticker: str, shares: int, price: float):
-        """Execute a buy order"""
         cost = self.calculate_transaction_cost(shares, price)
         total_cost = (shares * price) + cost
         
@@ -177,7 +143,6 @@ class BacktestEngine:
         
         self.cash -= total_cost
         
-        # Update or create position
         if ticker in self.positions:
             pos = self.positions[ticker]
             total_shares = pos.shares + shares
@@ -210,7 +175,6 @@ class BacktestEngine:
         return True
     
     def execute_sell(self, date: datetime, ticker: str, shares: int, price: float):
-        """Execute a sell order"""
         if ticker not in self.positions:
             print(f" No position to sell for {ticker}")
             return False
@@ -244,7 +208,6 @@ class BacktestEngine:
         return True
     
     def update_positions(self, current_prices: Dict[str, float]):
-        """Update current positions with latest prices"""
         for ticker, pos in self.positions.items():
             if ticker in current_prices:
                 pos.current_price = current_prices[ticker]
@@ -253,7 +216,6 @@ class BacktestEngine:
                 pos.pnl_pct = ((pos.current_price / pos.avg_price) - 1) * 100
     
     def get_portfolio_value(self) -> float:
-        """Calculate total portfolio value"""
         positions_value = sum(pos.value for pos in self.positions.values())
         return self.cash + positions_value
     
@@ -261,17 +223,6 @@ class BacktestEngine:
                                 train_months: int = 6,
                                 test_months: int = 1,
                                 total_periods: int = 10) -> pd.DataFrame:
-        """
-        Implement walk-forward validation
-        
-        Args:
-            train_months: Months to train on
-            test_months: Months to test on
-            total_periods: Number of periods to test
-            
-        Returns:
-            DataFrame with validation results
-        """
         results = []
         start_date = pd.Timestamp(self.config.start_date)
         
@@ -294,39 +245,23 @@ class BacktestEngine:
     def calculate_performance_metrics(self, 
                                      portfolio_values: pd.Series,
                                      benchmark_values: pd.Series = None) -> Dict:
-        """
-        Calculate comprehensive performance metrics
-        
-        Args:
-            portfolio_values: Series of portfolio values over time
-            benchmark_values: Series of benchmark values (optional)
-            
-        Returns:
-            Dictionary of performance metrics
-        """
         returns = portfolio_values.pct_change().dropna()
         
-        # Basic metrics
         total_return = (portfolio_values.iloc[-1] / portfolio_values.iloc[0] - 1) * 100
         
-        # Annualized return
         days = len(portfolio_values)
-        years = days / 252  # Trading days
+        years = days / 252  
         annualized_return = ((portfolio_values.iloc[-1] / portfolio_values.iloc[0]) ** (1/years) - 1) * 100
         
-        # Volatility (annualized)
         volatility = returns.std() * np.sqrt(252) * 100
         
-        # Sharpe Ratio (assuming 0% risk-free rate for simplicity)
         sharpe_ratio = (returns.mean() * 252) / (returns.std() * np.sqrt(252)) if returns.std() > 0 else 0
         
-        # Maximum Drawdown
         cumulative = (1 + returns).cumprod()
         running_max = cumulative.expanding().max()
         drawdown = (cumulative - running_max) / running_max
         max_drawdown = drawdown.min() * 100
         
-        # Win rate
         winning_days = len(returns[returns > 0])
         total_days = len(returns)
         win_rate = (winning_days / total_days * 100) if total_days > 0 else 0
@@ -343,13 +278,10 @@ class BacktestEngine:
             'initial_value': float(portfolio_values.iloc[0])
         }
         
-        # Benchmark comparison
         if benchmark_values is not None and len(benchmark_values) > 0:
-            # Extract scalar values properly
             bench_final = benchmark_values.iloc[-1]
             bench_initial = benchmark_values.iloc[0]
             
-            # Convert to float if Series
             if isinstance(bench_final, pd.Series):
                 bench_final = bench_final.iloc[0]
             if isinstance(bench_initial, pd.Series):
@@ -357,7 +289,6 @@ class BacktestEngine:
             
             benchmark_return = (bench_final / bench_initial - 1) * 100
             
-            # Extract scalar from total_return if needed
             tr = float(total_return.iloc[0]) if isinstance(total_return, pd.Series) else float(total_return)
             br = float(benchmark_return)
             
@@ -368,15 +299,6 @@ class BacktestEngine:
         return metrics
     
     def generate_report(self, save_path: str = None) -> Dict:
-        """
-        Generate comprehensive backtest report
-        
-        Args:
-            save_path: Optional path to save report JSON
-            
-        Returns:
-            Dictionary with complete backtest results
-        """
         if not self.portfolio_value_history:
             return {'error': 'No backtest data available'}
         
@@ -421,7 +343,6 @@ class BacktestEngine:
         return report
     
     def print_summary(self):
-        """Print a formatted summary of backtest results"""
         report = self.generate_report()
         
         print("\n" + "="*70)
@@ -462,7 +383,7 @@ class BacktestEngine:
 
 # Example usage and testing
 if __name__ == "__main__":
-    print("Backtesting Engine - Step 5: Model Integration")
+    print("Backtest")
     print("="*70)
     
     # Initialize backtesting engine
@@ -478,14 +399,12 @@ if __name__ == "__main__":
     tickers = ['AAPL', 'MSFT', 'GOOGL', 'AMZN']
     historical_data = engine.download_historical_data(tickers)
     
-    # Add technical indicators
-    print("\nCalculating technical indicators...")
+    # Add indicators
     for ticker, df in historical_data.items():
         historical_data[ticker] = engine.calculate_technical_indicators(df)
-        print(f"  ✓ {ticker}: Added {len(df.columns)} indicators")
+        print(f"{ticker}: Added {len(df.columns)} indicators")
     
-    # Generate walk-forward validation periods
-    print("\nGenerating walk-forward validation periods...")
+    # Generate orward validation periods
     validation_periods = engine.walk_forward_validation(
         train_months=6,
         test_months=1,

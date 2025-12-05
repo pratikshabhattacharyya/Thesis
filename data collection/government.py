@@ -1,7 +1,5 @@
 """
-collectors/government.py
-Government APIs collector (BLS, Treasury, Census) - returns clean DataFrames
-UPDATED: supports start_date / end_date inputs, defaulting to last 30 days
+Government APIs collector 
 """
 
 import pandas as pd
@@ -21,14 +19,6 @@ def _parse_date_str(d):
 
 class GovernmentCollector:
     def __init__(self, config, start_date=None, end_date=None):
-        """
-        Initialize with config dict containing api_keys and settings
-
-        Args:
-            config: Configuration dict
-            start_date (datetime | 'YYYY-MM-DD' | None): Start date for collection. Default: 30 days ago.
-            end_date (datetime | 'YYYY-MM-DD' | None): End date for collection. Default: today.
-        """
         self.config = config
         self.bls_api_key = config.get('api_keys', {}).get('bls', '')
         self.census_api_key = config.get('api_keys', {}).get('census', '')
@@ -42,7 +32,7 @@ class GovernmentCollector:
             logger.warning("start_date > end_date; swapping them.")
             self.start_date, self.end_date = self.end_date, self.start_date
 
-        logger.info(f"📅 GovernmentCollector window: {self.start_date.strftime('%Y-%m-%d')} → {self.end_date.strftime('%Y-%m-%d')}")
+        logger.info(f"GovernmentCollector window: {self.start_date.strftime('%Y-%m-%d')} → {self.end_date.strftime('%Y-%m-%d')}")
 
         # BLS series IDs
         self.bls_series = {
@@ -57,19 +47,12 @@ class GovernmentCollector:
         os.makedirs(self.data_dir, exist_ok=True)
 
     def get_bls_data(self, series_ids=None, start_date=None, end_date=None):
-        """
-        Fetch BLS data within a date window.
-        Returns: DataFrame with columns [series_id, series_name, year, period, period_name, value, date]
-        """
         if series_ids is None:
             series_ids = list(self.bls_series.values())
 
-        # Use instance window if not provided
         start_dt = _parse_date_str(start_date) if start_date else self.start_date
         end_dt = _parse_date_str(end_date) if end_date else self.end_date
 
-        # BLS data has ~2 month lag, so get last 12 months to ensure data availability
-        # Request last 2 years to be safe
         end_year = str(end_dt.year)
         start_year = str(end_dt.year - 1)
 
@@ -101,15 +84,12 @@ class GovernmentCollector:
                         year = int(item["year"])
                         period = item["period"]
 
-                        # Period format is M01-M12 for monthly data
                         if period.startswith('M'):
                             month = int(period[1:])
                             date = pd.Timestamp(year=year, month=month, day=1)
                         else:
-                            # If not monthly (e.g., annual), set to Jan 1
                             date = pd.Timestamp(year=year, month=1, day=1)
 
-                        # More lenient date filtering - include data from last 12 months
                         if date <= pd.Timestamp(end_dt):
                             records.append({
                                 'series_id': series_id,
@@ -129,14 +109,13 @@ class GovernmentCollector:
                 return None
 
             df = pd.DataFrame(records).sort_values('date')
-            # Return last 30 days worth if available
             cutoff = pd.Timestamp(start_dt)
             df_filtered = df[df['date'] >= cutoff]
             
             if df_filtered.empty:
-                # If no data in exact range, return most recent data
+                # If no data in exact range return most recent data
                 logger.info(f"No BLS data in exact range, returning {len(df)} most recent records")
-                return df.tail(50)  # Return last 50 records
+                return df.tail(50) 
             
             return df_filtered
 
@@ -145,17 +124,12 @@ class GovernmentCollector:
             return None
 
     def _get_series_name(self, series_id):
-        """Get friendly name for BLS series"""
         for name, sid in self.bls_series.items():
             if sid == series_id:
                 return name
         return series_id
 
     def get_treasury_yield_curve(self, date_from=None, date_to=None, page_size=100):
-        """
-        Fetch Treasury yield curve data within the date window.
-        Returns: DataFrame with columns [record_date, avg_interest_rate]
-        """
         start_dt = _parse_date_str(date_from) if date_from else self.start_date
         end_dt = _parse_date_str(date_to) if date_to else self.end_date
 
@@ -198,28 +172,20 @@ class GovernmentCollector:
             return None
 
     def get_census_state_population(self):
-        """
-        Fetch Census state population data (ACS 5-year).
-        Returns: DataFrame with columns [state_name, state_fips, population]
-        """
-        # Use 2022 data (most recent complete ACS 5-year)
         base_url = "https://api.census.gov/data/2022/acs/acs5"
         params = {
-            "get": "NAME,B01001_001E",  # Name and total population
+            "get": "NAME,B01001_001E",  
             "for": "state:*"
         }
 
-        # Try without key first (works for basic queries)
         try:
             response = requests.get(base_url, params=params, timeout=30)
             response.raise_for_status()
             
-            # Check if response is JSON
             content_type = response.headers.get('Content-Type', '')
             if 'json' not in content_type.lower():
-                # If no key works, try with the key
                 if self.census_api_key and self.census_api_key.strip():
-                    logger.info("Trying with API key...")
+                    logger.info("Trying with API key")
                     params["key"] = self.census_api_key
                     response = requests.get(base_url, params=params, timeout=30)
                     response.raise_for_status()
@@ -266,18 +232,13 @@ class GovernmentCollector:
             return None
 
     def collect(self):
-        """
-        Main collection method called by orchestrator
-        Returns: List of DataFrames collected
-        """
         logger.info("Starting Government APIs collection")
         all_data = []
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
 
-        print(f"\n📊 Collecting Government Data...")
-        print(f"📅 Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}\n")
+        print(f"\nCollecting Government Data")
+        print(f"Date range: {self.start_date.strftime('%Y-%m-%d')} to {self.end_date.strftime('%Y-%m-%d')}\n")
 
-        # Collect BLS data within window
         try:
             print("  Fetching BLS data (unemployment, CPI, wages)...")
             bls_df = self.get_bls_data()
@@ -286,15 +247,15 @@ class GovernmentCollector:
                 bls_df.to_csv(filename, index=False)
                 all_data.append(bls_df)
                 date_range = f"{bls_df['date'].min().strftime('%Y-%m-%d')} to {bls_df['date'].max().strftime('%Y-%m-%d')}"
-                print(f"  ✅ Collected {len(bls_df)} BLS records ({date_range})")
+                print(f"Collected {len(bls_df)} BLS records ({date_range})")
                 logger.info(f"Collected {len(bls_df)} BLS records")
             else:
-                print(f"  ⚠️  No BLS data available (data has 2-month lag)")
+                print(f"No BLS data available (data has 2-month lag)")
         except Exception as e:
-            print(f"  ❌ BLS collection failed: {str(e)}")
+            print(f"BLS collection failed: {str(e)}")
             logger.error(f"BLS collection failed: {str(e)}")
 
-        # Collect Treasury yield curve data within window
+        # Collect Treasury yield curve data
         try:
             print("  Fetching Treasury yield data...")
             treasury_df = self.get_treasury_yield_curve()
@@ -303,15 +264,14 @@ class GovernmentCollector:
                 treasury_df.to_csv(filename, index=False)
                 all_data.append(treasury_df)
                 date_range = f"{treasury_df['record_date'].min().strftime('%Y-%m-%d')} to {treasury_df['record_date'].max().strftime('%Y-%m-%d')}"
-                print(f"  ✅ Collected {len(treasury_df)} Treasury yield records ({date_range})")
+                print(f" Collected {len(treasury_df)} Treasury yield records ({date_range})")
                 logger.info(f"Collected {len(treasury_df)} Treasury yield records")
             else:
-                print(f"  ⚠️  No Treasury data in date range")
+                print(f"No Treasury data in date range")
         except Exception as e:
-            print(f"  ❌ Treasury collection failed: {str(e)}")
+            print(f"Treasury collection failed: {str(e)}")
             logger.error(f"Treasury collection failed: {str(e)}")
 
-        # Collect Census population data (no date filtering)
         try:
             print("  Fetching Census state population data...")
             census_df = self.get_census_state_population()
@@ -319,20 +279,19 @@ class GovernmentCollector:
                 filename = f"{self.data_dir}/census_population_{timestamp}.csv"
                 census_df.to_csv(filename, index=False)
                 all_data.append(census_df)
-                print(f"  ✅ Collected {len(census_df)} Census population records")
+                print(f"Collected {len(census_df)} Census population records")
                 logger.info(f"Collected {len(census_df)} Census population records")
             else:
-                print(f"  ⚠️  Census data unavailable")
+                print(f"Census data unavailable")
         except Exception as e:
-            print(f"  ❌ Census collection failed: {str(e)}")
+            print(f"Census collection failed: {str(e)}")
             logger.error(f"Census collection failed: {str(e)}")
 
-        print(f"\n✅ Government collection complete: {len(all_data)} datasets\n")
+        print(f"\nGovernment collection complete: {len(all_data)} datasets\n")
         logger.info("Government APIs collection complete")
         return all_data
 
 
-# Standalone usage example
 if __name__ == "__main__":
     import json
 
@@ -350,14 +309,14 @@ if __name__ == "__main__":
         try:
             start_date = datetime.strptime(args.start_date, '%Y-%m-%d')
         except ValueError:
-            print(f"❌ Invalid start date format: {args.start_date}. Use YYYY-MM-DD")
+            print(f"Invalid start date format: {args.start_date}. Use YYYY-MM-DD")
             raise SystemExit(1)
 
     if args.end_date:
         try:
             end_date = datetime.strptime(args.end_date, '%Y-%m-%d')
         except ValueError:
-            print(f"❌ Invalid end date format: {args.end_date}. Use YYYY-MM-DD")
+            print(f"Invalid end date format: {args.end_date}. Use YYYY-MM-DD")
             raise SystemExit(1)
 
     # Load config
@@ -381,10 +340,10 @@ if __name__ == "__main__":
 
     print("\nGovernment Collector")
     print("=" * 70)
-    print(f"📅 Date range: {collector.start_date.strftime('%Y-%m-%d')} to {collector.end_date.strftime('%Y-%m-%d')}")
+    print(f"Date range: {collector.start_date.strftime('%Y-%m-%d')} to {collector.end_date.strftime('%Y-%m-%d')}")
     print("=" * 70)
 
     # Run full collection
-    print("\nRunning full collection...")
+    print("\nRunning full collection.")
     all_data = collector.collect()
-    print(f"✅ Collected {len(all_data)} datasets")
+    print(f"Collected {len(all_data)} datasets")

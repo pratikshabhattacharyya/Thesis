@@ -1,6 +1,5 @@
 """
-Behavioral Risk Adjustment System
-Tracks user actions and dynamically adjusts risk profile based on actual behavior
+Tracks user actions
 """
 
 import json
@@ -85,7 +84,6 @@ class BehavioralMetrics:
     overrides_high_confidence_signals_pct: float = 0.0
     
     def calculate_risk_score(self) -> float:
-        """Calculate behavioral risk score (0-100). Higher = more aggressive"""
         score = 50.0
         
         if self.avg_days_between_trades < 7:
@@ -128,7 +126,6 @@ class BehavioralMetrics:
 
 
 class BehavioralTracker:
-    """Tracks and analyzes user behavior"""
     
     def __init__(self, user_id: str, data_dir: str = "data/behavior"):
         self.user_id = user_id
@@ -144,7 +141,6 @@ class BehavioralTracker:
         self._load_actions()
     
     def _load_actions(self):
-        """Load historical actions from file"""
         if self.actions_file.exists():
             with open(self.actions_file, 'r') as f:
                 for line in f:
@@ -170,7 +166,6 @@ class BehavioralTracker:
         logger.info(f"Recorded action: {action.action_type.value} for {self.user_id}")
     
     def calculate_metrics(self, lookback_days: int = 90) -> BehavioralMetrics:
-        """Calculate behavioral metrics from recent actions"""
         if not self.actions:
             return BehavioralMetrics()
         
@@ -263,7 +258,6 @@ class BehavioralTracker:
         return metrics
     
     def get_behavioral_risk_adjustment(self) -> Dict:
-        """Determine how to adjust user's risk profile based on behavior"""
         self.calculate_metrics()
         risk_score = self.metrics.calculate_risk_score()
         
@@ -331,7 +325,6 @@ class BehavioralTracker:
         return adjustments
     
     def auto_adjust_profile(self, profile, min_actions: int = 10):
-        """Automatically adjust user profile based on behavioral patterns"""
         if len(self.actions) < min_actions:
             return profile, {'adjusted': False, 'reason': 'Insufficient action history'}
         
@@ -392,7 +385,7 @@ class BehavioralTracker:
 
 
 def generate_behavioral_report(user_id: str, lookback_days: int = 90):
-    """Generate comprehensive behavioral analysis report"""
+    """Generate behavioral analysis report"""
     tracker = BehavioralTracker(user_id)
     metrics = tracker.calculate_metrics(lookback_days)
     adjustments = tracker.get_behavioral_risk_adjustment()

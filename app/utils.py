@@ -46,5 +46,4 @@ class CompanyNameCache:
             self.save_cache()
             return ticker
 
-# Global cache instance - THIS IS IMPORTANT
 company_cache = CompanyNameCache()

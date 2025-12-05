@@ -1,6 +1,5 @@
 """
-Sentiment-Based Trading System - Main Application
-Run with: streamlit run trading_app.py
+Sentiment-Based Trading System 
 """
 
 import streamlit as st
@@ -8,10 +7,8 @@ import pandas as pd
 import sys
 from pathlib import Path
 
-# Add parent directory to path to import from app folder
 sys.path.insert(0, str(Path(__file__).parent))
 
-# Import from app package
 from app.config import setup_directories
 from app.auth import AuthenticationManager
 from app.robinhood_integration import RobinhoodIntegration
@@ -20,7 +17,6 @@ from app.utils import company_cache
 from app.education import EDUCATIONAL_MODULES, QUIZ_QUESTIONS
 from app.exclusions import ExclusionsManager, COMMON_INDUSTRIES
 
-# Import user preference system
 try:
     from user_preference_system import UserProfile, RiskLevel, recommend_stocks
 except ImportError:
@@ -33,9 +29,6 @@ auth_manager = AuthenticationManager()
 robinhood = RobinhoodIntegration()
 exclusions_manager = ExclusionsManager()
 
-# ============================================================================
-# SESSION MANAGEMENT
-# ============================================================================
 
 def init_session_state():
     if 'authenticated' not in st.session_state:
@@ -51,9 +44,6 @@ def logout():
     st.session_state.page = 'login'
     st.rerun()
 
-# ============================================================================
-# HELPER FUNCTIONS
-# ============================================================================
 
 def display_recommendations(df, signal_type, exclusions_manager, user_id):
     """Display recommendation cards with appropriate actions based on signal type"""
@@ -83,12 +73,11 @@ def display_recommendations(df, signal_type, exclusions_manager, user_id):
             sentiment_color = "⚪"
             sentiment_label = "Neutral"
         
-        # Signal-specific styling
         if signal_type == "BUY":
             signal_icon = "🟢"
         elif signal_type == "HOLD":
             signal_icon = "🟡"
-        else:  # SELL
+        else:  
             signal_icon = "🔴"
         
         is_confirmed = ticker in st.session_state.confirmed_recommendations
@@ -119,7 +108,6 @@ def display_recommendations(df, signal_type, exclusions_manager, user_id):
                     else:
                         st.metric("Mentions", mentions, "Market Interest")
                 
-                # Why this signal?
                 st.markdown("---")
                 st.markdown("#### 💡 Analysis")
                 
@@ -141,7 +129,7 @@ def display_recommendations(df, signal_type, exclusions_manager, user_id):
                     reasons.append("📊 **Stable conditions** - No strong signals for change")
                     reasons.append("💡 **Maintain position** - Wait for clearer direction")
                 
-                else:  # SELL
+                else:  
                     if sentiment < -0.2:
                         reasons.append("📉 **Very negative sentiment** - Strong bearish signals")
                     elif sentiment < -0.05:
@@ -155,7 +143,6 @@ def display_recommendations(df, signal_type, exclusions_manager, user_id):
             with col2:
                 st.markdown("### Actions")
                 
-                # BUY SIGNAL ACTIONS
                 if signal_type == "BUY":
                     if not is_confirmed:
                         if st.button("✅ Accept & Add", key=f"accept_{ticker}", type="primary", use_container_width=True):
@@ -179,21 +166,16 @@ def display_recommendations(df, signal_type, exclusions_manager, user_id):
                             st.session_state.confirmed_recommendations.remove(ticker)
                             st.rerun()
                 
-                # HOLD SIGNAL ACTIONS
                 elif signal_type == "HOLD":
                     st.info("Monitor this stock")
                     if st.button("📊 Watchlist", key=f"watch_{ticker}", use_container_width=True):
                         st.success(f"Added to watchlist")
                 
-                # SELL SIGNAL ACTIONS
-                else:  # SELL
+                else:  
                     st.warning("Consider selling")
                     if st.button("📉 Mark for Sale", key=f"sell_{ticker}", type="primary", use_container_width=True):
                         st.warning(f"Marked for sale")
 
-# ============================================================================
-# PAGE CONFIG
-# ============================================================================
 
 st.set_page_config(
     page_title="Trading System",
@@ -211,9 +193,6 @@ st.markdown("""
 
 init_session_state()
 
-# ============================================================================
-# AUTH PAGES
-# ============================================================================
 
 def show_login_page():
     col1, col2, col3 = st.columns([1, 2, 1])
@@ -293,9 +272,6 @@ if not st.session_state.authenticated:
         show_register_page()
     st.stop()
 
-# ============================================================================
-# SIDEBAR
-# ============================================================================
 
 with st.sidebar:
     st.markdown(f"### 👤 {st.session_state.user['full_name']}")
@@ -325,9 +301,6 @@ with st.sidebar:
     if st.button("🚪 Logout", use_container_width=True):
         logout()
 
-# ============================================================================
-# DASHBOARD
-# ============================================================================
 
 if page == "📊 Dashboard":
     st.title("📊 Portfolio Dashboard")
@@ -342,7 +315,6 @@ if page == "📊 Dashboard":
         """)
         st.stop()
     
-    # Initialize session state
     if 'confirmed_recommendations' not in st.session_state:
         st.session_state.confirmed_recommendations = set()
     
@@ -415,7 +387,6 @@ if page == "📊 Dashboard":
                     st.error(f"Error generating recommendations: {str(e)}")
                     st.info("💡 Make sure you have run sentiment analysis first.")
     else:
-        # View Toggle
         col1, col2, col3 = st.columns([2, 2, 1])
         
         with col1:
@@ -459,7 +430,6 @@ if page == "📊 Dashboard":
         
         st.markdown("---")
         
-        # VIEW 1: NEW RECOMMENDATIONS (BUY ONLY)
         if st.session_state.portfolio_view == 'new_recommendations':
             if 'recommendation' in df.columns:
                 buy_df = df[df['recommendation'] == 'BUY'].copy()
@@ -540,9 +510,7 @@ if page == "📊 Dashboard":
                 else:
                     st.info("No SELL signals.")
 
-# ============================================================================
-# SIGNALS
-# ============================================================================
+# signals
 
 elif page == "🎯 Signals":
     st.title("🎯 Trading Signals")
@@ -598,9 +566,7 @@ elif page == "🎯 Signals":
             st.warning("Required columns not found")
             st.dataframe(df.head(20), use_container_width=True)
 
-# ============================================================================
-# EXCLUSIONS
-# ============================================================================
+# exlcusions
 
 elif page == "🚫 Exclusions":
     st.title("🚫 Investment Exclusions")
@@ -698,9 +664,7 @@ elif page == "🚫 Exclusions":
         else:
             st.info("No industries excluded.")
 
-# ============================================================================
-# LEARN
-# ============================================================================
+# learn
 
 elif page == "📚 Learn":
     st.title("📚 Stock Trading Education")
@@ -769,9 +733,7 @@ elif page == "📚 Learn":
                 st.session_state.quiz_submitted = False
                 st.rerun()
 
-# ============================================================================
-# ROBINHOOD
-# ============================================================================
+# robbinhood
 
 elif page == "🔗 Robinhood":
     st.title("🔗 Robinhood Connection")
@@ -811,9 +773,7 @@ elif page == "🔗 Robinhood":
             robinhood.disconnect_account(st.session_state.user['id'])
             st.rerun()
 
-# ============================================================================
-# SETTINGS
-# ============================================================================
+# Setting
 
 elif page == "⚙️ Settings":
     st.title("⚙️ Settings")

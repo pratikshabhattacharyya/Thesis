@@ -1,10 +1,6 @@
-# ============================================================================
-# FILE 1: app/exclusions.py (NEW FILE)
-# ============================================================================
 
 """
-User Exclusions Management
-Allows users to exclude specific companies and industries from recommendations
+For users to exclude companies and industries
 """
 
 import sqlite3
@@ -21,7 +17,6 @@ class ExclusionsManager:
         self.init_database()
     
     def init_database(self):
-        """Initialize exclusions tables"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
@@ -56,7 +51,7 @@ class ExclusionsManager:
         conn.close()
     
     def add_company_exclusion(self, user_id: int, ticker: str, company_name: str = None, reason: str = None) -> bool:
-        """Add a company to exclusion list"""
+        """Add company to exclusion list"""
         try:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
@@ -73,7 +68,7 @@ class ExclusionsManager:
             return False
     
     def add_industry_exclusion(self, user_id: int, industry: str, reason: str = None) -> bool:
-        """Add an industry to exclusion list"""
+        """Add industry to exclusion list"""
         try:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
@@ -90,7 +85,6 @@ class ExclusionsManager:
             return False
     
     def remove_company_exclusion(self, user_id: int, ticker: str) -> bool:
-        """Remove a company from exclusion list"""
         try:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
@@ -120,7 +114,7 @@ class ExclusionsManager:
             return False
     
     def get_excluded_companies(self, user_id: int) -> List[Dict]:
-        """Get all excluded companies for a user"""
+        """Get all excluded companies for user"""
         try:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
@@ -146,7 +140,7 @@ class ExclusionsManager:
             return []
     
     def get_excluded_industries(self, user_id: int) -> List[Dict]:
-        """Get all excluded industries for a user"""
+        """Get all excluded industries for user"""
         try:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
@@ -171,17 +165,14 @@ class ExclusionsManager:
             return []
     
     def get_excluded_tickers(self, user_id: int) -> List[str]:
-        """Get list of excluded ticker symbols"""
         exclusions = self.get_excluded_companies(user_id)
         return [e['ticker'] for e in exclusions]
     
     def get_excluded_industry_names(self, user_id: int) -> List[str]:
-        """Get list of excluded industry names"""
         exclusions = self.get_excluded_industries(user_id)
         return [e['industry'] for e in exclusions]
     
     def is_excluded(self, user_id: int, ticker: str, industry: str = None) -> bool:
-        """Check if a ticker or industry is excluded"""
         excluded_tickers = self.get_excluded_tickers(user_id)
         if ticker.upper() in excluded_tickers:
             return True
@@ -224,12 +215,9 @@ COMMON_INDUSTRIES = [
 ]
 
 
-# ============================================================================
-# FILE 2: Updated app/data_loader.py - Add exclusions filtering
-# ============================================================================
 
 """
-Data Loading Functions - WITH EXCLUSIONS SUPPORT
+Data Loading Functions
 """
 
 import pandas as pd
@@ -240,7 +228,7 @@ from app.utils import company_cache
 from app.exclusions import ExclusionsManager
 
 def load_portfolio_data(user_email, user_id=None):
-    """Load portfolio recommendation data for a user - FILTERED BY EXCLUSIONS"""
+    """Load portfolio recommendation data for a user"""
     user_id_str = user_email.replace('@', '_').replace('.', '_')
     
     # Try user-specific files first
@@ -282,7 +270,7 @@ def load_portfolio_data(user_email, user_id=None):
         return None
 
 def load_sentiment_data(user_id=None):
-    """Load sentiment analysis data - FILTERED BY EXCLUSIONS"""
+    """Load sentiment analysis data"""
     # Try to find sentiment files
     files = glob.glob(str(SENTIMENT_DIR / 'news_with_sentiment_*.csv'))
     
@@ -324,21 +312,16 @@ def load_sentiment_data(user_id=None):
         return None
 
 
-# ============================================================================
-# FILE 3: Add exclusions page to trading_app.py
-# ============================================================================
 
-# ADD THIS TO THE IMPORTS SECTION OF trading_app.py:
+
 """
 from app.exclusions import ExclusionsManager, COMMON_INDUSTRIES
 """
 
-# ADD THIS AFTER CREATING OTHER MANAGERS:
 """
 exclusions_manager = ExclusionsManager()
 """
 
-# UPDATE THE SIDEBAR NAVIGATION TO INCLUDE EXCLUSIONS:
 """
 page = st.radio("Navigation", [
     "📊 Dashboard",
@@ -350,7 +333,6 @@ page = st.radio("Navigation", [
 ], label_visibility="collapsed")
 """
 
-# ADD THIS NEW PAGE SECTION (AFTER SIGNALS, BEFORE LEARN):
 """
 # ============================================================================
 # EXCLUSIONS PAGE
@@ -592,7 +574,7 @@ elif page == "🚫 Exclusions":
     
     # Summary at bottom
     st.markdown("---")
-    st.markdown("### 📊 Exclusion Summary")
+    st.markdown("###Exclusion Summary")
     
     col1, col2 = st.columns(2)
     with col1:
@@ -601,5 +583,5 @@ elif page == "🚫 Exclusions":
         st.metric("Industries Excluded", len(excluded_industries))
     
     if excluded_companies or excluded_industries:
-        st.info("💡 **Note:** Exclusions are applied automatically to all recommendations and signals. Regenerate recommendations to see the updated portfolio.")
+        st.info("**Note:** Exclusions are applied automatically to all recommendations and signals. Regenerate recommendations to see the updated portfolio.")
 """
